@@ -578,6 +578,7 @@ section[id]{scroll-margin-top:96px}
 
 /* ---------- 크몽 후기 묶음 (2026-11-29) ---------- */
 .rv-more{margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
+.sec .h2lead + .rv-more-head{margin-top:clamp(22px,2.6vw,30px)}
 .rv-more-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 34px;margin-bottom:24px}
 .rv-more-lb{font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--brand-deep)}
 .rv-more-title{margin-top:8px;font-weight:600;font-size:21px;line-height:1.35;letter-spacing:.01em;color:var(--ink)}
@@ -590,7 +591,7 @@ section[id]{scroll-margin-top:96px}
 .reviews--kmong{grid-template-columns:repeat(2,minmax(0,1fr))}
 .reviews--kmong .review{padding:22px 22px 20px}
 .reviews--kmong .rv-quote{margin:14px 0 0;font-size:14px;line-height:1.92}
-.rv-more-foot{margin-top:20px;display:flex;justify-content:flex-end;padding-right:3px}
+.rv-more-foot{margin-top:22px;display:flex;justify-content:center}
 .rv-more-foot a{
   display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;
   border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.13em;color:var(--ink-3);
@@ -598,6 +599,25 @@ section[id]{scroll-margin-top:96px}
 }
 .rv-more-foot a:hover{color:var(--brand-deep);border-color:rgba(0,157,188,.5)}
 .rv-more-foot .arrow{font-size:12px;letter-spacing:0}
+.reviews--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reviews--three .rv-quote{font-size:14px}
+.rv-quote p{margin:0}
+.rv-quote p + p{margin-top:10px}
+.rv-all{
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 26px;border-radius:2px;
+  border:1px solid rgba(0,104,126,.42);background:rgba(255,255,255,.45);
+  font-size:13.5px;letter-spacing:.08em;color:var(--brand-deep);
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.rv-all:hover{background:rgba(0,157,188,.09);border-color:var(--brand);transform:translateY(-1px)}
+.rv-all .arrow{letter-spacing:0}
+.rv-tag{
+  margin-left:8px;padding:1px 6px;border:1px solid var(--line-2);border-radius:2px;
+  font-size:9.5px;font-weight:500;letter-spacing:.06em;color:var(--ink-4);vertical-align:2px;
+}
+@media (max-width:960px){
+  .reviews--three{grid-template-columns:1fr}
+}
 @media (max-width:1040px){
   .rv-more-head{grid-template-columns:1fr;align-items:start;gap:16px}
   .rv-scores{width:100%}
@@ -610,7 +630,6 @@ section[id]{scroll-margin-top:96px}
   .rv-more-title{font-size:19px}
   .reviews--kmong .review{padding:20px 18px 18px}
   .reviews--kmong .rv-quote{font-size:13.5px}
-  .rv-more-foot{justify-content:flex-start}
 }
 
 @media (prefers-reduced-motion:reduce){
