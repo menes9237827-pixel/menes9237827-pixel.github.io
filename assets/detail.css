@@ -576,6 +576,41 @@ section[id]{scroll-margin-top:96px}
   .rv-quote{font-size:13.5px;line-height:1.9}
 }
 
+/* ---------- 크몽 후기 묶음 (2026-11-29) ---------- */
+.rv-more{margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
+.rv-more-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 34px;margin-bottom:24px}
+.rv-more-lb{font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--brand-deep)}
+.rv-more-title{margin-top:8px;font-weight:600;font-size:21px;line-height:1.35;letter-spacing:.01em;color:var(--ink)}
+.rv-more-desc{margin-top:9px;font-size:13.5px;line-height:1.85;color:var(--ink-3);max-width:62ch}
+.rv-scores{display:flex;border:1px solid var(--line);background:rgba(241,234,222,.55)}
+.rv-score{padding:11px 22px;text-align:center;border-left:1px solid var(--line-2)}
+.rv-score:first-child{border-left:0}
+.rv-score span{display:block;font-size:11px;letter-spacing:.09em;color:var(--ink-3);white-space:nowrap}
+.rv-score b{display:block;margin-top:2px;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:.02em;color:var(--brand-deep)}
+.reviews--kmong{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reviews--kmong .review{padding:22px 22px 20px}
+.reviews--kmong .rv-quote{margin:14px 0 0;font-size:14px;line-height:1.92}
+.rv-more-foot{margin-top:20px;display:flex;justify-content:flex-end}
+.rv-more-foot a{
+  display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;
+  border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.13em;color:var(--ink-3);
+  transition:color .25s ease,border-color .25s ease;
+}
+.rv-more-foot a:hover{color:var(--brand-deep);border-color:rgba(0,157,188,.5)}
+.rv-more-foot .arrow{font-size:12px;letter-spacing:0}
+@media (max-width:960px){
+  .rv-more-head{grid-template-columns:1fr;align-items:start;gap:16px}
+  .rv-scores{width:100%}
+  .rv-score{flex:1;padding:10px 8px}
+  .reviews--kmong{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .rv-more-title{font-size:19px}
+  .reviews--kmong .review{padding:20px 18px 18px}
+  .reviews--kmong .rv-quote{font-size:13.5px}
+  .rv-more-foot{justify-content:flex-start}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}

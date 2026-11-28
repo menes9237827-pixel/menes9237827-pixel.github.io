@@ -503,6 +503,41 @@
     .rv-quote{font-size:14px}
   }
 
+  /* ---------- 크몽 후기 묶음 (2026-11-29) ---------- */
+  .rv-more{margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
+  .rv-more-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 34px;margin-bottom:24px}
+  .rv-more-lb{font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--brand-deep)}
+  .rv-more-title{margin-top:8px;font-weight:600;font-size:21px;line-height:1.35;letter-spacing:.01em;color:var(--ink)}
+  .rv-more-desc{margin-top:9px;font-size:13.5px;line-height:1.85;color:var(--ink-3);max-width:62ch}
+  .rv-scores{display:flex;border:1px solid var(--line);background:rgba(241,234,222,.55)}
+  .rv-score{padding:11px 22px;text-align:center;border-left:1px solid var(--line-2)}
+  .rv-score:first-child{border-left:0}
+  .rv-score span{display:block;font-size:11px;letter-spacing:.09em;color:var(--ink-3);white-space:nowrap}
+  .rv-score b{display:block;margin-top:2px;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:.02em;color:var(--brand-deep)}
+  .reviews--kmong{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reviews--kmong .review{padding:22px 24px 20px}
+  .reviews--kmong .rv-quote{margin:14px 0 0;font-size:14px;line-height:1.92}
+  .rv-more-foot{margin-top:20px;display:flex;justify-content:flex-end}
+  .rv-more-foot a{
+    display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;
+    border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.13em;color:var(--ink-3);
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .rv-more-foot a:hover{color:var(--brand-deep);border-color:rgba(0,157,188,.5)}
+  .rv-more-foot .arrow{font-size:12px;letter-spacing:0}
+  @media (max-width:960px){
+    .rv-more-head{grid-template-columns:1fr;align-items:start;gap:16px}
+    .rv-scores{width:100%}
+    .rv-score{flex:1;padding:10px 8px}
+    .reviews--kmong{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .rv-more-title{font-size:19px}
+    .reviews--kmong .review{padding:20px 18px 18px}
+    .reviews--kmong .rv-quote{font-size:13.5px}
+    .rv-more-foot{justify-content:flex-start}
+  }
+
   /* ---------- 주요 안내 배너 (2026-11-28) ---------- */
   .notice-strip{padding:14px 0 0}
   .notice-strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -991,6 +1026,7 @@
       <p class="review-note">
         아래 세 편은 예전 상호인 <b>미래산방 · 미래산방사주</b> 시절에 남겨 주신 실제 후기입니다.
         지금은 <b>문진강원 · 미래사주</b>로 쓰고 있습니다. 원문은 각 글 아래의 링크에서 보실 수 있습니다.
+        크몽에서 받은 후기 열 건은 그 아래에 모았습니다.
       </p>
 
       <div class="reviews">
@@ -1037,6 +1073,149 @@
             <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
           </a>
         </article>
+      </div>
+
+      <div class="rv-more">
+        <div class="rv-more-head">
+          <div>
+            <p class="rv-more-lb">크몽 상담 후기 · 10건</p>
+            <h3 class="rv-more-title">열 건 모두 5.0입니다</h3>
+            <p class="rv-more-desc">사주 · 궁합 상담을 마치신 분들이 크몽에 남긴 후기 열 건입니다. 결과물 만족도 · 친절한 상담 · 신속한 대응 세 항목이 모두 5.0이며, 아래 글은 후기에서 그대로 옮겼습니다.</p>
+          </div>
+          <div class="rv-scores" aria-label="크몽 상담 후기 지표">
+            <div class="rv-score"><span>결과물 만족도</span><b>5.0</b></div>
+            <div class="rv-score"><span>친절한 상담</span><b>5.0</b></div>
+            <div class="rv-score"><span>신속한 대응</span><b>5.0</b></div>
+          </div>
+        </div>
+
+        <div class="reviews reviews--kmong">
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">신나********</span>
+              <span class="rv-date">2026. 4. 21.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 답변과 전반</p>
+            <blockquote class="rv-quote">
+              “상담도잘받아주시고 답변도 깔끔하게해주셔서 전반적으로만족합니다.”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">평화*******</span>
+              <span class="rv-date">2025. 12. 14.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 선택을 앞두고</p>
+            <blockquote class="rv-quote">
+              “중요한 선택을 앞두고 많은 고민을 하다 상담을 받았는데 명쾌하게 설명해주셔서 넘 좋았어요ㅎㅎ
+              말씀의 깊이가 확실히 다르시고 친절하셔서 만족스럽네요~”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">투명*******</span>
+              <span class="rv-date">2025. 12. 11.</span>
+            </div>
+            <p class="rv-topic">궁합 상담 · 성향과 대처</p>
+            <blockquote class="rv-quote">
+              “설명이 너무 명확해서 이해야가 잘 됐어요. 특히 궁합 부분에서는 서로의 성향과 충돌 포인트를
+              현실적으로 짚어주면서 대처 방향까지 알려주셔서 상담 후 앞으로의 계획을 세우기가 훨씬 편해졌습니다.
+              오래 해오신 내공이 느껴지는 시간이었어요.”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">사려*********</span>
+              <span class="rv-date">2025. 12. 11.</span>
+            </div>
+            <p class="rv-topic">사주 · 궁합 상담</p>
+            <blockquote class="rv-quote">
+              “사주 흐름부터 현재 상황까지 딱 맞게 짚어주셔서 놀랐어요. 궁합 상담도 단순한 좋고 나쁨이 아니라
+              서로 어떻게 맞춰가면 좋을지 구체적으로 알려주셔서 실질적인 도움이 됐습니다. 마음이 한결 가벼워졌어요.”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">전설*******</span>
+              <span class="rv-date">2025. 12. 10.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 흐름과 대처</p>
+            <blockquote class="rv-quote">
+              “답답한 기분이 풀리는 속시원함!! … 이유를 알게되니 앞으로 어떻게 대처해야할지도
+              자연적으로 깨닫게 되네요…”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">테르*</span>
+              <span class="rv-date">2025. 12. 9.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 온라인</p>
+            <blockquote class="rv-quote">
+              “사주도 온라인으로 쉽게 볼수있는 시대라니 정말 신기하네요~ 가볍게 봤는데 의외로 정확해서
+              놀랐어요 추천합니다!”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">우아*******</span>
+              <span class="rv-date">2025. 12. 9.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 연애와 일</p>
+            <blockquote class="rv-quote">
+              “연애나 일 관련해서 흐름을 말해주는데, 따로 설명 안 드렸는데도 비슷해서 놀랐구요!!
+              특히 조심해야 할 시기나 좋은 타이밍 얘기해준 부분이 지금 제 상황이랑 맞아떨어져서 신기했어요ㅎㅎ”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">신데***</span>
+              <span class="rv-date">2025. 12. 7.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 방문 없이</p>
+            <blockquote class="rv-quote">
+              “직접 방문하지 않고도 이렇게 자세한 사주 상담을 받을 수 있다니 너무 편하고 좋네요.
+              이것저것 꼼꼼하고 세세하게 봐주시고 궁금한 점 질문드리니 친절하게 답변도 해주셔서
+              마치 대면해서 사주 보는 기분이 들었어요. 만족스러웠어요.ㅎㅎ”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">맛있*********</span>
+              <span class="rv-date">2025. 12. 4.</span>
+            </div>
+            <p class="rv-topic">사주 상담 · 정확도</p>
+            <blockquote class="rv-quote">
+              “와 정말 소름이 돋아요 넘 정확하네요 신기해요”
+            </blockquote>
+          </article>
+
+          <article class="review">
+            <div class="rv-head">
+              <span class="rv-name">빨간*********</span>
+              <span class="rv-date">2025. 12. 3.</span>
+            </div>
+            <p class="rv-topic">사주 · 궁합 상담</p>
+            <blockquote class="rv-quote">
+              “사주, 궁합 보았는데 너무 잘 설명해주시고 궁금한 것들도 추가로 알려주셔서 좋았습니다.
+              이제껏 갓던 사주 상담소 중에 최고입니다!!”
+            </blockquote>
+          </article>
+        </div>
+
+        <p class="rv-more-foot">
+          <a href="https://kmong.com/@미래사주" target="_blank" rel="noopener">
+            <span>크몽 @미래사주에서 열 건 전체 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </p>
       </div>
     </div>
   </section>
