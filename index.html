@@ -91,7 +91,8 @@
     display:flex;align-items:center;justify-content:flex-start;gap:0;
     height:72px;
   }
-  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  /* 로고는 어떤 폭·글꼴 크기에서도 줄어들지 않게 고정한다 (줄어들면 한자가 메뉴 위로 넘쳐 겹친다) */
+  .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
   .brand .hanja{
     font-family:var(--sans);font-weight:700;font-size:21px;
     letter-spacing:.16em;color:var(--ink);white-space:nowrap;
@@ -100,8 +101,8 @@
     font-size:11px;letter-spacing:.24em;color:var(--ink-3);text-transform:uppercase;
     white-space:nowrap;
   }
-  /* 로고와 첫 메뉴 사이는 넉넉히, 메뉴는 오른쪽으로 붙여 로고와 떨어뜨린다 */
-  .nav{display:flex;align-items:center;gap:26px;flex-wrap:nowrap;margin-left:auto}
+  /* 로고와 첫 메뉴 사이는 최소 40px를 언제나 비운다. 자리가 모자라면 메뉴가 다음 줄로 내려간다 */
+  .nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;padding-left:40px;min-width:0}
   .nav a{
     font-size:13.5px;color:var(--ink-2);letter-spacing:.06em;position:relative;padding:4px 0;
     white-space:nowrap;transition:color .25s ease;
@@ -113,7 +114,7 @@
   .nav a:hover{color:var(--ink)}
   .nav a:hover::after{right:0}
   .header-tel{
-    display:inline-flex;align-items:center;gap:8px;margin-left:26px;
+    display:inline-flex;align-items:center;gap:8px;margin-left:26px;flex:0 0 auto;
     font-size:13px;letter-spacing:.05em;color:var(--ink);
     border:1px solid rgba(31,29,26,.28);border-radius:2px;
     padding:9px 16px;white-space:nowrap;transition:background .25s ease,border-color .25s ease,color .25s ease;
@@ -652,13 +653,31 @@
     .site-header .wrap{padding-left:20px;padding-right:20px}
     .nav{gap:14px}
     .nav a{font-size:11.5px;letter-spacing:.02em}
-    .site-header .wrap{height:64px}
     .brand{gap:9px}
     .brand .hanja{font-size:19px;letter-spacing:.12em}
     .brand-flag{height:22px}
     .header-tel{margin-left:16px;padding:8px 12px;font-size:11.5px}
   }
+  /* 한 줄에 다 들어가지 않는 폭(태블릿 세로·작은 창·글꼴 확대)에서는 두 줄로 내린다.
+     1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 6개 — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
+  @media (max-width:1100px){
+    .site-header .wrap{
+      display:grid;grid-template-columns:auto auto;grid-template-areas:"brand tel" "nav nav";
+      justify-content:space-between;align-items:center;
+      height:auto;min-height:64px;row-gap:2px;column-gap:20px;
+      padding-top:10px;padding-bottom:8px;
+    }
+    .brand{grid-area:brand;flex:none}
+    .header-tel{grid-area:tel;justify-self:end;margin-left:0}
+    .nav{
+      grid-area:nav;width:100%;margin-left:0;padding-left:0;padding-top:4px;
+      justify-content:space-between;gap:6px 18px;
+    }
+    /* 두 줄 헤더 높이만큼 앵커 자리도 내려 제목이 가리지 않게 */
+    section[id]{scroll-margin-top:112px}
+  }
   @media (max-width:760px){
+    .site-header .wrap{grid-template-columns:auto auto;grid-template-areas:"brand tel";row-gap:0}
     .nav{display:none}
     .header-tel{margin-left:auto}
   }
