@@ -459,6 +459,19 @@
   }
   .copyright .seal-mini{width:24px;opacity:.55;mix-blend-mode:multiply}
 
+  /* 약관 · 개인정보처리방침 · 사업자정보확인 (2026-12-05) */
+  .footer-legal{
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;gap:5px 22px;
+    font-size:12.5px;letter-spacing:.05em;color:var(--ink-3);
+  }
+  .footer-legal a{
+    color:var(--ink-2);border-bottom:1px solid transparent;padding-bottom:1px;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .footer-legal a:hover{color:var(--brand-deep);border-color:var(--brand-deep)}
+  .footer-legal a.privacy{font-weight:600;color:var(--ink)}
+
   :focus-visible{outline:2px solid var(--brand-deep);outline-offset:3px}
 
   /* ---------- reviews : 상담 후기 (2026-11-28) ---------- */
@@ -1311,6 +1324,12 @@
       <p><b>카톡</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
       <p class="biz-hours"><b>운영시간</b>09:00 ~ 22:00 (매주 일요일 휴무)</p>
     </div>
+
+    <nav class="footer-legal" aria-label="약관 및 사업자 정보">
+      <a href="terms.html">이용약관</a>
+      <a class="privacy" href="privacy.html">개인정보처리방침</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">사업자정보확인</a>
+    </nav>
 
     <div class="copyright">
       <span>© 2026 問津講院 · 문진강원. All rights reserved.</span>
