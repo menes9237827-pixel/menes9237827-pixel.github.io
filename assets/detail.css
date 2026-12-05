@@ -704,6 +704,16 @@ section[id]{scroll-margin-top:96px}
 .legal .doc-end a:hover{border-color:var(--brand-deep)}
 @media (max-width:620px){
   .legal-meta{padding:13px 15px;font-size:13px}
-  .legal table{min-width:520px;font-size:13px}
-  .legal th,.legal td{padding:9px 10px}
+  /* 좁은 화면에서는 표를 줄마다 쌓아 옆으로 밀지 않아도 다 보이게 한다 */
+  .legal .tbl{overflow:visible}
+  .legal table,.legal tbody,.legal tr,.legal td{display:block;width:100%;min-width:0}
+  .legal thead{display:none}
+  .legal tr{margin-top:12px;border:1px solid var(--line);background:rgba(252,249,243,.6)}
+  .legal tr:first-child{margin-top:0}
+  .legal td{border:0;border-top:1px solid var(--line-2);padding:10px 14px;font-size:13.5px}
+  .legal tr td:first-child{border-top:0;background:rgba(234,225,209,.6);font-weight:600;color:var(--ink)}
+  .legal td[data-label]::before{
+    content:attr(data-label);display:block;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-4);margin-bottom:2px;
+  }
 }
