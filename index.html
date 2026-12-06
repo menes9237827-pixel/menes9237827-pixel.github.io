@@ -532,7 +532,7 @@
   .reviews--kmong{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reviews--kmong .review{padding:22px 24px 20px}
   .reviews--kmong .rv-quote{margin:14px 0 0;font-size:14px;line-height:1.92}
-  .rv-more-foot{margin-top:22px;display:flex;justify-content:center}
+  .rv-more-foot{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px}
   .rv-more-foot a{
     display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;
     border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.13em;color:var(--ink-3);
@@ -553,6 +553,22 @@
   }
   .rv-all:hover{background:rgba(0,157,188,.09);border-color:var(--brand);transform:translateY(-1px)}
   .rv-all .arrow{letter-spacing:0}
+
+  /* ---------- 파란 원문 링크 · 더보기 (2026-12-06) ---------- */
+  .rv-link.rv-link-blue{color:#1D4ED8}
+  .rv-link.rv-link-blue span:first-child{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .rv-link.rv-link-blue:hover{color:#1E40AF}
+  .review[hidden]{display:none}
+  .rv-toggle{display:flex;justify-content:center;margin-top:28px}
+  .rv-toggle-btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 30px;border-radius:2px;cursor:pointer;
+    border:1px solid rgba(29,78,216,.35);background:rgba(255,255,255,.55);
+    font-family:var(--sans);font-size:14px;letter-spacing:.06em;color:#1D4ED8;
+    transition:background .25s ease,border-color .25s ease;
+  }
+  .rv-toggle-btn:hover{background:rgba(29,78,216,.07);border-color:#1D4ED8}
+  .rv-toggle-btn .rv-toggle-n{font-size:12.5px;letter-spacing:.02em;color:#3B5BC0}
+
   .rv-tag{
     margin-left:8px;padding:1px 6px;border:1px solid var(--line-2);border-radius:2px;
     font-size:9.5px;font-weight:500;letter-spacing:.06em;color:var(--ink-4);vertical-align:2px;
@@ -1091,12 +1107,14 @@
       </div>
 
       <p class="review-note">
-        아래 세 편은 예전 상호인 <b>미래산방 · 미래산방사주</b> 시절에 남겨 주신 실제 후기입니다.
-        지금은 <b>문진강원 · 미래사주</b>로 쓰고 있습니다. 원문은 각 글 아래의 링크에서 보실 수 있습니다.
-        크몽에서 받은 후기와 블로그 후기 전체는 ‘상담 후기 전체 보기’에 모았습니다.
+        아래 <b>열일곱 편</b>은 상담을 마치신 분들이 남겨 주신 실제 후기입니다.
+        처음에는 <b>세 편</b>만 보이고, <b>더보기</b>를 누르시면 열일곱 편이 모두 펼쳐집니다.
+        원문은 각 글 아래의 <b>파란 링크</b>에서 바로 보실 수 있습니다.
+        가운데 몇 편은 예전 상호인 <b>미래산방 · 미래산방사주</b> 시절에 남겨 주신 글이며, 지금은 <b>문진강원 · 미래사주</b>로 쓰고 있습니다.
+        서비스를 받고 쓴 글은 이름 옆에 <b>협찬</b>으로 표시했습니다.
       </p>
 
-      <div class="reviews">
+      <div class="reviews" id="rvGrid">
         <article class="review">
           <div class="rv-head">
             <span class="rv-name">토리맘</span>
@@ -1107,7 +1125,7 @@
             “사주 일주 확인을 하신 후 꼼꼼하게 대종사님이 상담을 차분하게 진행해 주셨어요.
             저 같은 경우 진로, 건강, 성격 이런 쪽으로 다양하게 말씀을 해주셨어요.”
           </blockquote>
-          <a class="rv-link" href="https://blog.naver.com/sky634/223783474818" target="_blank" rel="noopener">
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/sky634/223783474818" target="_blank" rel="noopener">
             <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
           </a>
         </article>
@@ -1121,7 +1139,7 @@
           <blockquote class="rv-quote">
             “제가 어떤 사람인지, 들을수록 깜짝 놀랐어요. 제가 아는 저에 대해 너무 잘 아시더라고요.”
           </blockquote>
-          <a class="rv-link" href="https://blog.naver.com/johana5587/223788046105" target="_blank" rel="noopener">
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/johana5587/223788046105" target="_blank" rel="noopener">
             <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
           </a>
         </article>
@@ -1136,10 +1154,225 @@
             “인간관계 진로고민 모두 시원하게 해결한 느낌이 들었답니다.
             엄청 세세하고 오랜 시간 동안 제 사주에 대해 풀이를 해주셔서 감사했어요.”
           </blockquote>
-          <a class="rv-link" href="https://blog.naver.com/haneu1_97/223730246819" target="_blank" rel="noopener">
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/haneu1_97/223730246819" target="_blank" rel="noopener">
             <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
           </a>
         </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">렘렘<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 3. 16.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 흐름과 성향</p>
+          <blockquote class="rv-quote">
+            <p>“MBTI는 우리가 질문지를 보고 체크해서 나온거라 당연히 나온 결과가 맞는 건데, 사주는 아무런 정보 없이 생년월일만 보고 내 인생의 흐름과 성향을 아는 거잖아요..! 너무 신기했어요.”</p>
+            <p>“직업운에 대해 궁금했는데 … 생각하지도 않았던 건강관리, 대인관계에 있어서 어떻게 하면 좋을지에 대해 오히려 얻어갈 수 있었음!”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/yulpaca1201/223798471946" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">밀크또치</span>
+            <span class="rv-date">2025. 3. 10.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 인생의 방향</p>
+          <blockquote class="rv-quote">
+            <p>“미래산방사주는 단순히 운세만 콕 짚고 예상하는 느낌이 아닌, 진짜 인생 방향 자체를 알려주는 방식이라 특별했답니다.”</p>
+            <p>“특히 요즘 같은 비대면 시대에 이보다 더 편한 서비스가 있을까 싶더라고요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/happylife901/223789941877" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">강남토박이</span>
+            <span class="rv-date">2025. 3. 9.</span>
+          </div>
+          <p class="rv-topic">전화 사주 상담 · 삶의 태도</p>
+          <blockquote class="rv-quote">
+            <p>“명리학적으로 해석하는 곳도 많고, 감성적으로 조언해주는 곳도 많았지만… 미래산방사주는 진짜 차원이 다르더라고요.”</p>
+            <p>“1시간 44분 동안이나 받았어요. … ‘내가 충분히 이해하고 납득할 때까지 하나하나 설명해주겠다’는 느낌이어서 너무 감동이었어요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/life_njob/223789674075" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">NO WHERE, NOW HERE<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 3. 7.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 기질과 방향</p>
+          <blockquote class="rv-quote">
+            <p>“그냥 ‘언제 좋은 일 생겨요~’ 이런 얘기나 듣지 않을까 싶었는데 상상과 완전히 차원이 달랐다. 이 상담은 내가가진 기질과 앞으로의 방향성을 더 깊이 이해하는 시간이었다.”</p>
+            <p>“사주란(즉 명리학이란) 운세를 보는 게 아니라, 마음을 다스리고 흐름을 읽는 게 사주의 본질이라는 걸 느끼게 해주심.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/zxcv7500/223788069783" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">SojuBeer</span>
+            <span class="rv-date">2025. 3. 2.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 흐름과 시기</p>
+          <blockquote class="rv-quote">
+            <p>“단순한 운세 풀이가 아니라, 사주의 흐름과 시기를 구체적으로 분석해 주시고, 조언을 잘 해주셨어요.”</p>
+            <p>“지루하지 않고 그냥 아는 분과 통화하는 느낌처럼 편안하게 통화해서 그런지 시간가는줄 몰랐답니다.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/aks3310/223780840253" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">수지<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 2. 28.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 가족과 일</p>
+          <blockquote class="rv-quote">
+            <p>“원하는 시간대에 집에서 편하게 비대면으로 궁금했던 것을 물어볼 수 있으니 너무 좋았고 성리학공부를 오래하신 선생님이라 더 믿음이 간 상담이었습니다 ^^”</p>
+            <p>“개인 것만 봐주실 거라 생각했는데 조금이나마 남편의 건강/ 운에 대해서도 말해주셔서 좋았고”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/felizmosu/223778450026" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">사랑하는 나에게<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 2. 18.</span>
+          </div>
+          <p class="rv-topic">전화 사주 상담 · 적성과 건강</p>
+          <blockquote class="rv-quote">
+            <p>“적성으로 보면 기자, 연구, 작가가 잘 맞다는 부분이 나왔는데 어쩜 비슷할까요..!!”</p>
+            <p>“이런 부분들이 많이 궁금했는데 상세하게 알려주셔서 좋았습니다.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/tig00515/223765134983" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">라라랜드</span>
+            <span class="rv-date">2025. 2. 15.</span>
+          </div>
+          <p class="rv-topic">궁합 상담 · 성향과 조율</p>
+          <blockquote class="rv-quote">
+            <p>“선생님께서 정말 친절하고 섬세하게 제 사주를 분석해 주셔서 좋았고, 제 자신을 객관적으로 바라볼 수 있는 기회가 되었어요!”</p>
+            <p>“전화 상담은 대면 상담과 달리 긴장감이 덜해서 더 자연스럽게 이야기를 나누는 느낌이었어요!”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/raralandv/223761084727" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">리노<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 2. 12.</span>
+          </div>
+          <p class="rv-topic">궁합 상담 · 배려와 안내</p>
+          <blockquote class="rv-quote">
+            <p>“상담 중 제가 어떻게 자세를 해야하는지 따뜻하고 친절하게 알려주시니 내담자를 정말 챙겨주시는구나, 여기는 좀 다른 곳과 다르네? 라는 느낌을 받았어요.”</p>
+            <p>“상담 이후 따로 문자를 하나 보내주셨는데 끝까지 진심으로 대해주시는게 느껴져서 너무 좋았습니다.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/legina_eco/223758511169" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">뚱뚱이<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 2. 10.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 결혼운과 시기</p>
+          <blockquote class="rv-quote">
+            <p>“막 신비로운 분위기를 내려고 하지 않고, 현실적으로 조곤조곤 풀어주셔서 부담 없이 들을 수 있었어요.”</p>
+            <p>“제 사주 흐름을 보면서 ‘과거에 한 번 결혼한 적이 있죠?’라고 하는 거예요. 순간 진짜 깜짝 놀라서 말문이 턱 막혔어요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/castle3909/223755556942" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">홍주노초파남보</span>
+            <span class="rv-date">2025. 2. 2.</span>
+          </div>
+          <p class="rv-topic">전화 사주 상담 · 명쾌함</p>
+          <blockquote class="rv-quote">
+            <p>“망설임 없이 명쾌한 분석을 해주시고 긍정적으로 사주풀이를 해주셔서 몬가 용기가 생겼어요.”</p>
+            <p>“막 몰아붙이는 느낌이 아니라 열린 마음으로 대화하는 느낌이고 겸손하게 말씀하셔서 오히려 더 신뢰감이 생기고 경청하게 된 것 같아요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/ossod_fare/223745354022" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">일상기록로그<span class="rv-tag">협찬</span></span>
+            <span class="rv-date">2025. 1. 20.</span>
+          </div>
+          <p class="rv-topic">사주 상담 · 안심과 조언</p>
+          <blockquote class="rv-quote">
+            <p>“고민이 많은 시기였는데 사주풀이를 통해 힘든시기가 있고 풀리는 시기도 있다는거에 안심이 되게도 하고”</p>
+            <p>“상담이 끝나고 내 사주를 넣어 올해 도움이 되는 … 섬세하게 챙겨주시니 감사하더라구요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://blog.naver.com/stella8429/223731466145" target="_blank" rel="noopener">
+            <span>네이버 블로그 원문 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">평화*******</span>
+            <span class="rv-date">2025. 12. 14.</span>
+          </div>
+          <p class="rv-topic">크몽 사주 상담 · 선택을 앞두고</p>
+          <blockquote class="rv-quote">
+            <p>“중요한 선택을 앞두고 많은 고민을 하다 상담을 받았는데 명쾌하게 설명해주셔서 넘 좋았어요ㅎㅎ 말씀의 깊이가 확실히 다르시고 친절하셔서 만족스럽네요~”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://kmong.com/@미래사주" target="_blank" rel="noopener">
+            <span>크몽 상담 후기 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="review" data-more hidden>
+          <div class="rv-head">
+            <span class="rv-name">투명*******</span>
+            <span class="rv-date">2025. 12. 11.</span>
+          </div>
+          <p class="rv-topic">크몽 궁합 상담 · 성향과 대처</p>
+          <blockquote class="rv-quote">
+            <p>“설명이 너무 명확해서 이해야가 잘 됐어요. 특히 궁합 부분에서는 서로의 성향과 충돌 포인트를 현실적으로 짚어주면서 대처 방향까지 알려주셔서 상담 후 앞으로의 계획을 세우기가 훨씬 편해졌습니다. 오래 해오신 내공이 느껴지는 시간이었어요.”</p>
+          </blockquote>
+          <a class="rv-link rv-link-blue" href="https://kmong.com/@미래사주" target="_blank" rel="noopener">
+            <span>크몽 상담 후기 보기</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="rv-toggle">
+        <button type="button" class="rv-toggle-btn" id="rvMoreBtn" aria-expanded="false" aria-controls="rvGrid">
+          <span class="rv-toggle-txt">더보기</span>
+          <span class="rv-toggle-n">(전체 17건)</span>
+        </button>
       </div>
 
       <div class="rv-more">
@@ -1147,7 +1380,7 @@
           <div>
             <p class="rv-more-lb">크몽 상담 후기 · 10건</p>
             <h3 class="rv-more-title">열 건 모두 5.0입니다</h3>
-            <p class="rv-more-desc">사주 · 궁합 상담을 마치신 분들이 크몽에 남긴 후기 열 건입니다. 결과물 만족도 · 친절한 상담 · 신속한 대응 세 항목이 모두 5.0이며, 아래는 그중 세 편을 옮긴 것입니다.</p>
+            <p class="rv-more-desc">사주 · 궁합 상담을 마치신 분들이 크몽에 남긴 후기 열 건입니다. 결과물 만족도 · 친절한 상담 · 신속한 대응 세 항목이 모두 5.0이며, 그중 두 편은 위 열일곱 편 가운데 함께 실었습니다.</p>
           </div>
           <div class="rv-scores" aria-label="크몽 상담 후기 지표">
             <div class="rv-score"><span>결과물 만족도</span><b>5.0</b></div>
@@ -1156,48 +1389,9 @@
           </div>
         </div>
 
-        <div class="reviews reviews--three">
-          <article class="review">
-            <div class="rv-head">
-              <span class="rv-name">평화*******</span>
-              <span class="rv-date">2025. 12. 14.</span>
-            </div>
-            <p class="rv-topic">사주 상담 · 선택을 앞두고</p>
-            <blockquote class="rv-quote">
-              “중요한 선택을 앞두고 많은 고민을 하다 상담을 받았는데 명쾌하게 설명해주셔서 넘 좋았어요ㅎㅎ
-              말씀의 깊이가 확실히 다르시고 친절하셔서 만족스럽네요~”
-            </blockquote>
-          </article>
-
-          <article class="review">
-            <div class="rv-head">
-              <span class="rv-name">투명*******</span>
-              <span class="rv-date">2025. 12. 11.</span>
-            </div>
-            <p class="rv-topic">궁합 상담 · 성향과 대처</p>
-            <blockquote class="rv-quote">
-              “설명이 너무 명확해서 이해야가 잘 됐어요. 특히 궁합 부분에서는 서로의 성향과 충돌 포인트를
-              현실적으로 짚어주면서 대처 방향까지 알려주셔서 상담 후 앞으로의 계획을 세우기가 훨씬 편해졌습니다.
-              오래 해오신 내공이 느껴지는 시간이었어요.”
-            </blockquote>
-          </article>
-
-          <article class="review">
-            <div class="rv-head">
-              <span class="rv-name">신데***</span>
-              <span class="rv-date">2025. 12. 7.</span>
-            </div>
-            <p class="rv-topic">사주 상담 · 방문 없이</p>
-            <blockquote class="rv-quote">
-              “직접 방문하지 않고도 이렇게 자세한 사주 상담을 받을 수 있다니 너무 편하고 좋네요.
-              이것저것 꼼꼼하고 세세하게 봐주시고 궁금한 점 질문드리니 친절하게 답변도 해주셔서
-              마치 대면해서 사주 보는 기분이 들었어요. 만족스러웠어요.ㅎㅎ”
-            </blockquote>
-          </article>
-        </div>
-
         <p class="rv-more-foot">
           <a class="rv-all" href="reviews.html">상담 후기 전체 보기 <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="https://kmong.com/@미래사주" target="_blank" rel="noopener">크몽에서 열 건 전체 보기 <span class="arrow" aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -1369,6 +1563,26 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('rvMoreBtn');
+  var grid=document.getElementById('rvGrid');
+  if(!btn||!grid) return;
+  var more=grid.querySelectorAll('.review[data-more]');
+  var txt=btn.querySelector('.rv-toggle-txt');
+  var num=btn.querySelector('.rv-toggle-n');
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    for(var i=0;i<more.length;i++){
+      if(open){more[i].setAttribute('hidden','');}else{more[i].removeAttribute('hidden');}
+    }
+    btn.setAttribute('aria-expanded',open?'false':'true');
+    txt.textContent=open?'더보기':'접기';
+    num.textContent=open?'(전체 17건)':'(세 편만 보기)';
+  });
+})();
+</script>
 
 </body>
 </html>
