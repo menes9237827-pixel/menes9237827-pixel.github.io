@@ -755,6 +755,7 @@
     transition:transform .32s cubic-bezier(.2,.7,.3,1);
   }
   .nh-overlay.is-open .nh-dialog{transform:none}
+  .nh-dialog:focus{outline:none}
   .nh-dialog img{
     display:block;width:auto;height:auto;
     max-width:100%;max-height:80vh;
@@ -1639,7 +1640,7 @@
 
 <!-- 휴휴재 대면 상담 안내 팝업 -->
 <div class="nh-overlay" id="hyuhyujae-notice-modal" role="dialog" aria-modal="true" aria-labelledby="nh-title" hidden>
-  <div class="nh-dialog">
+  <div class="nh-dialog" tabindex="-1">
     <h2 class="nh-title" id="nh-title" hidden>휴휴재 대면 상담 안내</h2>
     <button class="nh-x" type="button" aria-label="팝업 닫기">&times;</button>
     <img src="assets/notice-hyuhyujae.jpg" width="1080" height="1400" alt="미래사주 휴휴재 대면 상담 안내 — 당분간 토요일·일요일 오후 3시 이후 예약제, 반드시 사전 예약, 장소 전주 한옥마을 휴휴재, 예약·문의 010-3707-2331 카카오톡 menes011">
@@ -1668,8 +1669,8 @@
     overlay.hidden=false;
     document.body.style.overflow='hidden';
     requestAnimationFrame(function(){overlay.classList.add('is-open');});
-    var x=overlay.querySelector('.nh-x');
-    if(x) x.focus({preventScroll:true});
+    var dlg=overlay.querySelector('.nh-dialog');
+    if(dlg) dlg.focus({preventScroll:true});
   }
   function close(){
     if(!opened) return;
