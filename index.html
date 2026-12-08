@@ -733,6 +733,67 @@
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}
   }
+
+  /* ---------- 휴휴재 대면 상담 안내 팝업 ---------- */
+  .nh-overlay{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+    background:rgba(24,21,18,.58);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    opacity:0;transition:opacity .28s ease;
+  }
+  .nh-overlay[hidden]{display:none}
+  .nh-overlay.is-open{opacity:1}
+  .nh-dialog{
+    position:relative;display:flex;flex-direction:column;
+    width:auto;max-width:100%;max-height:92vh;
+    background:var(--paper);
+    border:1px solid rgba(31,29,26,.14);border-radius:2px;
+    box-shadow:0 26px 70px -26px rgba(20,16,10,.6);
+    transform:translateY(10px);
+    transition:transform .32s cubic-bezier(.2,.7,.3,1);
+  }
+  .nh-overlay.is-open .nh-dialog{transform:none}
+  .nh-dialog img{
+    display:block;width:auto;height:auto;
+    max-width:100%;max-height:80vh;
+    border-radius:2px 2px 0 0;
+  }
+  .nh-x{
+    position:absolute;top:7px;right:7px;z-index:2;
+    width:32px;height:32px;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(252,249,243,.92);color:var(--ink-2);
+    border:1px solid rgba(31,29,26,.16);border-radius:50%;
+    font-family:var(--sans);font-size:17px;line-height:1;
+    cursor:pointer;-webkit-appearance:none;appearance:none;
+    transition:background .2s ease,color .2s ease;
+  }
+  .nh-x:hover{background:#fff;color:var(--ink)}
+  .nh-foot{
+    display:flex;align-items:stretch;
+    border-top:1px solid rgba(31,29,26,.12);
+    background:var(--paper);
+  }
+  .nh-foot button{
+    flex:1 1 0;min-height:52px;padding:0 10px;
+    background:transparent;border:0;border-radius:0;
+    font-family:var(--sans);font-size:13.5px;letter-spacing:.04em;
+    color:var(--ink-3);cursor:pointer;-webkit-appearance:none;appearance:none;
+    transition:background .2s ease,color .2s ease;
+  }
+  .nh-foot button + button{
+    border-left:1px solid rgba(31,29,26,.12);
+    color:var(--ink);font-weight:600;
+  }
+  .nh-foot button:hover{background:rgba(31,29,26,.04)}
+  .nh-foot button:focus-visible,.nh-x:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  @media (max-width:400px){
+    .nh-overlay{padding:12px}
+    .nh-dialog img{max-height:78vh}
+    .nh-foot button{font-size:13px;min-height:50px}
+  }
 </style>
 </head>
 <body>
@@ -1573,6 +1634,86 @@
     txt.textContent=open?'더보기':'접기';
     num.textContent=open?'(전체 17건)':'(세 편만 보기)';
   });
+})();
+</script>
+
+<!-- 휴휴재 대면 상담 안내 팝업 -->
+<div class="nh-overlay" id="hyuhyujae-notice-modal" role="dialog" aria-modal="true" aria-labelledby="nh-title" hidden>
+  <div class="nh-dialog">
+    <h2 class="nh-title" id="nh-title" hidden>휴휴재 대면 상담 안내</h2>
+    <button class="nh-x" type="button" aria-label="팝업 닫기">&times;</button>
+    <img src="assets/notice-hyuhyujae.jpg" width="1080" height="1400" alt="미래사주 휴휴재 대면 상담 안내 — 당분간 토요일·일요일 오후 3시 이후 예약제, 반드시 사전 예약, 장소 전주 한옥마을 휴휴재, 예약·문의 010-3707-2331 카카오톡 menes011">
+    <div class="nh-foot">
+      <button type="button" id="nhToday">오늘 하루 보지 않기</button>
+      <button type="button" id="nhClose">닫기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('hyuhyujae-notice-modal');
+  if(!overlay) return;
+  var KEY='mjgw_notice_hyuhyujae_dismissed';
+  function pad(n){return (n<10?'0':'')+n}
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  try{
+    if(localStorage.getItem(KEY)===todayStr()) return;   // 오늘 하루 보지 않기 상태면 열지 않음
+  }catch(e){}
+  var img=overlay.querySelector('img');
+  var opened=false,lastFocus=null;
+  function open(){
+    if(opened) return;
+    opened=true;
+    lastFocus=document.activeElement;
+    overlay.hidden=false;
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){overlay.classList.add('is-open');});
+    var x=overlay.querySelector('.nh-x');
+    if(x) x.focus({preventScroll:true});
+  }
+  function close(){
+    if(!opened) return;
+    opened=false;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow='';
+    var done=function(){overlay.hidden=true;overlay.removeEventListener('transitionend',done);};
+    overlay.addEventListener('transitionend',done);
+    setTimeout(done,400);
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
+  }
+  overlay.addEventListener('click',function(e){if(e.target===overlay) close();});
+  var xBtn=overlay.querySelector('.nh-x');
+  if(xBtn) xBtn.addEventListener('click',close);
+  var closeBtn=document.getElementById('nhClose');
+  if(closeBtn) closeBtn.addEventListener('click',close);
+  var todayBtn=document.getElementById('nhToday');
+  if(todayBtn) todayBtn.addEventListener('click',function(){
+    try{localStorage.setItem(KEY,todayStr());}catch(e){}
+    close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!opened) return;
+    if(e.key==='Escape'){close();return;}
+    if(e.key==='Tab'){
+      var f=overlay.querySelectorAll('button');
+      if(!f.length) return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  function ready(){
+    if(img&&!img.complete){
+      var go=function(){setTimeout(open,80);};
+      img.addEventListener('load',go,{once:true});
+      img.addEventListener('error',go,{once:true});
+      setTimeout(open,2500);
+    }else{
+      setTimeout(open,180);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready);
+  else ready();
 })();
 </script>
 
