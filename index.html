@@ -623,8 +623,8 @@
     .reviews--kmong .rv-quote{font-size:13.5px}
   }
 
-  /* ---------- 주요 안내 배너 (2026-11-28) ---------- */
-  .notice-strip{padding:14px 0 0}
+  /* ---------- 주요 안내 배너 (2026-11-28 제작 · 2026-12-14 본문 맨 아래로 이동) ---------- */
+  .notice-strip{padding:clamp(22px,2.6vw,32px) 0 clamp(46px,5.4vw,72px);border-top:1px solid var(--line-2)}
   .notice-strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .nt{
     display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:15px;
@@ -662,7 +662,7 @@
     .nt-go span:first-child{display:none}
   }
   @media (max-width:900px){
-    .notice-strip{padding-top:11px}
+    .notice-strip{padding:20px 0 44px}
     .notice-strip .wrap{grid-template-columns:1fr;gap:9px}
     .nt:last-child{grid-column:auto;width:auto;justify-self:stretch}
     .nt{grid-template-columns:84px minmax(0,1fr) auto;gap:12px;padding:8px 13px 8px 8px}
@@ -767,67 +767,6 @@
     *{transition:none!important;animation:none!important}
   }
 
-  /* ---------- 휴휴재 대면 상담 안내 팝업 ---------- */
-  .nh-overlay{
-    position:fixed;inset:0;z-index:9999;
-    display:flex;align-items:center;justify-content:center;
-    padding:16px;
-    background:rgba(24,21,18,.58);
-    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
-    opacity:0;transition:opacity .28s ease;
-  }
-  .nh-overlay[hidden]{display:none}
-  .nh-overlay.is-open{opacity:1}
-  .nh-dialog{
-    position:relative;display:flex;flex-direction:column;
-    width:auto;max-width:100%;max-height:92vh;
-    background:var(--paper);
-    border:1px solid rgba(31,29,26,.14);border-radius:2px;
-    box-shadow:0 26px 70px -26px rgba(20,16,10,.6);
-    transform:translateY(10px);
-    transition:transform .32s cubic-bezier(.2,.7,.3,1);
-  }
-  .nh-overlay.is-open .nh-dialog{transform:none}
-  .nh-dialog:focus{outline:none}
-  .nh-dialog img{
-    display:block;width:auto;height:auto;
-    max-width:100%;max-height:80vh;
-    border-radius:2px 2px 0 0;
-  }
-  .nh-x{
-    position:absolute;top:7px;right:7px;z-index:2;
-    width:32px;height:32px;padding:0;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(252,249,243,.92);color:var(--ink-2);
-    border:1px solid rgba(31,29,26,.16);border-radius:50%;
-    font-family:var(--sans);font-size:17px;line-height:1;
-    cursor:pointer;-webkit-appearance:none;appearance:none;
-    transition:background .2s ease,color .2s ease;
-  }
-  .nh-x:hover{background:#fff;color:var(--ink)}
-  .nh-foot{
-    display:flex;align-items:stretch;
-    border-top:1px solid rgba(31,29,26,.12);
-    background:var(--paper);
-  }
-  .nh-foot button{
-    flex:1 1 0;min-height:52px;padding:0 10px;
-    background:transparent;border:0;border-radius:0;
-    font-family:var(--sans);font-size:13.5px;letter-spacing:.04em;
-    color:var(--ink-3);cursor:pointer;-webkit-appearance:none;appearance:none;
-    transition:background .2s ease,color .2s ease;
-  }
-  .nh-foot button + button{
-    border-left:1px solid rgba(31,29,26,.12);
-    color:var(--ink);font-weight:600;
-  }
-  .nh-foot button:hover{background:rgba(31,29,26,.04)}
-  .nh-foot button:focus-visible,.nh-x:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
-  @media (max-width:400px){
-    .nh-overlay{padding:12px}
-    .nh-dialog img{max-height:78vh}
-    .nh-foot button{font-size:13px;min-height:50px}
-  }
 </style>
 </head>
 <body>
@@ -854,39 +793,6 @@
 </header>
 
 <main id="top">
-
-  <!-- 주요 안내 배너 -->
-  <section class="notice-strip" aria-label="주요 안내">
-    <div class="wrap">
-      <a class="nt" href="saju.html#chulsan-taegil">
-        <span class="nt-thumb" aria-hidden="true"><img src="assets/chulsan-taegil-guide.jpg" alt="" width="1024" height="1536" loading="eager" decoding="async"></span>
-        <span class="nt-body">
-          <span class="nt-lb">出産擇日 · 주요 안내</span>
-          <span class="nt-title">출산택일 안내</span>
-          <span class="nt-desc">아이가 세상에 오는 날과 시각 · 1,000,000원</span>
-        </span>
-        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-      <a class="nt" href="juyeok-tarot.html#fees">
-        <span class="nt-thumb" aria-hidden="true"><img src="assets/juyeok-tarot-fee-guide.jpg" alt="" width="1024" height="1536" loading="eager" decoding="async"></span>
-        <span class="nt-body">
-          <span class="nt-lb">주역 타로 · 주요 안내</span>
-          <span class="nt-title">주역 타로 상담 비용 안내</span>
-          <span class="nt-desc">한국어 30분 30,000원부터 · 리뷰 작성 시 1만 원 할인</span>
-        </span>
-        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-      <a class="nt" href="juyeok-tarot.html">
-        <span class="nt-thumb" aria-hidden="true"><img src="assets/nt-tarot-class.webp" alt="" width="416" height="316" loading="eager" decoding="async"></span>
-        <span class="nt-body">
-          <span class="nt-lb">주역 타로 · 강의 모집</span>
-          <span class="nt-title">주역 타로 강의 모집</span>
-          <span class="nt-desc">홀리츠카 아이칭 카드로 배우는 64괘 실전 풀이 · 기본 20시간</span>
-        </span>
-        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
 
   <!-- HERO -->
   <section class="hero">
@@ -1125,7 +1031,7 @@
       </div>
 
       <div class="consult-note">
-        <p>술수 · 학문 · 영성 어느 분야든 문의는 전화·문자·이메일로 받습니다. 현재 처해진 상황과 궁금한 점을 먼저 들려주시면 그에 맞는 방향과 선택을 안내해 드립니다. 상담은 전화 상담으로 진행하며, 사주 상담은 사주 분석서로 정리해 이메일로 보내 드립니다. 대면 상담은 2027년 2월 이후부터 가능할 것으로 예상되며, 방문은 강의와 수강 상담 때에만 사전 예약으로 받습니다.</p>
+        <p>술수 · 학문 · 영성 어느 분야든 문의는 전화·문자·이메일로 받습니다. 현재 처해진 상황과 궁금한 점을 먼저 들려주시면 그에 맞는 방향과 선택을 안내해 드립니다. 상담은 전화 상담으로 진행하며, 사주 상담은 사주 분석서로 정리해 이메일로 보내 드립니다. 대면 상담은 당분간 전주 한옥마을 '휴휴재'에서 매주 토요일·일요일 오후 3시 이후 사전 예약제로 임시 운영하며, 문진강원(곤지산 본원) 대면 상담은 2027년 2월 이후부터 가능할 것으로 예상합니다. 그 전까지 본원 방문은 강의와 수강 상담 때에만 사전 예약으로 받습니다.</p>
         <a href="tel:01037072331">010-3707-2331</a>
       </div>
     </div>
@@ -1594,7 +1500,8 @@
             <li><span class="lb">이메일</span><a class="vl" href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></li>
             <li><span class="lb">운영시간</span><span class="vl">09:00 ~ 22:00 <span style="color:var(--ink-3)">· 매주 일요일 휴무</span></span></li>
             <li><span class="lb">문의</span><span class="vl">전화·문자 또는 공식 채널 메시지</span></li>
-            <li><span class="lb">방문</span><span class="vl">강의 · 수강 상담 때에만 사전 예약 <span style="color:var(--ink-3)">· 대면 상담은 2027년 2월 이후부터 예상</span></span></li>
+            <li><span class="lb">대면 상담</span><span class="vl">당분간 전주 한옥마을 '휴휴재' <span style="color:var(--ink-3)">· 매주 토요일·일요일 오후 3시 이후, 사전 예약제</span></span></li>
+            <li><span class="lb">본원 방문</span><span class="vl">강의 · 수강 상담 때에만 사전 예약 <span style="color:var(--ink-3)">· 본원 대면 상담은 2027년 2월 이후부터 예상</span></span></li>
           </ul>
         </div>
 
@@ -1610,6 +1517,39 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 주요 안내 배너 -->
+  <section class="notice-strip" aria-label="주요 안내">
+    <div class="wrap">
+      <a class="nt" href="saju.html#chulsan-taegil">
+        <span class="nt-thumb" aria-hidden="true"><img src="assets/chulsan-taegil-guide.jpg" alt="" width="1024" height="1536" loading="eager" decoding="async"></span>
+        <span class="nt-body">
+          <span class="nt-lb">出産擇日 · 주요 안내</span>
+          <span class="nt-title">출산택일 안내</span>
+          <span class="nt-desc">아이가 세상에 오는 날과 시각 · 1,000,000원</span>
+        </span>
+        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="nt" href="juyeok-tarot.html#fees">
+        <span class="nt-thumb" aria-hidden="true"><img src="assets/juyeok-tarot-fee-guide.jpg" alt="" width="1024" height="1536" loading="eager" decoding="async"></span>
+        <span class="nt-body">
+          <span class="nt-lb">주역 타로 · 주요 안내</span>
+          <span class="nt-title">주역 타로 상담 비용 안내</span>
+          <span class="nt-desc">한국어 30분 30,000원부터 · 리뷰 작성 시 1만 원 할인</span>
+        </span>
+        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="nt" href="juyeok-tarot.html">
+        <span class="nt-thumb" aria-hidden="true"><img src="assets/nt-tarot-class.webp" alt="" width="416" height="316" loading="eager" decoding="async"></span>
+        <span class="nt-body">
+          <span class="nt-lb">주역 타로 · 강의 모집</span>
+          <span class="nt-title">주역 타로 강의 모집</span>
+          <span class="nt-desc">홀리츠카 아이칭 카드로 배우는 64괘 실전 풀이 · 기본 20시간</span>
+        </span>
+        <span class="nt-go"><span>보기</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
@@ -1668,86 +1608,6 @@
     txt.textContent=open?'더보기':'접기';
     num.textContent=open?'(전체 17건)':'(세 편만 보기)';
   });
-})();
-</script>
-
-<!-- 휴휴재 대면 상담 안내 팝업 -->
-<div class="nh-overlay" id="hyuhyujae-notice-modal" role="dialog" aria-modal="true" aria-labelledby="nh-title" hidden>
-  <div class="nh-dialog" tabindex="-1">
-    <h2 class="nh-title" id="nh-title" hidden>휴휴재 대면 상담 안내</h2>
-    <button class="nh-x" type="button" aria-label="팝업 닫기">&times;</button>
-    <img src="assets/notice-hyuhyujae.jpg" width="1080" height="1400" alt="미래사주 휴휴재 대면 상담 안내 — 당분간 토요일·일요일 오후 3시 이후 예약제, 반드시 사전 예약, 장소 전주 한옥마을 휴휴재, 예약·문의 010-3707-2331 카카오톡 menes011">
-    <div class="nh-foot">
-      <button type="button" id="nhToday">오늘 하루 보지 않기</button>
-      <button type="button" id="nhClose">닫기</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var overlay=document.getElementById('hyuhyujae-notice-modal');
-  if(!overlay) return;
-  var KEY='mjgw_notice_hyuhyujae_dismissed';
-  function pad(n){return (n<10?'0':'')+n}
-  function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-  try{
-    if(localStorage.getItem(KEY)===todayStr()) return;   // 오늘 하루 보지 않기 상태면 열지 않음
-  }catch(e){}
-  var img=overlay.querySelector('img');
-  var opened=false,lastFocus=null;
-  function open(){
-    if(opened) return;
-    opened=true;
-    lastFocus=document.activeElement;
-    overlay.hidden=false;
-    document.body.style.overflow='hidden';
-    requestAnimationFrame(function(){overlay.classList.add('is-open');});
-    var dlg=overlay.querySelector('.nh-dialog');
-    if(dlg) dlg.focus({preventScroll:true});
-  }
-  function close(){
-    if(!opened) return;
-    opened=false;
-    overlay.classList.remove('is-open');
-    document.body.style.overflow='';
-    var done=function(){overlay.hidden=true;overlay.removeEventListener('transitionend',done);};
-    overlay.addEventListener('transitionend',done);
-    setTimeout(done,400);
-    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
-  }
-  overlay.addEventListener('click',function(e){if(e.target===overlay) close();});
-  var xBtn=overlay.querySelector('.nh-x');
-  if(xBtn) xBtn.addEventListener('click',close);
-  var closeBtn=document.getElementById('nhClose');
-  if(closeBtn) closeBtn.addEventListener('click',close);
-  var todayBtn=document.getElementById('nhToday');
-  if(todayBtn) todayBtn.addEventListener('click',function(){
-    try{localStorage.setItem(KEY,todayStr());}catch(e){}
-    close();
-  });
-  document.addEventListener('keydown',function(e){
-    if(!opened) return;
-    if(e.key==='Escape'){close();return;}
-    if(e.key==='Tab'){
-      var f=overlay.querySelectorAll('button');
-      if(!f.length) return;
-      var first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-    }
-  });
-  function ready(){
-    if(img&&!img.complete){
-      var go=function(){setTimeout(open,80);};
-      img.addEventListener('load',go,{once:true});
-      img.addEventListener('error',go,{once:true});
-      setTimeout(open,2500);
-    }else{
-      setTimeout(open,180);
-    }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready);
-  else ready();
 })();
 </script>
 
