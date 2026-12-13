@@ -719,7 +719,7 @@
     .header-tel{margin-left:16px;padding:8px 12px;font-size:11.5px}
   }
   /* 한 줄에 다 들어가지 않는 폭(태블릿 세로·작은 창·글꼴 확대)에서는 두 줄로 내린다.
-     1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 6개 — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
+     1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 7개(공지 포함) — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
   @media (max-width:1100px){
     .site-header .wrap{
       display:grid;grid-template-columns:auto auto;grid-template-areas:"brand tel" "nav nav";
@@ -796,6 +796,7 @@
       <a href="#reviews">상담 후기</a>
       <a href="#channels">공식 채널</a>
       <a href="#visit">오시는 길</a>
+      <a href="#notice">공지</a>
     </nav>
     <a class="header-tel" href="tel:01037072331">
       <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
@@ -1532,7 +1533,7 @@
   </section>
 
   <!-- 주요 안내 배너 -->
-  <section class="notice-strip" aria-label="공지">
+  <section class="notice-strip" id="notice" aria-label="공지">
     <div class="wrap">
       <div class="nt-head">
         <h2 class="nt-head-title">공지</h2>
@@ -1580,6 +1581,7 @@
         <a href="reviews.html">상담 후기</a>
         <a href="#channels">공식 채널</a>
         <a href="#visit">오시는 길</a>
+        <a href="#notice">공지</a>
       </nav>
     </div>
 
