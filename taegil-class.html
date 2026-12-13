@@ -2,13 +2,38 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07FKNRQMW"></script>
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-S07FKNRQMW');
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>택일법 · 궁합법 · 작명법 강의 · 問津講院 문진강원</title>
