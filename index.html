@@ -150,13 +150,16 @@
   }
   .nav a:hover{color:var(--ink)}
   .nav a:hover::after{right:0}
-  /* 언어 전환 (2026-12-15 영문판 en/index.html) */
-  .nav a.lang{
-    display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(31,29,26,.22);border-radius:2px;
-    font-size:11px;letter-spacing:.12em;color:var(--ink-2);line-height:1.4;
+  /* 언어 전환 (2026-12-15 영문판 en/index.html) — 전화 버튼 옆에 작은 EN */
+  .header-right{display:flex;align-items:center;gap:12px;margin-left:26px;flex:0 0 auto}
+  .header-right .header-tel{margin-left:0}
+  .lang-top{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    min-width:30px;padding:5px 7px;border:1px solid rgba(31,29,26,.22);border-radius:2px;
+    font-size:11px;letter-spacing:.1em;line-height:1.2;color:var(--ink-2);
+    transition:border-color .25s ease,color .25s ease,background .25s ease;
   }
-  .nav a.lang::after{display:none}
-  .nav a.lang:hover{border-color:var(--brand);color:var(--brand-deep);background:rgba(0,157,188,.06)}
+  .lang-top:hover{border-color:var(--brand);color:var(--brand-deep);background:rgba(0,157,188,.07)}
   .header-tel{
     display:inline-flex;align-items:center;gap:8px;margin-left:26px;flex:0 0 auto;
     font-size:13px;letter-spacing:.05em;color:var(--ink);
@@ -710,7 +713,7 @@
   }
   @media (max-width:1180px){
     .header-tel .label{display:none}
-    .header-tel{margin-left:20px}
+    .header-right{margin-left:20px}
     .nav{gap:20px}
     .nav a{font-size:12.5px}
     .brand .romaji{display:none}
@@ -719,6 +722,7 @@
     .nav{gap:18px}
     .nav a{font-size:12px}
     .header-tel{margin-left:18px;font-size:12px}
+    .header-right{margin-left:18px}
   }
   @media (max-width:820px){
     .site-header .wrap{padding-left:20px;padding-right:20px}
@@ -728,6 +732,7 @@
     .brand .hanja{font-size:19px;letter-spacing:.12em}
     .brand-flag{height:22px}
     .header-tel{margin-left:16px;padding:8px 12px;font-size:11.5px}
+    .header-right{margin-left:16px;gap:9px}
   }
   /* 한 줄에 다 들어가지 않는 폭(태블릿 세로·작은 창·글꼴 확대)에서는 두 줄로 내린다.
      1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 7개(공지 포함) — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
@@ -739,7 +744,7 @@
       padding-top:10px;padding-bottom:8px;
     }
     .brand{grid-area:brand;flex:none}
-    .header-tel{grid-area:tel;justify-self:end;margin-left:0}
+    .header-right{grid-area:tel;justify-self:end;margin-left:0}
     .nav{
       grid-area:nav;width:100%;margin-left:0;padding-left:0;padding-top:4px;
       justify-content:space-between;gap:6px 18px;
@@ -750,7 +755,7 @@
   @media (max-width:760px){
     .site-header .wrap{grid-template-columns:auto auto;grid-template-areas:"brand tel";row-gap:0}
     .nav{display:none}
-    .header-tel{margin-left:auto}
+    .header-right{margin-left:auto}
     section[id]{scroll-margin-top:84px}
   }
   @media (max-width:620px){
@@ -808,11 +813,13 @@
       <a href="#channels">공식 채널</a>
       <a href="#visit">오시는 길</a>
       <a href="#notice">공지</a>
-      <a class="lang" href="./en/" hreflang="en" lang="en">EN</a>
     </nav>
-    <a class="header-tel" href="tel:01037072331">
-      <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
-    </a>
+    <div class="header-right">
+      <a class="header-tel" href="tel:01037072331">
+        <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
+      </a>
+      <a class="lang-top" href="./en/" hreflang="en" lang="en">EN</a>
+    </div>
   </div>
 </header>
 
