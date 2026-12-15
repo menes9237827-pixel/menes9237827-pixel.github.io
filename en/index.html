@@ -430,6 +430,14 @@
     .figcap{font-size:10px;letter-spacing:.14em}
     .price-card dl{grid-template-columns:1fr auto}
   }
+  /* 인쇄·PDF 저장 시 바탕색과 강원기 색을 그대로 (2026-12-15) */
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#F7F2EA}
+    .site-header{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
+    .card,.review,.price-card,.travellers{break-inside:avoid}
+    .hero{padding-top:18px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}
