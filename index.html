@@ -42,6 +42,9 @@
 <meta name="naver-site-verification" content="607a60b7babc2525da083a24f3d8f171d8bdf2e3">
 <meta name="naver-site-verification" content="f8e4563477663bb54be6b6e0ac4dd2a68502f6f2" />
 <meta name="google-site-verification" content="PySfKF6PKYz4nGIW45XATTEuHK1hNic9n15zQVLeszo" />
+<link rel="alternate" hreflang="ko" href="https://menes9237827-pixel.github.io/">
+<link rel="alternate" hreflang="en" href="https://menes9237827-pixel.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://menes9237827-pixel.github.io/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -147,6 +150,13 @@
   }
   .nav a:hover{color:var(--ink)}
   .nav a:hover::after{right:0}
+  /* 언어 전환 (2026-12-15 영문판 en/index.html) */
+  .nav a.lang{
+    display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(31,29,26,.22);border-radius:2px;
+    font-size:11px;letter-spacing:.12em;color:var(--ink-2);line-height:1.4;
+  }
+  .nav a.lang::after{display:none}
+  .nav a.lang:hover{border-color:var(--brand);color:var(--brand-deep);background:rgba(0,157,188,.06)}
   .header-tel{
     display:inline-flex;align-items:center;gap:8px;margin-left:26px;flex:0 0 auto;
     font-size:13px;letter-spacing:.05em;color:var(--ink);
@@ -798,6 +808,7 @@
       <a href="#channels">공식 채널</a>
       <a href="#visit">오시는 길</a>
       <a href="#notice">공지</a>
+      <a class="lang" href="./en/" hreflang="en" lang="en">EN</a>
     </nav>
     <a class="header-tel" href="tel:01037072331">
       <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
