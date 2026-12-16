@@ -651,6 +651,24 @@ section[id]{scroll-margin-top:96px}
   *{transition:none!important;animation:none!important}
 }
 
+/* ---------- 언어 전환 버튼 (2026-12-16 사주 편 영문 saju.html · en/saju.html) ----------
+   전화 버튼 옆에 작은 EN / 한국어. 이 두 쪽에서만 씁니다. */
+.header-right{display:flex;align-items:center;gap:8px;flex:none}
+.header-right .header-tel{margin-left:0}
+.lang-top{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:32px;padding:5px 8px;border:1px solid rgba(31,29,26,.22);border-radius:2px;
+  font-size:11px;letter-spacing:.08em;line-height:1.2;color:var(--ink-2);white-space:nowrap;
+  transition:border-color .25s ease,color .25s ease,background .25s ease;
+}
+.lang-top:hover{border-color:var(--brand);color:var(--brand-deep);background:rgba(0,157,188,.07)}
+@media (max-width:1199px){
+  .header-right{grid-area:tel;justify-self:end}
+}
+@media (max-width:620px){
+  .lang-top{font-size:10.5px;padding:4px 7px;min-width:30px}
+}
+
 /* ---------- 약관 · 개인정보처리방침 (2026-12-05) ---------- */
 .legal{padding:clamp(34px,4.4vw,60px) 0 clamp(46px,5.6vw,76px);border-top:1px solid var(--line-2)}
 .legal-meta{
