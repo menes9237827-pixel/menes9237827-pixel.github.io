@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical I Ching Reading — Munjin Gangwon, Jeonju</title>
+<meta name="description" content="A classical I Ching reading from Munjin Gangwon in Jeonju. Twenty-five years on one path, reading the sixty-four hexagrams and their 384 lines from the original text to show where you stand now and when to move forward or hold back. One-to-one by phone, with a written reading sent by email. In-person consultation from 1 March 2027; visits only for class enquiries by prior appointment.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="alternate" hreflang="ko" href="https://menes9237827-pixel.github.io/juyeok.html">
+<link rel="alternate" hreflang="en" href="https://menes9237827-pixel.github.io/en/juyeok.html">
+<link rel="alternate" hreflang="x-default" href="https://menes9237827-pixel.github.io/juyeok.html">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Munjin Gangwon">
+<meta property="og:title" content="Classical I Ching Reading — Munjin Gangwon, Jeonju">
+<meta property="og:description" content="The sixty-four hexagrams and their 384 lines read from the original text, for where you stand now and when to move. Written reading by email.">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/en/juyeok.html">
+<meta property="og:image" content="https://menes9237827-pixel.github.io/assets/hanok-yard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/detail.css">
+<style>
+  /* 이 쪽(en/juyeok.html)만의 영문 조판 — detail.css는 한국어 본문에 맞춰져 있어 글자 폭만 조금 넓힌다 */
+  body{
+    font-family:"Noto Sans","Noto Sans KR","Noto Sans CJK KR",-apple-system,"Segoe UI",sans-serif;
+    word-break:normal;letter-spacing:.004em;
+  }
+  .ph-card dl>div{grid-template-columns:92px 1fr;gap:14px}
+  .ph-card dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+  .quote .en{margin-top:10px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .quote .src{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+  .prose p.pt{padding-left:1.1em}
+  .prepare .lb{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;min-width:110px}
+  .two-track h3 span{letter-spacing:.1em;text-transform:uppercase;margin-left:10px}
+  .rv-topic{letter-spacing:.1em;text-transform:uppercase}
+  .cta-list li{grid-template-columns:94px 1fr}
+  .cta-list .lb{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .fee-head .han{letter-spacing:.14em}
+  .cta-list .map-lnk{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--ink-2);
+    border-bottom:1px solid rgba(31,29,26,.3);padding-bottom:1px}
+  .cta-list .map-lnk:hover{color:var(--brand-deep);border-color:var(--brand-deep)}
+  .kr-addr{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-3);letter-spacing:.01em}
+  @media (max-width:620px){
+    .ph-card dl>div{grid-template-columns:80px 1fr;gap:10px}
+    .cta-list li{grid-template-columns:80px 1fr}
+    .prepare .lb{min-width:0}
+    /* 좁은 화면에서 빵부스러기가 두 줄로 갈라질 때 끝에 대시만 남지 않게 */
+    .crumb .dash{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Munjin Gangwon — home">
+      <img class="flag brand-flag" src="../assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="Page menu">
+      <a href="#top" aria-current="page">I Ching</a>
+      <a href="#fees">Fees</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-tel" href="tel:+821037072331">
+        <span class="dot" aria-hidden="true"></span><span class="label">Call</span> +82 10-3707-2331
+      </a>
+      <a class="lang-top" href="../juyeok.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phero" id="top">
+    <div class="wrap">
+      <nav class="crumb" aria-label="You are here">
+        <a href="./">Munjin Gangwon</a>
+        <span aria-hidden="true">·</span>
+        <a class="here" href="./#readings">Divination</a>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="now">Classical I Ching Reading</span>
+      </nav>
+
+      <div class="phero-grid">
+        <div>
+          <p class="num">貳<span>I Ching reading</span></p>
+          <h1>Classical I Ching Reading</h1>
+          <p class="hanja-sub" lang="zh-Hant">周易 · 占</p>
+          <p class="ph-lead">By the light of the sixty-four hexagrams and their 384 lines, I read where you stand now and when to move. This is the specialty Munjin Gangwon has carried along one path for twenty-five years.</p>
+          <div class="ph-actions">
+            <a class="btn btn-solid" href="tel:+821037072331">Call or message</a>
+            <a class="btn btn-ghost" href="mailto:menes9237827@gmail.com">Email us</a>
+          </div>
+        </div>
+
+        <aside class="ph-card" aria-label="At a glance">
+          <span class="sym-wm card-wm" aria-hidden="true"></span>
+          <p class="cap">AT A GLANCE</p>
+          <dl>
+            <div><dt>Field</dt><dd>Classical I Ching reading</dd></div>
+            <div><dt>Format</dt><dd>One to one by phone; written I Ching reading sent by email</dd></div>
+            <div><dt>Process</dt><dd>We hear where you stand after your first enquiry and agree the schedule and the scope</dd></div>
+            <div><dt>Visits</dt><dd>Only for class and course enquiries, by prior appointment</dd></div>
+            <div><dt>In person</dt><dd>Resuming from 1 March 2027</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+821037072331">+82 10-3707-2331</a></dd></div>
+            <div><dt>Channels</dt><dd class="ch-cell"><div class="chips">
+              <a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#FEE500"/><g transform="translate(5.6 4.9) scale(0.867)"><path fill="#FFFFFF" d="M12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875z"/><path fill="#3C1E1E" d="M8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"/></g></svg></span><span>KakaoTalk</span></a>
+              <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></span><span>Naver Blog</span></a>
+              <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="igCard2" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".52" stop-color="#D62976"/><stop offset=".74" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igCard2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>Instagram</span></a>
+              <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span>YouTube</span></a>
+              <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="8.5" height="14" viewBox="10.4 3.8 19.7 32.4" xmlns="http://www.w3.org/2000/svg"><path fill="#FF6F0F" d="M20.269 15.922c-5.093 0-9.221 4.002-9.221 9.046 0 6.973 9.246 10.674 9.22 10.664-.025.01 9.222-3.69 9.222-10.664 0-5.044-4.129-9.046-9.221-9.046Zm0 12.707c-.69 0-1.365-.203-1.94-.583a3.468 3.468 0 0 1-1.285-1.551 3.426 3.426 0 0 1 .757-3.767 3.52 3.52 0 0 1 3.804-.75 3.482 3.482 0 0 1 1.567 1.274 3.432 3.432 0 0 1-.434 4.365 3.52 3.52 0 0 1-2.469 1.012Z"/><path fill="#00A05B" d="M22.345 4.399c-2.152 0-3.65 1.489-3.886 3.242-2.87-.785-5.118 1.368-5.118 3.751 0 1.818 1.258 3.286 2.943 3.763 1.357.384 3.799.098 3.799.098-.012-.587.534-1.232 1.376-1.82 2.396-1.669 4.271-2.455 4.56-4.732.304-2.376-1.482-4.302-3.674-4.302Z"/></svg></span><span>Daangn</span></a>
+              </div></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">意</span>What this reading is</h2>
+      <p class="h2lead">What the field covers</p>
+      <div class="prose">
+          <p>An I Ching reading is not the casting of a hexagram to guess at good or ill fortune. A hexagram is set up for the matter you ask about, and through its image (象) and its words (辭) one reads what situation the matter is actually in now. The reading is not a verdict but <strong>a map of the situation</strong>.</p>
+          <p>Munjin Gangwon has kept to the I Ching for twenty-five years on a single path. The reading rests on the original words — the judgement on the hexagram (卦辭) and the texts of its lines (爻辭), the Commentary on the Judgement (彖傳) and the Commentary on the Image (象傳) — and sets out how the answer changes with which line has moved.</p>
+          <p>The I Ching does not look at an event by itself. Heaven and earth, the time and the place, oneself and the other: it reads the event within the whole of these entwined relations. Here lies the principle of wholeness (全體性), one of the central ideas of the book. That is why an I Ching reading suits the question “How shall this be done, and when should I move?” better than “Will it work or not?”</p>
+          <blockquote class="quote">
+            <img class="quote-sym" src="../assets/symbol-ink.png" alt="" width="16" height="16">
+            <p class="cn" lang="zh-Hant">君子以 作事謀始</p>
+            <p class="en">The noble one, in undertaking a work, takes thought for its beginning.</p>
+            <p class="src">The I Ching · Commentary on the Image, Song Hexagram (訟)</p>
+          </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">勸</span>Who this is for</h2>
+      <p class="h2lead">If even one of these fits, you may begin there</p>
+      <ul class="who">
+            <li>
+              <span class="n" aria-hidden="true">01</span>
+              <div><h3>You have a decision before you and a question to put</h3><p>Before a thing hard to undo — a business, a change of work, an investment — you want to see when to go forward and when to hold back.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">02</span>
+              <div><h3>Matters between people lie heavy on your mind</h3><p>In a contract, a deal, a lawsuit, or a quarrel with someone close, you want to know how far to go and where to stop.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">03</span>
+              <div><h3>Something is waiting on its time</h3><p>In a sale, a move, the opening of a business — where timing decides the outcome — you want to know when it is better to act.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">04</span>
+              <div><h3>You do not want to ask the oracle again and again out of habit</h3><p>Rather than asking the same thing many times and losing your balance, you want to ask once, properly, and judge for yourself.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">05</span>
+              <div><h3>You want the answer of the I Ching in the language of your own life</h3><p>Not stopping at memorising the names and readings of the hexagrams, you want to hear how they apply to what you face now.</p></div>
+            </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">式</span>How it works</h2>
+      <p class="h2lead">One to one — by phone, with a written I Ching reading sent by email</p>
+      <ol class="steps">
+          <li class="step">
+            <p class="k">一</p>
+            <h3>You settle what you are asking</h3>
+            <p>A vague question brings a vague answer. Together we set out the situation you are in now and the matter you wish to ask.</p>
+          </li>
+          <li class="step">
+            <p class="k">二</p>
+            <h3>The hexagram is cast</h3>
+            <p>The hexagram is cast in the traditional way, and we note which line has moved.</p>
+          </li>
+          <li class="step">
+            <p class="k">三</p>
+            <h3>The words of the hexagram and its lines are read</h3>
+            <p>The judgement and the line texts, with the Commentary on the Judgement and the Commentary on the Image, are read against the original, and the situation you are in and its time are set out.</p>
+          </li>
+          <li class="step">
+            <p class="k">四</p>
+            <h3>You are given the answer and its time</h3>
+            <p>What to watch for, when to move and what to wait for are set out together.</p>
+          </li>
+      </ol>
+      <div class="two-track">
+          <div class="track">
+            <h3>By phone<span>Phone · email · written reading</span></h3>
+            <p>We ask together by phone, and the hexagram cast and its reading are written up as an I Ching analysis and sent to you by email. A reading by email alone is also possible.</p>
+          </div>
+          <div class="track">
+            <h3>In person<span>Only for class and course enquiries</span></h3>
+            <p>I am writing at present, so in-person consultation is suspended for the time being. Face-to-face consultation is expected to be possible from 1 March 2027, and such visits are taken only for class and course enquiries, by prior appointment.</p>
+          </div>
+      </div>
+      <div class="prepare">
+          <span class="lb">Question</span><span>The situation you stand in now, and the one thing you wish to know. Please describe the actual circumstances in detail.</span>
+          <span class="lb">Circumstances</span><span>A rough account of the people involved, the period and the scale</span>
+          <span class="lb">Saju</span><span>The date and hour of your birth (lunar), as the reading takes the whole picture together</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">深</span>The depth of this work</h2>
+      <p class="h2lead">The classics are the ground; the guidance is fitted to where you stand now</p>
+      <ul class="depths">
+          <li>
+            <p class="k" aria-hidden="true">久</p>
+            <h3>Twenty-five years on one path</h3>
+            <p>Built on the Eastern philosophy of nature and the Four Books and Three Classics, I have studied the I Ching for twenty-five years. I know how to sit long with one reading rather than many.</p>
+          </li>
+          <li>
+            <p class="k" aria-hidden="true">文</p>
+            <h3>Answered from the original text</h3>
+            <p>The grounds of the answer are looked for in the judgements, the lines, and the commentaries on them. No unfounded assertion is made.</p>
+          </li>
+          <li>
+            <p class="k" aria-hidden="true">止</p>
+            <h3>The reason is given with the answer</h3>
+            <p>I do not simply say stop. When it is time to hold back, I say so calmly, and give the reason with it.</p>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="fees">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">費</span>Fees</h2>
+      <p class="h2lead">Starting fees for the I Ching reading and its class</p>
+
+      <div class="fee-block">
+        <div class="fee-head"><h3>Consultations and classes</h3><span class="han">占 · 講</span></div>
+        <ul class="fee-list">
+          <li><span class="nm">I Ching reading<em>priced by the matter · fees vary</em></span><span class="pr">100,000 KRW~</span></li>
+          <li><span class="nm">One-cut reading<em>one question · answered by message</em></span><span class="pr">15,000 KRW</span></li>
+          <li><span class="nm">I Ching divination class<em>from the first principles to a finished reading</em></span><span class="pr q">On request</span></li>
+        </ul>
+      </div>
+
+      <div class="hours">
+        <span class="lb">HOURS</span>
+        <span class="v">09:00 – 22:00</span>
+        <span class="sub">Closed Sundays · consultations are arranged by phone, text or email</span>
+      </div>
+
+      <p class="fee-foot">The amounts shown are starting prices and <b>vary with the scope and the length of the matter.</b> Class fees are quoted separately according to the course and the size of the group.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">問</span>Questions asked often</h2>
+      <div class="faq">
+          <details open>
+            <summary><span class="q" aria-hidden="true">Q</span><span>May I ask the same thing two or three times?</span></summary>
+            <div class="a">The Meng hexagram (蒙) of the I Ching says: 初筮告 再三瀆 瀆則不告 — the first casting is answered; to ask again and again is to take it lightly, and what is taken lightly is not answered. Ask once, properly; when the situation has changed, ask again then.</div>
+          </details>
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span><span>What if the hexagram that comes up is not a good one?</span></summary>
+            <div class="a">A hexagram only shows the situation; it does not corner the person. Setting out with you where to take care and what time to wait for — that is what the reading is for.</div>
+          </details>
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span><span>Can I have a reading without a saju chart?</span></summary>
+            <div class="a">Yes. The hexagram is cast from the question alone. If your saju chart is looked at as well, the reading can go deeper.</div>
+          </details>
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span><span>Can I come to the house for a reading?</span></summary>
+            <div class="a">I am writing at present, so for the time being readings are by phone, with the written I Ching analysis sent by email. Face-to-face consultation is expected to be possible from 1 March 2027, and visits are taken only for class and course enquiries, by prior appointment.</div>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <span class="sym-wm cta-wm" aria-hidden="true"></span>
+        <div>
+          <h2 class="h2"><span class="hanja" aria-hidden="true">緣</span>Enquiries</h2>
+          <p class="h2lead">When you know what you would like to ask, tell me by phone, text or email. We begin by setting out the question together. The starting fees are above; the schedule and the final fee are settled in conversation.</p>
+          <p class="cta-note">If the phone is not answered, leave a text or an email and it will be returned as soon as it is seen.</p>
+        </div>
+        <ul class="cta-list">
+          <li><span class="lb">Phone</span><a class="big" href="tel:+821037072331">+82 10-3707-2331</a></li>
+          <li><span class="lb">Email</span><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></li>
+          <li class="ch-row"><span class="lb">Channels</span><div class="chips">
+              
+              <a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#FEE500"/><g transform="translate(5.6 4.9) scale(0.867)"><path fill="#FFFFFF" d="M12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875z"/><path fill="#3C1E1E" d="M8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"/></g></svg></span><span>KakaoTalk channel</span></a>
+              <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></span><span>Naver Blog</span></a>
+              <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="igCta2" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".52" stop-color="#D62976"/><stop offset=".74" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igCta2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>Instagram</span></a>
+              <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span>YouTube</span></a>
+              <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="9.7" height="16" viewBox="10.4 3.8 19.7 32.4" xmlns="http://www.w3.org/2000/svg"><path fill="#FF6F0F" d="M20.269 15.922c-5.093 0-9.221 4.002-9.221 9.046 0 6.973 9.246 10.674 9.22 10.664-.025.01 9.222-3.69 9.222-10.664 0-5.044-4.129-9.046-9.221-9.046Zm0 12.707c-.69 0-1.365-.203-1.94-.583a3.468 3.468 0 0 1-1.285-1.551 3.426 3.426 0 0 1 .757-3.767 3.52 3.52 0 0 1 3.804-.75 3.482 3.482 0 0 1 1.567 1.274 3.432 3.432 0 0 1-.434 4.365 3.52 3.52 0 0 1-2.469 1.012Z"/><path fill="#00A05B" d="M22.345 4.399c-2.152 0-3.65 1.489-3.886 3.242-2.87-.785-5.118 1.368-5.118 3.751 0 1.818 1.258 3.286 2.943 3.763 1.357.384 3.799.098 3.799.098-.012-.587.534-1.232 1.376-1.82 2.396-1.669 4.271-2.455 4.56-4.732.304-2.376-1.482-4.302-3.674-4.302Z"/></svg></span><span>Daangn</span></a>
+              </div></li>
+          <li><span class="lb">Visits</span><span>Only for class and course enquiries, by prior appointment</span></li>
+          <li><span class="lb">Address</span><span>7-30 Gonjisan 3-gil, Wansan-gu, Jeonju, Republic of Korea<span class="kr-addr" lang="ko">전북특별자치도 전주시 완산구 곤지산3길 7-30</span><a class="map-lnk" href="https://www.google.com/maps/search/?api=1&amp;query=7-30+Gonjisan+3-gil,+Wansan-gu,+Jeonju,+Jeollabuk-do,+South+Korea" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">他</span>Other pages</h2>
+      <div class="pager five">
+          <a class="pg" href="./">
+            <span>
+              <span class="pn">01 · HOME</span>
+              <h3>The house at the ford</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="saju.html">
+            <span>
+              <span class="pn">02 · SAJU</span>
+              <h3>Saju · Compatibility · Date Selection · Naming</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="./#readings">
+            <span>
+              <span class="pn">03 · ALL FIELDS</span>
+              <h3>Readings and classes</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="./#travellers">
+            <span>
+              <span class="pn">04 · VISITORS</span>
+              <h3>Korean Tarot at Hyuhyujae</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="../juyeok.html" hreflang="ko" lang="ko">
+            <span>
+              <span class="pn">KO · 한국어</span>
+              <h3>이 편의 한국어 원문</h3>
+            </span>
+            <span class="go"><span>열기</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="../assets/flag-sm.png" alt="Munjin Gangwon flag" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="Footer menu">
+        <a href="./">Home</a>
+        <a href="./#readings">Readings</a>
+        <a href="./#travellers">Korean Tarot</a>
+        <a href="#fees">Fees</a>
+        <a href="#faq">Questions</a>
+        <a href="#contact">Contact</a>
+        <a href="../juyeok.html" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>Business</b>Munjin Gangwon</p>
+      <p><b>Registration</b>528-09-03342</p>
+      <p><b>Address</b>7-30 Gonjisan 3-gil, Wansan-gu, Jeonju, Jeollabuk-do, Republic of Korea</p>
+      <p><b>Phone</b><a href="tel:+821037072331">+82 10-3707-2331</a></p>
+      <p><b>Email</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>KakaoTalk</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p class="biz-ch"><b>Hours</b>09:00 – 22:00, Korea time (closed Sundays)</p>
+    </div>
+
+    <nav class="footer-legal" aria-label="Terms and business information">
+      <a href="../terms.html" hreflang="ko" lang="ko">Terms of Service (Korean)</a>
+      <a class="privacy" href="../privacy.html" hreflang="ko" lang="ko">Privacy Policy (Korean)</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">Business information (FTC)</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · Munjin Gangwon. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
