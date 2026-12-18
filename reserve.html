@@ -683,7 +683,7 @@
                 <input type="checkbox" id="fAgree">
                 <span>개인정보 수집·이용에 동의합니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span>
               </label>
-              <p class="sub">받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)</p>
+              <p class="sub" id="agreeSub">받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)</p>
             </div>
 
             <p class="err" id="err3" hidden></p>
@@ -1300,6 +1300,7 @@
   var err3=$('err3');
   var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
   var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
+  var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
 
   function syncBirth(){
     var isClass = (S.cat==='class');
@@ -1329,6 +1330,10 @@
     if(ok) ok.innerHTML = isClass
       ? '<b>예약 신청서가 정상 접수되었습니다!</b> 확인한 뒤 방문 상담 날짜와 시간을 확정해 연락드립니다.'
       : '<b>예약 신청서가 정상 접수되었습니다!</b> 입금(계좌이체 또는 제로페이)이 확인되면 확정 연락을 드립니다.';
+    var ag=$('agreeSub');
+    if(ag) ag.textContent = isClass
+      ? '받는 항목 — 성함·연락처·이메일·질문 내용 / 쓰는 목적 — 수강 상담 접수와 방문 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)'
+      : AGREE_SUB_DEFAULT;
   }
   var receiptTelBox=$('receiptTelBox'), fReceiptTel=$('fReceiptTel');
   function receiptOn(){
