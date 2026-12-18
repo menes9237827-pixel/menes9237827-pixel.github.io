@@ -36,7 +36,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>문진강원 예약 · 선결제 · 問津講院</title>
+<title>문진강원 예약 · 선결제 안내 · 問津講院</title>
 <meta name="description" content="문진강원 상담·강의 예약. 전화·이메일·방문·휴휴재 주말·강의 수강 상담 중 하나를 고르고, 달력에서 날짜와 시간을 정한 뒤 계좌이체 또는 제로페이로 선결제하시면 예약이 확정됩니다.">
 <meta name="theme-color" content="#F7F2EA">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -44,7 +44,7 @@
 <link rel="canonical" href="https://menes9237827-pixel.github.io/reserve.html">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="문진강원 예약 · 선결제 · 問津講院">
+<meta property="og:title" content="문진강원 예약 · 선결제 안내 · 問津講院">
 <meta property="og:description" content="상담·강의를 고르고 날짜와 시간을 정해 선결제로 예약하십시오. 전화·이메일·본원 방문·휴휴재 주말·강의 수강 상담.">
 <meta property="og:image" content="assets/hanok-yard.jpg">
 <meta property="og:url" content="https://menes9237827-pixel.github.io/reserve.html">
@@ -57,7 +57,7 @@
   [hidden]{display:none !important}
   .rsv-phero{padding:clamp(26px,4vw,46px) 0 clamp(20px,3vw,30px)}
   .rsv-head .num{margin-top:clamp(18px,2.6vw,26px)}
-  .rsv-head h1{margin-top:12px}
+  .rsv-head h1{margin-top:12px;font-size:clamp(33px,5.2vw,56px);letter-spacing:-.01em}
   .rsv-head .ph-lead{margin-top:clamp(18px,2.4vw,24px);padding-top:0;border-top:0;max-width:44em}
   .rsv-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:clamp(18px,2.4vw,24px)}
   .rsv-notes li{
@@ -260,7 +260,9 @@
   .sum dd .amt{font-size:17px;font-weight:700;color:var(--seal)}
   .sum dd.pre{white-space:pre-wrap;font-size:13px;color:var(--ink-2)}
 
-  .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+  .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;align-items:start}
+  .pay-amt{margin-top:10px;font-size:13px;color:var(--ink-2)}
+  .pay-amt b{font-size:16px;color:var(--seal);letter-spacing:.01em}
   .pay{border:1px solid var(--line);background:#fff;padding:16px 16px 18px}
   .pay .ph{display:flex;align-items:center;gap:9px;margin-bottom:12px}
   .pay .ph .no{
@@ -292,12 +294,11 @@
   .btn-brand:hover{background:#00566a;transform:translateY(-1px)}
   .send-tip{margin-top:14px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
   .send-tip b{color:var(--ink-2)}
-  .done{
+  .posted{
     margin-top:18px;padding:14px 16px;border:1px solid rgba(0,104,126,.35);background:rgba(0,157,188,.07);
     font-size:13px;line-height:1.75;color:var(--ink-2);
   }
-  .done[hidden]{display:none}
-  .done b{color:var(--brand-deep)}
+  .posted b{color:var(--brand-deep)}
 
   .rf{margin-top:18px;border:1px solid var(--line);background:var(--hanji-2)}
   .rf .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--ink-3)}
@@ -395,12 +396,12 @@
         <span aria-hidden="true">·</span>
         <a class="here" href="reserve.html">예약</a>
         <span class="dash" aria-hidden="true">—</span>
-        <span class="now">문진강원 예약 · 선결제</span>
+        <span class="now">예약 · 선결제 안내</span>
       </nav>
 
       <div class="rsv-head">
-        <p class="num">豫<span>예약 · 선결제</span></p>
-        <h1>문진강원 예약 · 선결제</h1>
+        <p class="num">問<span>문진강원 · 미래사주</span></p>
+        <h1>예약 · 선결제 안내</h1>
         <p class="hanja-sub">豫約 · 先決濟</p>
         <p class="ph-lead">
           다섯 가지 상담 가운데 하나를 고르시고, 달력에서 날짜와 시간을 정하신 뒤 신청자 정보를 적어 주십시오.
@@ -651,6 +652,7 @@
                 <div class="ph"><span class="no">1</span><span class="tt">계좌이체</span></div>
                 <p class="acct" id="acctNo">농협 352-2351-5222-93</p>
                 <p class="owner">예금주 문종남</p>
+                <p class="pay-amt">입금하실 금액 <b id="payAmt">—</b></p>
                 <button type="button" class="copy-btn" id="copyAcct">
                   <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
                   계좌번호 복사
@@ -683,7 +685,7 @@
               <b>카카오톡 채널</b> <a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">pf.kakao.com/_pguvX</a> ·
               <b>문자</b> <a href="sms:01037072331" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">010-3707-2331</a>
             </p>
-            <div class="done" id="doneBox" hidden>
+            <div class="posted" id="doneBox" hidden>
               <b>접수 안내</b> — 입금과 동시에 예약이 확정됩니다.
               보내신 신청서와 입금이 확인되는 대로 신청서에 적어 주신 연락처로 회신드립니다.
               입금자명이 신청자 성함과 다르시면 카카오톡 채널로 한 말씀만 남겨 주십시오.
@@ -1161,6 +1163,8 @@
       html+='<div><dt>'+rows[i][0]+'</dt><dd>'+rows[i][1]+'</dd></div>';
     }
     sumList.innerHTML=html;
+    var amtEl=$('payAmt');
+    if(amtEl) amtEl.textContent = won(p?p.price:0);
     buildMail();
   }
 
