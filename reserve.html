@@ -226,7 +226,7 @@
   .fm textarea{min-height:132px;padding:12px;line-height:1.75;resize:vertical}
   .fm input:focus,.fm select:focus,.fm textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,157,188,.14)}
   .fm input::placeholder,.fm textarea::placeholder{color:#A79E8F}
-  .bd-row{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .bd-row{display:grid;grid-template-columns:88px minmax(0,1fr) 104px 86px;gap:8px}
   .sex-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
   .sex{position:relative;display:inline-flex}
   .sex input{position:absolute;opacity:0;width:1px;height:1px}
@@ -344,8 +344,7 @@
   }
   @media (max-width:640px){
     .form-grid{grid-template-columns:1fr}
-    .bd-row{grid-template-columns:88px minmax(0,1fr);grid-auto-rows:auto}
-    .bd-row select:last-child{grid-column:1/-1}
+    .bd-row{grid-template-columns:86px minmax(0,1fr)}
     .steps .t{font-size:10px;letter-spacing:-.01em}
     .steps .n{width:25px;height:25px;font-size:11.5px}
     .steps li::before{left:calc(50% + 15px);right:calc(-50% + 15px);top:12px}
@@ -588,7 +587,12 @@
                     <option value="음력(윤달)">음력(윤달)</option>
                   </select>
                   <input type="date" id="fBd" aria-label="생년월일" min="1900-01-01" max="2026-12-31">
-                  <input type="time" id="fBtime" aria-label="태어난 시간">
+                  <select id="fBhour" aria-label="태어난 시">
+                    <option value="">태어난 시 모름</option>
+                  </select>
+                  <select id="fBmin" aria-label="태어난 분">
+                    <option value="">분 모름</option>
+                  </select>
                 </div>
                 <div class="sex-row" role="radiogroup" aria-label="성별">
                   <label class="sex"><input type="radio" name="sex" value="남"><span>남</span></label>
@@ -1115,7 +1119,8 @@
     S.tel  = ($('fTel').value||'').trim();
     S.cal  = $('fCal').value;
     S.bd   = $('fBd').value;
-    S.btime= $('fBtime').value;
+    var bh=$('fBhour').value, bm=$('fBmin').value;
+    S.btime= bh ? (bh+'시'+(bm?' '+bm+'분':'')) : '';
     var sexEl=document.querySelector('input[name="sex"]:checked');
     S.sex = sexEl ? sexEl.value : '';
     S.email= ($('fEmail').value||'').trim();
@@ -1253,6 +1258,24 @@
       if(target===4){ var mm=valid3(); if(mm){ goStep(3); err3.textContent=mm; err3.hidden=false; return; } goStep(4); return; }
     }
   });
+
+  /* 태어난 시·분 고르기 채우기 */
+  (function fillBtime(){
+    var h=$('fBhour'), m=$('fBmin');
+    if(!h || !m) return;
+    var html='<option value="">태어난 시 모름</option>';
+    for(var i=0;i<24;i++){
+      var v=(i<10?'0':'')+i;
+      html+='<option value="'+v+'">'+v+'시</option>';
+    }
+    h.innerHTML=html;
+    var mh='<option value="">분 모름</option>';
+    for(var j=0;j<60;j+=10){
+      var mv=(j<10?'0':'')+j;
+      mh+='<option value="'+mv+'">'+mv+'분</option>';
+    }
+    m.innerHTML=mh;
+  })();
 
   /* 시작 */
   syncBirth(); syncEmailReq(); markStep(1);
