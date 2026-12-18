@@ -646,7 +646,7 @@
               </p>
 
               <label class="fm wide">
-                <span class="lb">회신 이메일 <span class="req" id="emailReq" hidden>*</span><span class="opt" id="emailOpt">이메일 상담을 고르시면 반드시 적어 주십시오</span></span>
+                <span class="lb">회신 이메일 <span class="req" id="emailReq" hidden>*</span><span class="opt" id="emailOpt">선택</span></span>
                 <input type="email" id="fEmail" inputmode="email" autocomplete="email" placeholder="example@email.com">
               </label>
 
@@ -1224,8 +1224,8 @@
   function syncEmailReq(){
     var isEmail=(S.cat==='email');
     emailReq.hidden = !isEmail;
-    emailOpt.hidden = isEmail;
-    emailOpt.textContent = isEmail ? '' : '이메일 상담을 고르시면 반드시 적어 주십시오';
+    emailOpt.hidden = false;
+    emailOpt.textContent = isEmail ? '이메일 상담은 필수' : '선택';
   }
 
   function readForm(){
