@@ -117,6 +117,13 @@
   .k::before{content:"";width:22px;height:1px;background:var(--seal);flex:none}
   .h2{font-size:clamp(18px,2.4vw,21px);font-weight:700;letter-spacing:.01em;line-height:1.5;margin:0}
   .hint{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink-3)}
+  /* 2단계 안내 문구 — 크기와 대비를 키워 잘 보이게 */
+  #calSub{
+    display:inline-block;margin-top:12px;padding:9px 14px;
+    font-size:clamp(15px,1.9vw,17px);font-weight:700;line-height:1.55;
+    color:var(--brand-deep);background:rgba(0,157,188,.1);
+    border-left:3px solid var(--brand);
+  }
 
   /* 1단계 — 메뉴판 */
   .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:9px;margin-top:16px}
@@ -262,6 +269,13 @@
   .sex input:focus-visible+span{outline:2px solid var(--seal);outline-offset:2px}
   .yn span{min-width:0;padding:0 18px;line-height:1.45;min-height:46px;text-align:center}
   .hide-box[hidden]{display:none}
+  .receipt-tel-box{margin-top:12px;padding:12px 14px;border:1px solid var(--brand);background:rgba(0,157,188,.06)}
+  .receipt-tel-box .lb{margin-bottom:7px}
+  .q-guide{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    font-size:13.5px;line-height:1.7;font-weight:500;color:var(--brand-deep);
+    background:rgba(0,157,188,.075);border-left:3px solid var(--brand);
+  }
   .birth-off{
     margin-top:16px;padding:13px 16px;border:1px dashed var(--line);
     font-size:13px;line-height:1.7;color:var(--ink-3);background:rgba(241,234,222,.5);
@@ -438,14 +452,14 @@
       </nav>
 
       <div class="rsv-head">
-        <p class="num">問<span>문진강원 · 미래사주</span></p>
+        <p class="num"><span>문진강원 · 미래사주</span></p>
         <h1>예약 · 선결제 안내</h1>
         <p class="hanja-sub">豫約 · 先決濟</p>
         <p class="ph-lead">
           다섯 가지 상담 가운데 하나를 고르시고, 달력에서 날짜와 시간을 정하신 뒤 신청자 정보를 적어 주십시오.
-          신청서를 보내시고 계좌이체 또는 제로페이로 결제하시면 예약이 확정됩니다.
+          결제하시고 신청서를 보내시면 예약이 확정됩니다.
         </p>
-        <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>신청서만 보내시고 입금하지 않으시면 자리가 잡히지 않습니다. 입금 확인 뒤 연락드립니다.</small></p>
+        <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.</small></p>
         <ul class="rsv-notes">
           <li><b>4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.</span></li>
           <li><b>선결제</b><span>입금과 동시에 예약이 확정됩니다.</span></li>
@@ -647,7 +661,7 @@
                   <label class="sex"><input type="radio" name="sex" value="남"><span>남</span></label>
                   <label class="sex"><input type="radio" name="sex" value="여"><span>여</span></label>
                 </div>
-                <p class="hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주를 풀 수 있습니다.</p>
+                <p class="hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.</p>
               </div>
 
               <label class="fm wide">
@@ -661,15 +675,17 @@
                   <label class="sex"><input type="radio" name="receipt" value="아니오" checked><span>아니오</span></label>
                   <label class="sex"><input type="radio" name="receipt" value="예"><span>예 (입력하신 연락처로 발급)</span></label>
                 </div>
-                <div class="hide-box" id="receiptTelBox" hidden style="margin-top:12px">
-                  <input type="tel" id="fReceiptTel" inputmode="tel" placeholder="현금영수증 발급용 휴대폰 번호" aria-label="현금영수증 발급용 휴대폰 번호">
-                  <p class="hint" style="margin-top:8px">연락처와 같은 번호면 그대로 두셔도 됩니다. 다른 번호로 발급받으시려면 고쳐 적어 주십시오.</p>
+                <div class="receipt-tel-box hide-box" id="receiptTelBox" hidden>
+                  <label class="lb" for="fReceiptTel">현금영수증 발급용 휴대폰 번호 <span class="req">*</span></label>
+                  <input type="tel" id="fReceiptTel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-label="현금영수증 발급용 휴대폰 번호">
+                  <p class="hint" style="margin-top:8px">연락처와 같은 번호면 그대로 두셔도 됩니다. 다른 번호로 발급받으시려면 이 칸을 고쳐 적어 주십시오.</p>
                 </div>
               </div>
 
               <label class="fm wide">
                 <span class="lb">질문사항 <span class="req" id="qReq">*</span></span>
-                <textarea id="fQ" placeholder="현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요."></textarea>
+                <span class="q-guide" id="qGuide" hidden></span>
+                <textarea id="fQ" maxlength="5000" placeholder="현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요."></textarea>
               </label>
             </div>
 
@@ -705,7 +721,7 @@
 
           <div class="blk" id="classFreeNote" hidden>
             <p class="k">수강 상담 안내</p>
-            <p class="pay-note" style="margin-top:10px"><b>수강 · 강의 방문 상담은 무료입니다.</b> 결제 없이 신청서만 보내 주십시오. 적어 주신 배우고 싶으신 과목과 지금까지 공부하신 정도를 보고, 방문 상담 날짜와 시간을 확정해 연락드립니다. 날짜를 바꾸시거나 오시기 어려우시면 카카오톡 채널이나 010-3707-2331로 미리 알려 주십시오.</p>
+            <p class="pay-note" style="margin-top:10px"><b>수강 · 강의 방문 상담은 무료입니다.</b> 날짜를 바꾸시거나 오시기 어려우시면 카카오톡 채널이나 010-3707-2331로 미리 알려 주십시오.</p>
           </div>
 
           <div class="blk" id="payBlk">
@@ -842,16 +858,16 @@
 
   /* ---------- 상품 ---------- */
   var PRODUCTS = [
-    {id:'onepick',   nm:'원컷 주역점',      ds:'50자 문자·카톡 핵심 판단',  price:15000,  cats:['phone','email']},
-    {id:'saju',      nm:'사주 상담',        ds:'원국으로 기질과 처해진 상황', price:100000, cats:['phone','email','visit','hyu']},
-    {id:'juyeok',    nm:'주역점',           ds:'괘로 지금의 자리와 나아갈 때', price:100000, cats:['phone','email','visit','hyu']},
-    {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        price:100000, cats:['phone','email','visit','hyu']},
-    {id:'gammyeong', nm:'감명',             ds:'이름의 뜻과 소리 풀이',      price:100000, cats:['phone','email','visit','hyu']},
-    {id:'gunghap',   nm:'심층 궁합',        ds:'두 사람의 사주를 함께',      price:200000, cats:['phone','email','visit','hyu'], unit:'2인'},
-    {id:'taegil1',   nm:'택일',             ds:'일을 정하는 날 받기',        price:200000, cats:['phone','email','visit','hyu'], unit:'1인'},
-    {id:'taegil2',   nm:'택일',             ds:'일을 정하는 날 받기',        price:300000, cats:['phone','email','visit','hyu'], unit:'2인'},
-    {id:'jakmyeong', nm:'작명 · 개명',      ds:'이름 짓기와 이름 고치기',    price:500000, cats:['phone','email','visit','hyu']},
-    {id:'chulsan',   nm:'출산택일',         ds:'아이를 낳을 날 고르기',      price:1000000,cats:['phone','email','visit']},
+    {id:'onepick',   nm:'원컷 주역점',      ds:'카톡, 문자 카드 발송',      price:15000,  cats:['phone','email']},
+    {id:'saju',      nm:'사주 상담',        ds:'사주팔자로 나의 기질과 처해진 상황', price:100000, cats:['phone','email','visit','hyu']},
+    {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      price:100000, cats:['phone','email','visit']},
+    {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        price:100000, cats:['phone','email','visit']},
+    {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        price:100000, cats:['phone','email']},
+    {id:'gunghap',   nm:'심층 궁합',        ds:'두 사람의 사주를 함께',      price:200000, cats:['phone','email'], unit:'2인'},
+    {id:'taegil1',   nm:'택일',             ds:'일을 정하는 날 받기',        price:200000, cats:['phone','email'], unit:'1인'},
+    {id:'taegil2',   nm:'택일',             ds:'일을 정하는 날 받기',        price:300000, cats:['phone','email'], unit:'2인'},
+    {id:'jakmyeong', nm:'작명 · 개명',      ds:'이름 짓기와 이름 고치기',    price:500000, cats:['phone','email']},
+    {id:'chulsan',   nm:'출산택일',         ds:'아이를 낳을 날 고르기',      price:1000000,cats:['phone','email']},
     {id:'tarot-in30',nm:'주역 타로 (내국인)', ds:'30분', price:30000, cats:['hyu']},
     {id:'tarot-in60',nm:'주역 타로 (내국인)', ds:'60분', price:60000, cats:['hyu']},
     {id:'tarot-ex30',nm:'주역 타로 (외국인)', ds:'30분', price:40000, cats:['hyu']},
@@ -860,7 +876,8 @@
     {id:'cls-tarot',   nm:'주역 타로 강의', ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
     {id:'cls-myeongri',nm:'명리학 강의',   ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
     {id:'cls-saseo',   nm:'사서삼경 강의', ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-hanmun',  nm:'한문 강의',     ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']}
+    {id:'cls-hanmun',  nm:'한문 강의',     ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
+    {id:'cls-wonmun',  nm:'주역원문강의',  ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']}
   ];
 
   var CATS = {
@@ -974,7 +991,7 @@
     markStep(n);
     if(n===2){ prepCalendar(); }
     if(n===4){ renderSummary(); syncSendState(); }
-    if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); }
+    if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); syncQGuide(); }
     try{ shell.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ shell.scrollIntoView(); }
   }
 
@@ -1040,6 +1057,7 @@
       priceLabel.textContent = CATS[S.cat].no+'. '+CATS[S.cat].nm+' — '+prodTitle(p);
       priceAmt.textContent = won(p.price);
     } else { priceBar.hidden=true; }
+    syncQGuide();
     err1.hidden=true;
   });
 
@@ -1277,6 +1295,26 @@
   var err3=$('err3');
   var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
   var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
+  var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래 계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
+  var Q_S_ONEPICK='원컷주역점은 구체적인 질문과 함께 자신의 상황을 자세히 설명해 주시면 더 명확한 답변을 해드릴 수 있습니다.';
+  var Q_S_TAROT='주역타로는 구체적인 질문과 현재 처한 상황을 자세히 설명해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
+  var Q_S_GAMMYEONG='감명은 감명하시려는 이름을 구체적으로 말씀해 주세요.';
+  var Q_SAJU_BASED={saju:1, career:1, gunghap:1, taegil1:1, taegil2:1, jakmyeong:1, chulsan:1};
+  function qGuideFor(prodId){
+    if(!prodId) return '';
+    if(prodId==='onepick') return Q_S_ONEPICK;
+    if(prodId==='gammyeong') return Q_S_GAMMYEONG;
+    if(prodId.indexOf('tarot-')===0) return Q_S_TAROT;
+    if(Q_SAJU_BASED[prodId]) return Q_S_SAJU;
+    return '';
+  }
+  function syncQGuide(){
+    var g=$('qGuide'), fQ=$('fQ');
+    if(!fQ) return;
+    var txt = (S.cat==='class') ? '' : qGuideFor(S.prod);
+    if(g){ g.textContent=txt; g.hidden=!txt; }
+    fQ.placeholder = (S.cat==='class') ? Q_PH_CLASS : Q_PH_DEFAULT;
+  }
   var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
 
   function syncBirth(){
@@ -1289,8 +1327,7 @@
   /* 5번 수강 상담일 때는 무료 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
   function syncClassFlow(){
     var isClass = (S.cat==='class');
-    var fQ=$('fQ');
-    if(fQ) fQ.placeholder = isClass ? Q_PH_CLASS : Q_PH_DEFAULT;
+    syncQGuide();
     var rb=$('receiptBox');
     if(rb) rb.hidden = isClass;
     var n3=$('step3Next');
