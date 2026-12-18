@@ -710,7 +710,7 @@
 
           <div class="blk" id="classFreeNote" hidden>
             <p class="k">수강 상담 안내</p>
-            <p class="pay-note" style="margin-top:10px"><b>수강 · 강의 방문 상담은 무료입니다.</b> 결제 없이 신청서만 보내 주십시오. 적어 주신 배우고 싶으신 과목과 지금까지 공부하신 정도를 보고, 방문 상담 날짜와 시간을 확정해 연락드립니다.</p>
+            <p class="pay-note" style="margin-top:10px"><b>수강 · 강의 방문 상담은 무료입니다.</b> 결제 없이 신청서만 보내 주십시오. 적어 주신 배우고 싶으신 과목과 지금까지 공부하신 정도를 보고, 방문 상담 날짜와 시간을 확정해 연락드립니다. 날짜를 바꾸시거나 오시기 어려우시면 카카오톡 채널이나 010-3707-2331로 미리 알려 주십시오.</p>
           </div>
 
           <div class="blk" id="payBlk">
@@ -774,7 +774,7 @@
             </div>
           </div>
 
-          <div class="rf">
+          <div class="rf" id="refundBlk">
             <p class="cap">취소 · 환불 규정</p>
             <ol>
               <li>신청 접수 <b>24시간 이내</b> 취소 — 전액 환불 (100%)</li>
@@ -1326,6 +1326,8 @@
     if(fn) fn.hidden = !isClass;
     var pb=$('payBlk');
     if(pb) pb.hidden = isClass;
+    var rf=$('refundBlk');
+    if(rf) rf.hidden = isClass;
     var ok=$('okMsg');
     if(ok) ok.innerHTML = isClass
       ? '<b>예약 신청서가 정상 접수되었습니다!</b> 확인한 뒤 방문 상담 날짜와 시간을 확정해 연락드립니다.'
