@@ -166,7 +166,7 @@
 
   /* 2단계 — 달력 */
   .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(20px,3.4vw,38px);margin-top:16px;align-items:start}
-  .cal{width:100%;max-width:430px}
+  .cal{width:100%;max-width:none}
   .cal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
   .cal-top .ttl{font-size:16px;font-weight:700;letter-spacing:.04em}
   .cal-mv{
@@ -209,6 +209,19 @@
   .time-tip{margin-top:10px;font-size:12px;line-height:1.6;color:var(--ink-3)}
   .slot-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .slot-head .k{margin:0}
+
+  /* 두 달력 나란히 */
+  .cal-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+  .cal-card{border:1px solid var(--line);background:#fff;padding:14px 14px 16px}
+  .cal-card.off{opacity:.62;background:rgba(252,249,243,.6)}
+  .cal-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cal-ttl{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+  .cal-sub{margin-top:3px;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em}
+  .cal-badge{flex:none;font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:2px;background:var(--brand-deep);color:#fff}
+  .cal-badge.off{background:var(--hanji-3);color:var(--ink-3)}
+  .cal-email{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
+  .slot-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .slot-box .slot-head{margin-bottom:2px}
 
   /* 3단계 — 신청자 정보 */
   .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:16px}
@@ -338,6 +351,7 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:860px){
+    .cal-duo{grid-template-columns:1fr}
     .cal-wrap{grid-template-columns:1fr}
     .cal{max-width:none}
     .sum dl>div{grid-template-columns:70px minmax(0,1fr)}
@@ -511,45 +525,67 @@
           <div class="blk">
             <p class="k">2단계</p>
             <h2 class="h2" id="calHead">날짜와 시간을 고르십시오</h2>
-            <p class="hint" id="calSub">달력에서 날짜를, 오른쪽에서 시간을 골라 주십시오.</p>
+            <p class="hint" id="calSub">고르신 상담에 맞는 달력이 열립니다. 두 달력 가운데 지금 쓰시는 달력은 청록색 표시가 붙어 있습니다.</p>
 
-            <div class="cal-wrap">
-              <div class="cal">
+            <div class="cal-duo">
+              <div class="cal-card" id="calCardA">
+                <div class="cal-card-head">
+                  <p class="cal-ttl">일반 상담 캘린더</p>
+                  <span class="cal-badge" id="badgeA">사용 중</span>
+                </div>
+                <p class="cal-sub">전화 · 이메일 · 본원 방문 · 휴휴재</p>
                 <div class="cal-top">
-                  <button type="button" class="cal-mv" id="calPrev" aria-label="이전 달">‹</button>
-                  <p class="ttl" id="calTitle" aria-live="polite">2027년 1월</p>
-                  <button type="button" class="cal-mv" id="calNext" aria-label="다음 달">›</button>
+                  <button type="button" class="cal-mv" id="calPrevA" aria-label="일반 상담 캘린더 이전 달">‹</button>
+                  <p class="ttl" id="calTitleA" aria-live="polite">2027년 1월</p>
+                  <button type="button" class="cal-mv" id="calNextA" aria-label="일반 상담 캘린더 다음 달">›</button>
                 </div>
                 <div class="cal-dow" aria-hidden="true">
                   <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
                 </div>
-                <div class="cal-grid" id="calGrid"></div>
-                <div class="cal-legend">
-                  <span><i style="background:#00687E"></i>고르신 날</span>
-                  <span><i style="background:#EAE1D1"></i>고를 수 없는 날</span>
-                </div>
-                <p class="cal-note" id="calNote"></p>
-              </div>
-
-              <div class="slot-side">
-                <div id="timeWrap" hidden>
+                <div class="cal-grid" id="calGridA"></div>
+                <p class="cal-note" id="calNoteA"></p>
+                <p class="cal-email" id="emailNoteA" hidden>365일 연중 가능합니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.</p>
+                <div class="slot-box" id="timeWrapA" hidden>
                   <div class="slot-head">
                     <p class="k">시간</p>
-                    <span class="hint" style="margin:0" id="timeHint"></span>
+                    <span class="hint" id="timeHintA"></span>
                   </div>
-                  <div class="time-grid" id="timeGrid" role="radiogroup" aria-label="시간"></div>
-                  <p class="time-tip" id="timeTip"></p>
+                  <div class="time-grid" id="timeGridA" role="radiogroup" aria-label="일반 상담 시간"></div>
+                  <p class="time-tip" id="timeTipA"></p>
                 </div>
-                <div id="emailNote" hidden>
-                  <p class="k">365일 연중 가능</p>
-                  <p class="hint" style="margin-top:6px">
-                    이메일 상담은 시간을 정하지 않으십니다. 위에서 <b>분석서를 받으실 날</b>만 골라 주십시오.
-                    신청서와 입금이 확인되면 그 날까지 정성껏 풀어 쓴 분석서를 보내 드립니다.
-                  </p>
+              </div>
+
+              <div class="cal-card" id="calCardB">
+                <div class="cal-card-head">
+                  <p class="cal-ttl">수강 · 강의 방문 상담</p>
+                  <span class="cal-badge" id="badgeB">사용 중</span>
                 </div>
-                <p class="hint" id="slotEmpty" style="margin-top:10px">왼쪽 달력에서 날짜를 먼저 골라 주십시오.</p>
+                <p class="cal-sub">월~일 · 평일 16~18시, 주말 16~19시</p>
+                <div class="cal-top">
+                  <button type="button" class="cal-mv" id="calPrevB" aria-label="수강 · 강의 방문 상담 이전 달">‹</button>
+                  <p class="ttl" id="calTitleB" aria-live="polite">2027년 1월</p>
+                  <button type="button" class="cal-mv" id="calNextB" aria-label="수강 · 강의 방문 상담 다음 달">›</button>
+                </div>
+                <div class="cal-dow" aria-hidden="true">
+                  <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                </div>
+                <div class="cal-grid" id="calGridB"></div>
+                <p class="cal-note" id="calNoteB"></p>
+                <div class="slot-box" id="timeWrapB" hidden>
+                  <div class="slot-head">
+                    <p class="k">시간</p>
+                    <span class="hint" id="timeHintB"></span>
+                  </div>
+                  <div class="time-grid" id="timeGridB" role="radiogroup" aria-label="수강 · 강의 방문 상담 시간"></div>
+                  <p class="time-tip" id="timeTipB"></p>
+                </div>
               </div>
             </div>
+
+            <p class="cal-legend">
+              <span><i style="background:#00687E"></i>고르신 날</span>
+              <span><i style="background:#EAE1D1"></i>고를 수 없는 날</span>
+            </p>
 
             <p class="err" id="err2" hidden></p>
           </div>
@@ -911,7 +947,7 @@
     catInputs[ci].addEventListener('change', function(){
       S.cat = this.value;
       S.prod=null; S.date=null; S.time=null;
-      S.view={y:0,m:0};
+      CAL.A.view={y:0,m:0}; CAL.B.view={y:0,m:0};
       var labels=document.querySelectorAll('.cat');
       for(var i=0;i<labels.length;i++){
         labels[i].classList.toggle('on', labels[i].getAttribute('data-cat')===S.cat);
@@ -966,133 +1002,191 @@
     err1.hidden=true;
   });
 
-  /* ---------- 2단계 : 달력 ---------- */
-  var calTitle=$('calTitle'), calGrid=$('calGrid'), calPrev=$('calPrev'), calNext=$('calNext');
-  var calNote=$('calNote'), calHead=$('calHead'), calSub=$('calSub');
-  var timeWrap=$('timeWrap'), timeGrid=$('timeGrid'), emailNote=$('emailNote');
-  var slotEmpty=$('slotEmpty'), timeHint=$('timeHint'), timeTip=$('timeTip');
+  /* ---------- 2단계 : 달력 두 개 ---------- */
+  /* A = 일반 상담(전화·이메일·본원·휴휴재), B = 수강 · 강의 방문 상담 */
+  var CAL = {
+    A:{view:{y:0,m:0}},
+    B:{view:{y:0,m:0}}
+  };
+  function el(which, name){ return $('cal'+name+which); }
+
+  var calHead=$('calHead'), calSub=$('calSub');
   var err2=$('err2');
 
+  function baseMin(){
+    var p=addDays(today(),14);
+    return (p>START_BASE ? p : new Date(START_BASE.getTime()));
+  }
+  function minDateFor(which){
+    if(which==='B') return baseMin();
+    if(S.cat==='visit') return new Date(VISIT_START.getTime());
+    if(S.cat==='hyu')   return new Date(HYU_START.getTime());
+    return baseMin();
+  }
+  function isActive(which){
+    if(!S.cat) return false;
+    return which==='B' ? (S.cat==='class') : (S.cat!=='class');
+  }
+  function disabledFor(which, d){
+    if(!S.cat) return true;
+    if(!isActive(which)) return true;
+    if(d<today()) return true;
+    if(d<minDateFor(which) || d>maxDate()) return true;
+    var w=d.getDay();
+    if(which==='B') return false;                    /* 수강·강의는 일주일 내내 */
+    if(S.cat==='hyu')   return !(w===0 || w===6);     /* 휴휴재는 토·일만 */
+    if(S.cat==='visit') return (w===0 || w===6);      /* 본원 방문은 평일만 */
+    return false;
+  }
+  function slotsFor(which, dateStr){
+    var w=parseYmd(dateStr).getDay();
+    var weekend=(w===0 || w===6);
+    if(which==='B') return weekend ? ['16:00','17:00','18:00','19:00'] : ['16:00','17:00','18:00'];
+    return weekend ? ['15:00','16:00','17:00','18:00','19:00'] : ['16:00','17:00','18:00'];
+  }
+
   function prepCalendar(){
-    var md=minDate(S.cat);
-    var needReset = (S.view.y===0);
-    if(!needReset){
-      var v=new Date(S.view.y, S.view.m, 1);
-      if(v<new Date(md.getFullYear(), md.getMonth(), 1)) needReset=true;
-    }
-    if(needReset){ S.view={y:md.getFullYear(), m:md.getMonth()}; }
+    ['A','B'].forEach(function(which){
+      var md=minDateFor(which);
+      var v=CAL[which].view;
+      var reset = (!v.y);
+      if(!reset && new Date(v.y, v.m, 1) < new Date(md.getFullYear(), md.getMonth(), 1)) reset=true;
+      if(reset) CAL[which].view={y:md.getFullYear(), m:md.getMonth()};
+    });
     setCalTexts();
-    renderCal();
-    renderTimes();
+    renderCal('A'); renderCal('B');
+    renderTimes('A'); renderTimes('B');
   }
 
   function setCalTexts(){
     var cat=S.cat;
-    var md=dateLabel(ymd(minDate(cat)));
+    var mdA=dateLabel(ymd(minDateFor('A')));
+    var mdB=dateLabel(ymd(minDateFor('B')));
+
     if(cat==='email'){
       calHead.textContent='언제 분석서를 받으시겠습니까';
-      calSub.textContent='365일 연중 가능합니다. 분석서를 받으실 날을 골라 주십시오.';
-      calNote.innerHTML='이메일 상담은 <b>'+md+'</b>부터 날짜를 열었습니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.';
+      calSub.textContent='365일 연중 가능합니다. 받으실 날만 골라 주십시오.';
     } else if(cat==='visit'){
       calHead.textContent='방문하실 날짜와 시간을 고르십시오';
       calSub.textContent='본원 방문 상담은 평일 16~18시에 엽니다.';
-      calNote.innerHTML='<b>본원</b>은 <b>'+md+'</b>부터 엽니다. 평일에만 고르실 수 있고, 주말은 전주 한옥마을 휴휴재에서 봅니다.';
     } else if(cat==='hyu'){
       calHead.textContent='토요일·일요일과 시간을 고르십시오';
       calSub.textContent='휴휴재는 토·일 15~19시에만 엽니다.';
-      calNote.innerHTML='<b>휴휴재</b>는 <b>'+md+'</b> 이후 <b>토·일요일</b>만 엽니다. 주중은 고르실 수 없습니다.';
     } else if(cat==='class'){
-      calHead.textContent='수강 상담 날짜와 시간을 고르십시오';
-      calSub.textContent='평일은 16~18시, 주말은 15~19시에 상담합니다.';
-      calNote.innerHTML='수강 상담은 무료입니다. <b>'+md+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날입니다.';
+      calHead.textContent='수강 · 강의 방문 상담 날짜와 시간을 고르십시오';
+      calSub.textContent='월~일 일주일 내내 엽니다. 평일 16~18시, 주말 16~19시입니다.';
     } else {
       calHead.textContent='날짜와 시간을 고르십시오';
       calSub.textContent='평일은 16~18시, 주말은 15~19시에 상담합니다.';
-      calNote.innerHTML='<b>'+md+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날이라, 날이 지나면 저절로 뒤로 밀립니다.';
     }
+
+    var nA;
+    if(cat==='email')      nA='이메일 상담은 <b>'+mdA+'</b>부터 날짜를 열었습니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.';
+    else if(cat==='visit') nA='<b>본원</b>은 <b>2027년 3월 1일 (월)</b>부터 엽니다. 평일에만 고르실 수 있고, 주말은 전주 한옥마을 휴휴재에서 봅니다.';
+    else if(cat==='hyu')   nA='<b>휴휴재</b>는 <b>2026년 12월 20일 (일)</b> 이후 <b>토·일요일</b>만 엽니다. 주중은 고르실 수 없습니다.';
+    else if(cat==='class') nA='수강 · 강의 상담은 오른쪽 <b>수강 · 강의 방문 상담</b> 달력에서 고르십시오. 이 달력은 1~4번 상담에 씁니다.';
+    else                   nA='<b>'+mdA+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날이라, 날이 지나면 저절로 뒤로 밀립니다.';
+    el('A','Note').innerHTML=nA;
+
+    var nB='<b>수강 · 강의 방문 상담</b>은 <b>'+mdB+'</b>부터 <b>월~일 일주일 내내</b> 엽니다. 평일 16~18시, 주말 16~19시에 상담합니다.';
+    el('B','Note').innerHTML=nB;
   }
 
-  function renderCal(){
+  function renderCal(which){
+    var box=el(which,'Grid');
+    if(!box) return;
     var cat=S.cat||'phone';
-    var y=S.view.y, m=S.view.m;
-    calTitle.textContent = y+'년 '+(m+1)+'월';
+    var active=isActive(which);
+    var card=$('calCard'+which);
+    var badge=$('badge'+which);
+    card.classList.toggle('off', !active);
+    badge.textContent = active ? '사용 중' : (which==='B' ? '5번 선택 시' : '1~4번 선택 시');
+    badge.classList.toggle('off', !active);
 
-    var first=new Date(y,m,1);
-    var startPad=first.getDay();
-    var dim=new Date(y,m+1,0).getDate();
+    var v=CAL[which].view, y=v.y, m=v.m;
+    el(which,'Title').textContent = y+'년 '+(m+1)+'월';
+
+    var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
     var tStr=ymd(today());
     var html='';
-    for(var i=0;i<startPad;i++){ html+='<span class="pad" aria-hidden="true"></span>'; }
+    for(var i=0;i<startPad;i++) html+='<span class="pad" aria-hidden="true"></span>';
     for(var d=1; d<=dim; d++){
-      var dt=new Date(y,m,d);
-      var ds=ymd(dt);
-      var dis=dayDisabled(dt,cat);
+      var dt=new Date(y,m,d), ds=ymd(dt);
+      var dis=disabledFor(which, dt);
       var cls='cal-day';
       if(dt.getDay()===0) cls+=' sun';
       if(dt.getDay()===6) cls+=' sat';
       if(ds===tStr) cls+=' today';
-      if(S.date===ds) cls+=' on';
-      html+='<button type="button" class="'+cls+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+      if(active && S.date===ds) cls+=' on';
+      html+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
     }
-    calGrid.innerHTML=html;
+    box.innerHTML=html;
 
-    var mn=minDate(cat), mx=maxDate();
-    calPrev.disabled = (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
-    calNext.disabled = (y>mx.getFullYear()) || (y===mx.getFullYear() && m>=mx.getMonth());
+    var mn=minDateFor(which), mx=maxDate();
+    el(which,'Prev').disabled = !active || (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
+    el(which,'Next').disabled = !active || (y>mx.getFullYear()) || (y===mx.getFullYear() && m>=mx.getMonth());
   }
 
-  calPrev.addEventListener('click', function(){
-    S.view.m--; if(S.view.m<0){ S.view.m=11; S.view.y--; }
-    renderCal();
-  });
-  calNext.addEventListener('click', function(){
-    S.view.m++; if(S.view.m>11){ S.view.m=0; S.view.y++; }
-    renderCal();
+  ['A','B'].forEach(function(which){
+    el(which,'Prev').addEventListener('click', function(){
+      var v=CAL[which].view; v.m--; if(v.m<0){v.m=11;v.y--;}
+      renderCal(which);
+    });
+    el(which,'Next').addEventListener('click', function(){
+      var v=CAL[which].view; v.m++; if(v.m>11){v.m=0;v.y++;}
+      renderCal(which);
+    });
+    el(which,'Grid').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.cal-day') : null;
+      if(!b || b.disabled) return;
+      var ds=b.getAttribute('data-date');
+      S.date = (S.date===ds) ? null : ds;
+      S.time = null;
+      renderCal('A'); renderCal('B');
+      renderTimes('A'); renderTimes('B');
+      err2.hidden=true;
+    });
   });
 
-  calGrid.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.cal-day') : null;
-    if(!b || b.disabled) return;
-    var ds=b.getAttribute('data-date');
-    S.date = (S.date===ds) ? null : ds;
-    S.time = null;
-    renderCal();
-    renderTimes();
-    err2.hidden=true;
-  });
+  function renderTimes(which){
+    var gridEl=$('timeGrid'+which), tipEl=$('timeTip'+which), hintEl=$('timeHint'+which);
+    var wrap=$('timeWrap'+which);
+    var emailNote=which==='A' ? $('emailNoteA') : null;
+    if(emailNote) emailNote.hidden=true;
 
-  function renderTimes(){
-    if(!S.date){
-      timeWrap.hidden=true; emailNote.hidden=true; slotEmpty.hidden=false;
+    if(!isActive(which)){ wrap.hidden=true; return; }
+    if(!S.date){ wrap.hidden=true; return; }
+    if(which==='A' && S.cat==='email'){
+      wrap.hidden=true;
+      if(emailNote) emailNote.hidden=false;
       return;
     }
-    slotEmpty.hidden=true;
-    if(S.cat==='email'){
-      timeWrap.hidden=true; emailNote.hidden=false;
-      return;
-    }
-    emailNote.hidden=true;
-    timeWrap.hidden=false;
-    var list=slotsFor(S.date);
+    wrap.hidden=false;
+    var list=slotsFor(which, S.date);
     var w=parseYmd(S.date).getDay();
-    timeHint.textContent = (w===0||w===6) ? '토·일 15~19시' : '평일 16~18시';
-    timeTip.textContent = (w===0||w===6)
-      ? '주말은 휴휴재에서 15시부터 19시까지 상담합니다.'
-      : '평일은 16시·17시·18시에 상담합니다.';
+    var weekend=(w===0||w===6);
+    if(which==='B'){ hintEl.textContent = weekend ? '주말 16~19시' : '평일 16~18시'; }
+    else { hintEl.textContent = weekend ? '토·일 15~19시' : '평일 16~18시'; }
+    tipEl.textContent = weekend ? '주말 상담은 15시부터 19시까지 봅니다.' : '평일 상담은 16시·17시·18시에 봅니다.';
+    if(which==='B') tipEl.textContent = weekend ? '주말 수강 상담은 16시부터 19시까지 봅니다.' : '평일 수강 상담은 16시·17시·18시에 봅니다.';
+
     var html='';
     for(var i=0;i<list.length;i++){
-      html+='<button type="button" class="time'+(S.time===list[i]?' on':'')+'" data-time="'+list[i]+'" role="radio" aria-checked="'+(S.time===list[i]?'true':'false')+'">'+list[i]+'</button>';
+      var on = (S.time===list[i]);
+      html+='<button type="button" class="time'+(on?' on':'')+'" data-time="'+list[i]+'" role="radio" aria-checked="'+(on?'true':'false')+'">'+list[i]+'</button>';
     }
-    timeGrid.innerHTML=html;
+    gridEl.innerHTML=html;
   }
 
-  timeGrid.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.time') : null;
-    if(!b) return;
-    var t=b.getAttribute('data-time');
-    S.time = (S.time===t) ? null : t;
-    renderTimes();
-    err2.hidden=true;
+  ['A','B'].forEach(function(which){
+    $('timeGrid'+which).addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.time') : null;
+      if(!b) return;
+      var t=b.getAttribute('data-time');
+      S.time = (S.time===t) ? null : t;
+      renderTimes('A'); renderTimes('B');
+      err2.hidden=true;
+    });
   });
 
   /* ---------- 3단계 : 신청자 정보 ---------- */
