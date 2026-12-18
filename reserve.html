@@ -226,6 +226,8 @@
   .cal-badge{flex:none;font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:2px;background:var(--brand-deep);color:#fff}
   .cal-badge.off{background:var(--hanji-3);color:var(--ink-3)}
   .cal-email{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
+  .pay-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(241,234,222,.55);border-left:2px solid var(--line-2);padding:10px 12px}
+  .pay-note b{color:var(--brand-deep)}
   .slot-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
   .slot-box .slot-head{margin-bottom:2px}
 
@@ -257,6 +259,7 @@
   }
   .sex input:checked+span{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;font-weight:600}
   .sex input:focus-visible+span{outline:2px solid var(--seal);outline-offset:2px}
+  .yn span{min-width:0;padding:0 18px;line-height:1.45;min-height:46px;text-align:center}
   .hide-box[hidden]{display:none}
   .birth-off{
     margin-top:16px;padding:13px 16px;border:1px dashed var(--line);
@@ -650,6 +653,18 @@
                 <input type="email" id="fEmail" inputmode="email" autocomplete="email" placeholder="example@email.com">
               </label>
 
+              <div class="fm wide" id="receiptBox">
+                <span class="lb">현금영수증 발급 <span class="opt">선택</span></span>
+                <div class="sex-row yn" role="radiogroup" aria-label="현금영수증 발급 여부">
+                  <label class="sex"><input type="radio" name="receipt" value="아니오" checked><span>아니오</span></label>
+                  <label class="sex"><input type="radio" name="receipt" value="예"><span>예 (입력하신 연락처로 발급)</span></label>
+                </div>
+                <div class="hide-box" id="receiptTelBox" hidden style="margin-top:12px">
+                  <input type="tel" id="fReceiptTel" inputmode="tel" placeholder="현금영수증 발급용 휴대폰 번호" aria-label="현금영수증 발급용 휴대폰 번호">
+                  <p class="hint" style="margin-top:8px">연락처와 같은 번호면 그대로 두셔도 됩니다. 다른 번호로 발급받으시려면 고쳐 적어 주십시오.</p>
+                </div>
+              </div>
+
               <label class="fm wide">
                 <span class="lb">질문사항 <span class="req" id="qReq">*</span></span>
                 <textarea id="fQ" placeholder="현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요."></textarea>
@@ -715,6 +730,8 @@
                 </p>
               </div>
             </div>
+
+            <p class="pay-note"><b>현금영수증 발급 가능</b> — 발급을 원하시면 신청자 정보의 ‘현금영수증 발급’에서 ‘예’를 고르십시오. 신청서를 보내신 뒤에 생각나셨다면 별도 연락(카카오톡 채널·문자)으로 말씀해 주셔도 됩니다.</p>
           </div>
 
           <div class="send">
@@ -848,6 +865,7 @@
   var S = {
     cat:null, prod:null, date:null, time:null,
     name:'', tel:'', cal:'양력', bd:'', btime:'', sex:'', email:'', q:'', agree:false,
+    receipt:'아니오', receiptTel:'', lastReceiptAuto:'',
     view:{y:0,m:0}
   };
 
@@ -940,7 +958,7 @@
     markStep(n);
     if(n===2){ prepCalendar(); }
     if(n===4){ renderSummary(); }
-    if(n===3){ syncBirth(); syncEmailReq(); }
+    if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); }
     try{ shell.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ shell.scrollIntoView(); }
   }
 
@@ -1222,6 +1240,26 @@
     birthOff.hidden = !isClass;
     qReq.style.display = isClass ? 'none' : '';
   }
+  var receiptTelBox=$('receiptTelBox'), fReceiptTel=$('fReceiptTel');
+  function receiptOn(){
+    var r=document.querySelector('input[name="receipt"]:checked');
+    return !!(r && r.value==='예');
+  }
+  function syncReceipt(){
+    var on=receiptOn();
+    receiptTelBox.hidden=!on;
+    var tel=($('fTel').value||'').trim();
+    if(on && fReceiptTel){
+      var cur=(fReceiptTel.value||'').trim();
+      if(cur==='' || cur===S.lastReceiptAuto){ fReceiptTel.value=tel; S.lastReceiptAuto=tel; }
+    }
+  }
+  var receiptRadios=document.querySelectorAll('input[name="receipt"]');
+  for(var ri=0; ri<receiptRadios.length; ri++){
+    receiptRadios[ri].addEventListener('change', function(){ syncReceipt(); err3.hidden=true; });
+  }
+  $('fTel').addEventListener('input', function(){ if(receiptOn()) syncReceipt(); });
+
   function syncEmailReq(){
     var isEmail=(S.cat==='email');
     emailReq.hidden = !isEmail;
@@ -1238,6 +1276,8 @@
     S.btime= bh ? (bh+'시'+(bm?' '+bm+'분':'')) : '';
     var sexEl=document.querySelector('input[name="sex"]:checked');
     S.sex = sexEl ? sexEl.value : '';
+    S.receipt = receiptOn() ? '예' : '아니오';
+    S.receiptTel = (($('fReceiptTel').value||'').trim());
     S.email= ($('fEmail').value||'').trim();
     S.q    = ($('fQ').value||'').trim();
     S.agree= $('fAgree').checked;
@@ -1253,6 +1293,7 @@
     else if(S.cat!=='class' && !S.bd) msg='생년월일을 골라 주십시오. (모르시는 항목은 비워 두셔도 됩니다)';
     else if(S.cat!=='class' && !S.sex) msg='성별을 골라 주십시오.';
     else if(S.cat==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) msg='이메일 상담은 회신 이메일 주소를 정확히 적어 주십시오.';
+    else if(S.receipt==='예' && digits(S.receiptTel).length<9) msg='현금영수증 발급용 휴대폰 번호를 적어 주십시오. (연락처와 같으면 그대로 두셔도 됩니다)';
     else if(S.cat!=='class' && S.q.length<5) msg='질문사항을 조금 더 적어 주십시오. 현재 상황과 배경이 있으면 상담이 정확해집니다.';
     else if(!S.agree) msg='개인정보 수집·이용에 동의해 주십시오.';
     return msg;
@@ -1277,6 +1318,7 @@
       rows.push(['생년월일', b.join(' · ')]);
     }
     if(S.email) rows.push(['회신 이메일', S.email]);
+    rows.push(['현금영수증', S.receipt==='예' ? '예 <span class="pre">· 발급 번호 '+escapeHtml(S.receiptTel)+'</span>' : '아니오']);
     if(S.q) rows.push(['질문사항', '<span class="pre">'+escapeHtml(S.q)+'</span>']);
     var html='';
     for(var i=0;i<rows.length;i++){
@@ -1308,6 +1350,7 @@
       L.push('· 생년월일: '+b);
     }
     if(S.email) L.push('· 회신 이메일: '+S.email);
+    L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
     L.push('');
     if(S.q){ L.push('· 질문사항'); L.push(S.q); L.push(''); }
     L.push('· 결제: 계좌이체 농협 352-2351-5222-93 (예금주 문종남) / 제로페이 QR');
