@@ -201,7 +201,6 @@
   .cal-day.on:not(:disabled),
   .cal-day.on.sun,.cal-day.on.sun:not(:disabled),
   .cal-day.on.sat,.cal-day.on.sat:not(:disabled){background:var(--brand-deep)!important;border-color:var(--brand-deep)!important;color:#fff!important;font-weight:700}
-  .cal-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
   .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
   .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 
@@ -550,7 +549,6 @@
                   <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
                 </div>
                 <div class="cal-grid" id="calGridA"></div>
-                <p class="cal-note" id="calNoteA"></p>
                 <p class="cal-email" id="emailNoteA" hidden>365일 연중 가능합니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.</p>
                 <div class="slot-box" id="timeWrapA" hidden>
                   <div class="slot-head">
@@ -577,7 +575,6 @@
                   <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
                 </div>
                 <div class="cal-grid" id="calGridB"></div>
-                <p class="cal-note" id="calNoteB"></p>
                 <div class="slot-box" id="timeWrapB" hidden>
                   <div class="slot-head">
                     <p class="k">시간</p>
@@ -1091,8 +1088,6 @@
 
   function setCalTexts(){
     var cat=S.cat;
-    var mdA=dateLabel(ymd(minDateFor('A')));
-    var mdB=dateLabel(ymd(minDateFor('B')));
 
     if(cat==='email'){
       calHead.textContent='언제 분석서를 받으시겠습니까';
@@ -1111,17 +1106,6 @@
       calSub.textContent='평일은 16~18시, 주말은 15~19시에 상담합니다.';
     }
 
-    var nA;
-    if(cat==='email')      nA='이메일 상담은 <b>'+mdA+'</b>부터 날짜를 열었습니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.';
-    else if(cat==='visit') nA='<b>본원</b>은 <b>2027년 3월 1일 (월)</b>부터 엽니다. 평일에만 고르실 수 있고, 주말은 전주 한옥마을 휴휴재에서 봅니다.';
-    else if(cat==='hyu')   nA='<b>휴휴재</b>는 <b>2026년 12월 20일 (일)</b> 이후 <b>토·일요일</b>만 엽니다. 주중은 고르실 수 없습니다.';
-    else if(cat==='class') nA='수강 · 강의 상담은 <b>수강 · 강의 방문 상담</b> 달력에서 고르십시오. 이 달력은 1~4번 상담에 씁니다.';
-    else                   nA='<b>'+mdA+'</b>부터 예약하실 수 있습니다.';
-    el('A','Note').innerHTML=nA;
-
-    var rB=classRange();
-    var nB='<b>수강 · 강의 방문 상담</b>은 <b>'+dateLabel(ymd(rB.min))+' ~ '+dateLabel(ymd(rB.max))+'</b> 평일 16~18시, 주말 16~19시에 상담합니다.';
-    el('B','Note').innerHTML=nB;
     var subB=$('calSubB');
     if(subB){
       var bm=classRange().min, bx=classRange().max;
