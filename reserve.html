@@ -201,7 +201,7 @@
   .cal-day.on:not(:disabled),
   .cal-day.on.sun,.cal-day.on.sun:not(:disabled),
   .cal-day.on.sat,.cal-day.on.sat:not(:disabled){background:var(--brand-deep)!important;border-color:var(--brand-deep)!important;color:#fff!important;font-weight:700}
-  .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
+  .cal-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
   .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 
   .time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin-top:12px}
@@ -216,19 +216,16 @@
   .slot-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .slot-head .k{margin:0}
 
-  /* 두 달력 나란히 */
-  .cal-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+  /* 선택한 달력 하나만 가운데에 단독으로 보여 준다 */
+  .cal-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:540px;margin:16px auto 0;align-items:start}
   .cal-months{display:grid;gap:16px;margin-top:10px}
   .cal-month+.cal-month{padding-top:14px;border-top:1px solid var(--line-2)}
   .cal-month-ttl{font-size:15px;font-weight:700;letter-spacing:.04em}
   .cal-empty{font-size:12.5px;line-height:1.7;color:var(--ink-3)}
   .cal-card{border:1px solid var(--line);background:#fff;padding:14px 14px 16px}
-  .cal-card.off{opacity:.62;background:rgba(252,249,243,.6)}
   .cal-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .cal-ttl{font-size:14.5px;font-weight:700;letter-spacing:.01em}
   .cal-sub{margin-top:3px;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em}
-  .cal-badge{flex:none;font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:2px;background:var(--brand-deep);color:#fff}
-  .cal-badge.off{background:var(--hanji-3);color:var(--ink-3)}
   .cal-email{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
   .pay-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(241,234,222,.55);border-left:2px solid var(--line-2);padding:10px 12px}
   .pay-note b{color:var(--brand-deep)}
@@ -379,7 +376,7 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:860px){
-    .cal-duo{grid-template-columns:1fr}
+    .cal-duo{max-width:520px}
     .cal-wrap{grid-template-columns:1fr}
     .cal{max-width:none}
     .sum dl>div{grid-template-columns:70px minmax(0,1fr)}
@@ -553,13 +550,12 @@
           <div class="blk">
             <p class="k">2단계</p>
             <h2 class="h2" id="calHead">날짜와 시간을 고르십시오</h2>
-            <p class="hint" id="calSub">고르신 상담에 맞는 달력이 열립니다. 두 달력 가운데 지금 쓰시는 달력은 청록색 표시가 붙어 있습니다.</p>
+            <p class="hint" id="calSub">고르신 상담에 맞는 달력이 열립니다.</p>
 
             <div class="cal-duo">
               <div class="cal-card" id="calCardA">
                 <div class="cal-card-head">
                   <p class="cal-ttl">일반 상담 캘린더</p>
-                  <span class="cal-badge" id="badgeA">사용 중</span>
                 </div>
                 <p class="cal-sub">전화 · 이메일 · 본원 방문 · 휴휴재</p>
                 <div class="cal-top">
@@ -585,7 +581,6 @@
               <div class="cal-card" id="calCardB">
                 <div class="cal-card-head">
                   <p class="cal-ttl">수강 · 강의 방문 상담</p>
-                  <span class="cal-badge" id="badgeB">사용 중</span>
                 </div>
                 <p class="cal-sub" id="calSubB">12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시</p>
                 <div class="cal-months" id="calMonthsB"></div>
@@ -1106,22 +1101,9 @@
       if(!reset && new Date(v.y, v.m, 1) < new Date(md.getFullYear(), md.getMonth(), 1)) reset=true;
       if(reset) CAL[which].view={y:md.getFullYear(), m:md.getMonth()};
     });
-    orderCards();
     setCalTexts();
     renderCal('A'); renderCal('B');
     renderTimes('A'); renderTimes('B');
-  }
-
-  /* 지금 쓰는 달력을 앞(왼쪽)에 둔다 */
-  function orderCards(){
-    var duo=document.querySelector('.cal-duo');
-    var a=$('calCardA'), b=$('calCardB');
-    if(!duo || !a || !b) return;
-    if(S.cat==='class'){
-      if(duo.firstElementChild!==b) duo.insertBefore(b, a);
-    } else {
-      if(duo.firstElementChild!==a) duo.insertBefore(a, b);
-    }
   }
 
   function setCalTexts(){
@@ -1157,10 +1139,7 @@
     if(!box) return;
     var active=isActive('A');
     var card=$('calCardA');
-    var badge=$('badgeA');
-    card.classList.toggle('off', !active);
-    badge.textContent = active ? '사용 중' : '1~4번 선택 시';
-    badge.classList.toggle('off', !active);
+    card.hidden = !active;
 
     var v=CAL.A.view, y=v.y, m=v.m;
     $('calTitleA').textContent = y+'년 '+(m+1)+'월';
@@ -1188,12 +1167,10 @@
 
   /* 수강 · 강의 달력 — 열림 구간의 두 달(12월·1월)을 한 화면에 위아래로 펼친다 */
   function renderCalB(){
-    var card=$('calCardB'), badge=$('badgeB'), wrap=$('calMonthsB');
+    var card=$('calCardB'), wrap=$('calMonthsB');
     if(!card || !wrap) return;
     var active=isActive('B');
-    card.classList.toggle('off', !active);
-    badge.textContent = active ? '사용 중' : '5번 선택 시';
-    badge.classList.toggle('off', !active);
+    card.hidden = !active;
 
     var r=classRange();
     var tStr=ymd(today());
