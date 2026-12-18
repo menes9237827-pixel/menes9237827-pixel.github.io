@@ -218,6 +218,10 @@
 
   /* 두 달력 나란히 */
   .cal-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+  .cal-months{display:grid;gap:16px;margin-top:10px}
+  .cal-month+.cal-month{padding-top:14px;border-top:1px solid var(--line-2)}
+  .cal-month-ttl{font-size:15px;font-weight:700;letter-spacing:.04em}
+  .cal-empty{font-size:12.5px;line-height:1.7;color:var(--ink-3)}
   .cal-card{border:1px solid var(--line);background:#fff;padding:14px 14px 16px}
   .cal-card.off{opacity:.62;background:rgba(252,249,243,.6)}
   .cal-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -476,7 +480,7 @@
           </li>
           <li data-s="4">
             <button type="button" data-go="4">
-              <span class="n">4</span><span class="t">결제 · 접수</span>
+              <span class="n">4</span><span class="t" id="step4Tab">결제 · 접수</span>
             </button>
           </li>
         </ol>
@@ -583,16 +587,8 @@
                   <p class="cal-ttl">수강 · 강의 방문 상담</p>
                   <span class="cal-badge" id="badgeB">사용 중</span>
                 </div>
-                <p class="cal-sub" id="calSubB">월~일 · 평일 16~18시, 주말 16~19시</p>
-                <div class="cal-top">
-                  <button type="button" class="cal-mv" id="calPrevB" aria-label="수강 · 강의 방문 상담 이전 달">‹</button>
-                  <p class="ttl" id="calTitleB" aria-live="polite">2027년 1월</p>
-                  <button type="button" class="cal-mv" id="calNextB" aria-label="수강 · 강의 방문 상담 다음 달">›</button>
-                </div>
-                <div class="cal-dow" aria-hidden="true">
-                  <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
-                </div>
-                <div class="cal-grid" id="calGridB"></div>
+                <p class="cal-sub" id="calSubB">12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시</p>
+                <div class="cal-months" id="calMonthsB"></div>
                 <div class="slot-box" id="timeWrapB" hidden>
                   <div class="slot-head">
                     <p class="k">시간</p>
@@ -659,16 +655,12 @@
                 <p class="hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주를 풀 수 있습니다.</p>
               </div>
 
-              <p class="birth-off wide" id="birthOff" hidden>
-                강의 수강 상담은 생년월일을 받지 않습니다. 배우고 싶으신 과목과 지금까지 공부하신 정도만 아래에 적어 주십시오.
-              </p>
-
               <label class="fm wide">
                 <span class="lb">회신 이메일 <span class="req" id="emailReq" hidden>*</span><span class="opt" id="emailOpt">선택</span></span>
                 <input type="email" id="fEmail" inputmode="email" autocomplete="email" placeholder="example@email.com">
               </label>
 
-              <div class="fm wide" id="receiptBox">
+              <div class="fm wide hide-box" id="receiptBox">
                 <span class="lb">현금영수증 발급 <span class="opt">선택</span></span>
                 <div class="sex-row yn" role="radiogroup" aria-label="현금영수증 발급 여부">
                   <label class="sex"><input type="radio" name="receipt" value="아니오" checked><span>아니오</span></label>
@@ -683,7 +675,6 @@
               <label class="fm wide">
                 <span class="lb">질문사항 <span class="req" id="qReq">*</span></span>
                 <textarea id="fQ" placeholder="현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요."></textarea>
-                <p class="hint" style="margin-top:8px">지금 어떤 일로 마음이 무거우신지, 언제까지 답이 필요한지 함께 적어 주시면 더 정확하게 짚어 드립니다.</p>
               </label>
             </div>
 
@@ -700,7 +691,7 @@
 
           <div class="rsv-nav">
             <button type="button" class="btn btn-ghost" data-prev="3">이전</button>
-            <button type="button" class="btn btn-solid next" data-next="3">결제 · 접수로</button>
+            <button type="button" class="btn btn-solid next" data-next="3" id="step3Next">결제 · 접수로</button>
           </div>
         </section>
 
@@ -708,7 +699,7 @@
         <section class="panel" data-step="4" hidden aria-label="4단계 결제와 접수">
           <div class="blk">
             <p class="k">4단계</p>
-            <h2 class="h2">신청 내용을 확인하고 결제해 주십시오</h2>
+            <h2 class="h2" id="step4Head">신청 내용을 확인하고 결제해 주십시오</h2>
             <p class="hint">아래 내용으로 접수됩니다. 틀린 곳이 있으면 ‘이전’을 눌러 고쳐 주십시오.</p>
 
             <div class="sum" style="margin-top:16px">
@@ -717,7 +708,12 @@
             </div>
           </div>
 
-          <div class="blk">
+          <div class="blk" id="classFreeNote" hidden>
+            <p class="k">수강 상담 안내</p>
+            <p class="pay-note" style="margin-top:10px"><b>수강 · 강의 방문 상담은 무료입니다.</b> 결제 없이 신청서만 보내 주십시오. 적어 주신 배우고 싶으신 과목과 지금까지 공부하신 정도를 보고, 방문 상담 날짜와 시간을 확정해 연락드립니다.</p>
+          </div>
+
+          <div class="blk" id="payBlk">
             <p class="k">결제</p>
             <h3 class="h2" style="font-size:16.5px">두 가지 가운데 편한 방법으로 보내 주십시오</h3>
             <p class="rsv-strong" style="margin-top:14px"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>계좌이체 또는 제로페이 QR로 결제하시면 따로 확인 연락을 기다리지 않으셔도 됩니다.</small></p>
@@ -761,7 +757,7 @@
 
             <div class="send-ok" id="sendOk" role="status" hidden>
               <span class="ic" aria-hidden="true">✓</span>
-              <p class="ok-msg"><b>예약 신청서가 정상 접수되었습니다!</b> 입금(계좌이체 또는 제로페이)이 확인되면 확정 연락을 드립니다.</p>
+              <p class="ok-msg" id="okMsg"><b>예약 신청서가 정상 접수되었습니다!</b> 입금(계좌이체 또는 제로페이)이 확인되면 확정 연락을 드립니다.</p>
             </div>
 
             <div class="send-fail" id="sendFail" role="alert" hidden>
@@ -1058,7 +1054,6 @@
     A:{view:{y:0,m:0}},
     B:{view:{y:0,m:0}}
   };
-  function el(which, name){ return $('cal'+name+which); }
 
   var calHead=$('calHead'), calSub=$('calSub');
   var err2=$('err2');
@@ -1157,23 +1152,70 @@
   }
 
   function renderCal(which){
-    var box=el(which,'Grid');
+    if(which==='B'){ renderCalB(); return; }
+    var box=$('calGridA');
     if(!box) return;
-    var cat=S.cat||'phone';
-    var active=isActive(which);
-    var card=$('calCard'+which);
-    var badge=$('badge'+which);
+    var active=isActive('A');
+    var card=$('calCardA');
+    var badge=$('badgeA');
     card.classList.toggle('off', !active);
-    badge.textContent = active ? '사용 중' : (which==='B' ? '5번 선택 시' : '1~4번 선택 시');
+    badge.textContent = active ? '사용 중' : '1~4번 선택 시';
     badge.classList.toggle('off', !active);
 
-    var v=CAL[which].view, y=v.y, m=v.m;
-    el(which,'Title').textContent = y+'년 '+(m+1)+'월';
+    var v=CAL.A.view, y=v.y, m=v.m;
+    $('calTitleA').textContent = y+'년 '+(m+1)+'월';
 
     var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
     var tStr=ymd(today());
     var html='';
     for(var i=0;i<startPad;i++) html+='<span class="pad" aria-hidden="true"></span>';
+    for(var d=1; d<=dim; d++){
+      var dt=new Date(y,m,d), ds=ymd(dt);
+      var dis=disabledFor('A', dt);
+      var cls='cal-day';
+      if(dt.getDay()===0) cls+=' sun';
+      if(dt.getDay()===6) cls+=' sat';
+      if(ds===tStr) cls+=' today';
+      if(active && S.date===ds) cls+=' on';
+      html+='<button type="button" class="'+cls+'" data-cal="A" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+    }
+    box.innerHTML=html;
+
+    var mn=minDateFor('A'), mx=maxDateFor('A');
+    $('calPrevA').disabled = !active || (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
+    $('calNextA').disabled = !active || (y>mx.getFullYear()) || (y===mx.getFullYear() && m>=mx.getMonth());
+  }
+
+  /* 수강 · 강의 달력 — 열림 구간의 두 달(12월·1월)을 한 화면에 위아래로 펼친다 */
+  function renderCalB(){
+    var card=$('calCardB'), badge=$('badgeB'), wrap=$('calMonthsB');
+    if(!card || !wrap) return;
+    var active=isActive('B');
+    card.classList.toggle('off', !active);
+    badge.textContent = active ? '사용 중' : '5번 선택 시';
+    badge.classList.toggle('off', !active);
+
+    var r=classRange();
+    var tStr=ymd(today());
+    var y=r.min.getFullYear(), m=r.min.getMonth();
+    var eY=r.max.getFullYear(), eM=r.max.getMonth();
+    var html='', guard=0;
+    while((y<eY || (y===eY && m<=eM)) && guard<4){
+      html += calMonthHtml('B', y, m, active, tStr);
+      if(++m>11){ m=0; y++; }
+      guard++;
+    }
+    if(!html) html='<p class="cal-empty">지금은 열려 있는 수강 상담 날짜가 없습니다. 카카오톡 채널로 문의해 주십시오.</p>';
+    wrap.innerHTML=html;
+  }
+
+  function calMonthHtml(which, y, m, active, tStr){
+    var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
+    var h='<div class="cal-month">';
+    h+='<p class="cal-month-ttl">'+y+'년 '+(m+1)+'월</p>';
+    h+='<div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+    h+='<div class="cal-grid">';
+    for(var i=0;i<startPad;i++) h+='<span class="pad" aria-hidden="true"></span>';
     for(var d=1; d<=dim; d++){
       var dt=new Date(y,m,d), ds=ymd(dt);
       var dis=disabledFor(which, dt);
@@ -1182,35 +1224,33 @@
       if(dt.getDay()===6) cls+=' sat';
       if(ds===tStr) cls+=' today';
       if(active && S.date===ds) cls+=' on';
-      html+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+      h+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
     }
-    box.innerHTML=html;
-
-    var mn=minDateFor(which), mx=maxDateFor(which);
-    el(which,'Prev').disabled = !active || (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
-    el(which,'Next').disabled = !active || (y>mx.getFullYear()) || (y===mx.getFullYear() && m>=mx.getMonth());
+    h+='</div></div>';
+    return h;
   }
 
-  ['A','B'].forEach(function(which){
-    el(which,'Prev').addEventListener('click', function(){
-      var v=CAL[which].view; v.m--; if(v.m<0){v.m=11;v.y--;}
-      renderCal(which);
-    });
-    el(which,'Next').addEventListener('click', function(){
-      var v=CAL[which].view; v.m++; if(v.m>11){v.m=0;v.y++;}
-      renderCal(which);
-    });
-    el(which,'Grid').addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('.cal-day') : null;
-      if(!b || b.disabled) return;
-      var ds=b.getAttribute('data-date');
-      S.date = (S.date===ds) ? null : ds;
-      S.time = null;
-      renderCal('A'); renderCal('B');
-      renderTimes('A'); renderTimes('B');
-      err2.hidden=true;
-    });
+  function pickDay(e){
+    var b = e.target.closest ? e.target.closest('.cal-day') : null;
+    if(!b || b.disabled) return;
+    var ds=b.getAttribute('data-date');
+    S.date = (S.date===ds) ? null : ds;
+    S.time = null;
+    renderCal('A'); renderCal('B');
+    renderTimes('A'); renderTimes('B');
+    err2.hidden=true;
+  }
+
+  $('calPrevA').addEventListener('click', function(){
+    var v=CAL.A.view; v.m--; if(v.m<0){v.m=11;v.y--;}
+    renderCal('A');
   });
+  $('calNextA').addEventListener('click', function(){
+    var v=CAL.A.view; v.m++; if(v.m>11){v.m=0;v.y++;}
+    renderCal('A');
+  });
+  $('calGridA').addEventListener('click', pickDay);
+  $('calMonthsB').addEventListener('click', pickDay);
 
   function renderTimes(which){
     var gridEl=$('timeGrid'+which), tipEl=$('timeTip'+which), hintEl=$('timeHint'+which);
@@ -1254,16 +1294,41 @@
   });
 
   /* ---------- 3단계 : 신청자 정보 ---------- */
-  var birthBox=$('birthBox'), birthOff=$('birthOff');
+  var birthBox=$('birthBox');
   var emailReq=$('emailReq'), emailOpt=$('emailOpt');
   var qReq=$('qReq');
   var err3=$('err3');
+  var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
+  var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
 
   function syncBirth(){
     var isClass = (S.cat==='class');
     birthBox.hidden = isClass;
-    birthOff.hidden = !isClass;
     qReq.style.display = isClass ? 'none' : '';
+    syncClassFlow();
+  }
+
+  /* 5번 수강 상담일 때는 무료 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
+  function syncClassFlow(){
+    var isClass = (S.cat==='class');
+    var fQ=$('fQ');
+    if(fQ) fQ.placeholder = isClass ? Q_PH_CLASS : Q_PH_DEFAULT;
+    var rb=$('receiptBox');
+    if(rb) rb.hidden = isClass;
+    var n3=$('step3Next');
+    if(n3) n3.textContent = isClass ? '신청서 접수로' : '결제 · 접수로';
+    var tab=$('step4Tab');
+    if(tab) tab.textContent = isClass ? '접수' : '결제 · 접수';
+    var h4=$('step4Head');
+    if(h4) h4.textContent = isClass ? '신청 내용을 확인해 주십시오' : '신청 내용을 확인하고 결제해 주십시오';
+    var fn=$('classFreeNote');
+    if(fn) fn.hidden = !isClass;
+    var pb=$('payBlk');
+    if(pb) pb.hidden = isClass;
+    var ok=$('okMsg');
+    if(ok) ok.innerHTML = isClass
+      ? '<b>예약 신청서가 정상 접수되었습니다!</b> 확인한 뒤 방문 상담 날짜와 시간을 확정해 연락드립니다.'
+      : '<b>예약 신청서가 정상 접수되었습니다!</b> 입금(계좌이체 또는 제로페이)이 확인되면 확정 연락을 드립니다.';
   }
   var receiptTelBox=$('receiptTelBox'), fReceiptTel=$('fReceiptTel');
   function receiptOn(){
@@ -1301,8 +1366,8 @@
     S.btime= bh ? (bh+'시'+(bm?' '+bm+'분':'')) : '';
     var sexEl=document.querySelector('input[name="sex"]:checked');
     S.sex = sexEl ? sexEl.value : '';
-    S.receipt = receiptOn() ? '예' : '아니오';
-    S.receiptTel = (($('fReceiptTel').value||'').trim());
+    S.receipt = (S.cat==='class' || !receiptOn()) ? (S.cat==='class' ? '' : '아니오') : '예';
+    S.receiptTel = (S.cat==='class') ? '' : (($('fReceiptTel').value||'').trim());
     S.email= ($('fEmail').value||'').trim();
     S.q    = ($('fQ').value||'').trim();
     S.agree= $('fAgree').checked;
@@ -1343,7 +1408,7 @@
       rows.push(['생년월일', b.join(' · ')]);
     }
     if(S.email) rows.push(['회신 이메일', S.email]);
-    rows.push(['현금영수증', S.receipt==='예' ? '예 <span class="pre">· 발급 번호 '+escapeHtml(S.receiptTel)+'</span>' : '아니오']);
+    if(S.cat!=='class') rows.push(['현금영수증', S.receipt==='예' ? '예 <span class="pre">· 발급 번호 '+escapeHtml(S.receiptTel)+'</span>' : '아니오']);
     if(S.q) rows.push(['질문사항', '<span class="pre">'+escapeHtml(S.q)+'</span>']);
     var html='';
     for(var i=0;i<rows.length;i++){
@@ -1375,9 +1440,15 @@
       L.push('· 생년월일: '+b);
     }
     if(S.email) L.push('· 회신 이메일: '+S.email);
-    L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
+    if(S.cat!=='class') L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
     L.push('');
     if(S.q){ L.push('· 질문사항'); L.push(S.q); L.push(''); }
+    if(S.cat==='class'){
+      L.push('· 결제: 무료 방문 상담 (결제 없음)');
+      L.push('');
+      L.push('위 내용으로 수강 상담을 신청합니다. 방문 상담 날짜와 시간을 정해 주십시오.');
+      return L.join('\n');
+    }
     L.push('· 결제: 계좌이체 농협 352-2351-5222-93 (예금주 문종남) / 제로페이 QR');
     L.push('');
     L.push('위 내용으로 예약을 신청합니다. 입금 확인 부탁드립니다.');
@@ -1436,8 +1507,8 @@
       '연락처': S.tel,
       '생년월일_시간_성별': birth || '해당 없음 (수강 상담)',
       '이메일': S.email || '—',
-      '현금영수증_발급': S.receipt,
-      '현금영수증_번호': S.receipt==='예' ? (S.receiptTel || '—') : '—',
+      '현금영수증_발급': S.cat==='class' ? '해당 없음 (무료 수강 상담)' : S.receipt,
+      '현금영수증_번호': S.cat==='class' ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
       '상담_메모': S.q || '—'
     };
   }
