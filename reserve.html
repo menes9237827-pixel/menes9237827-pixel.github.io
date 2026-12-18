@@ -1463,8 +1463,9 @@
     buildMail();
   });
 
-  /* ---------- 신청서 자동 전송 (FormSubmit AJAX) ---------- */
-  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/menes9237827@gmail.com';
+  /* ---------- 신청서 자동 전송 (Web3Forms) ---------- */
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_KEY = 'e4d596c0-106f-4738-a8cb-cc8ca1ab30dc';
   var sendPrimary=$('sendPrimary'), sendBtn=$('sendBtn'), sendOk=$('sendOk'), sendFail=$('sendFail'), err4=$('err4');
   var sending=false, sentKey='', lastFailKey='';
 
@@ -1478,10 +1479,10 @@
       if(S.btime) birth += ' · '+S.btime+' 출생';
       if(S.sex) birth += ' · '+S.sex;
     }
-    return {
-      '_subject': '[문진강원 예약 신청] '+S.name+' · '+CATS[S.cat].nm+' ('+prodTitle(p)+') · '+when,
-      '_captcha': 'false',
-      '_template': 'table',
+    var payload = {
+      'access_key': WEB3FORMS_KEY,
+      'subject': '[문진강원 예약 신청] '+S.name+' · '+CATS[S.cat].nm+' ('+prodTitle(p)+') · '+when,
+      'from_name': '문진강원 예약 페이지',
       '상담_종류': catName,
       '세부_품목': prodTitle(p),
       '금액': won(p?p.price:0),
@@ -1495,6 +1496,8 @@
       '현금영수증_번호': S.cat==='class' ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
       '상담_메모': S.q || '—'
     };
+    if(S.email) payload['replyto'] = S.email;
+    return payload;
   }
 
   function validateForSend(){
@@ -1570,11 +1573,11 @@
     };
     if(ctrl) opts.signal=ctrl.signal;
 
-    fetch(FORMSUBMIT_URL, opts).then(function(res){
+    fetch(WEB3FORMS_URL, opts).then(function(res){
       return res.json().catch(function(){ return null; }).then(function(j){ return {ok:res.ok, json:j}; });
     }).then(function(r){
       var j=r.json;
-      if(r.ok && j && String(j.success)==='true'){
+      if(r.ok && j && (j.success===true || String(j.success)==='true')){
         setSending(false);
         showSendOk(key);
         toast('예약 신청서를 보냈습니다.');
