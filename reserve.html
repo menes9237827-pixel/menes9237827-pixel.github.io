@@ -1059,9 +1059,22 @@
       if(!reset && new Date(v.y, v.m, 1) < new Date(md.getFullYear(), md.getMonth(), 1)) reset=true;
       if(reset) CAL[which].view={y:md.getFullYear(), m:md.getMonth()};
     });
+    orderCards();
     setCalTexts();
     renderCal('A'); renderCal('B');
     renderTimes('A'); renderTimes('B');
+  }
+
+  /* 지금 쓰는 달력을 앞(왼쪽)에 둔다 */
+  function orderCards(){
+    var duo=document.querySelector('.cal-duo');
+    var a=$('calCardA'), b=$('calCardB');
+    if(!duo || !a || !b) return;
+    if(S.cat==='class'){
+      if(duo.firstElementChild!==b) duo.insertBefore(b, a);
+    } else {
+      if(duo.firstElementChild!==a) duo.insertBefore(a, b);
+    }
   }
 
   function setCalTexts(){
@@ -1090,7 +1103,7 @@
     if(cat==='email')      nA='이메일 상담은 <b>'+mdA+'</b>부터 날짜를 열었습니다. 시간을 정하지 않으시고, 고르신 날까지 분석서를 보내 드립니다.';
     else if(cat==='visit') nA='<b>본원</b>은 <b>2027년 3월 1일 (월)</b>부터 엽니다. 평일에만 고르실 수 있고, 주말은 전주 한옥마을 휴휴재에서 봅니다.';
     else if(cat==='hyu')   nA='<b>휴휴재</b>는 <b>2026년 12월 20일 (일)</b> 이후 <b>토·일요일</b>만 엽니다. 주중은 고르실 수 없습니다.';
-    else if(cat==='class') nA='수강 · 강의 상담은 오른쪽 <b>수강 · 강의 방문 상담</b> 달력에서 고르십시오. 이 달력은 1~4번 상담에 씁니다.';
+    else if(cat==='class') nA='수강 · 강의 상담은 <b>수강 · 강의 방문 상담</b> 달력에서 고르십시오. 이 달력은 1~4번 상담에 씁니다.';
     else                   nA='<b>'+mdA+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날이라, 날이 지나면 저절로 뒤로 밀립니다.';
     el('A','Note').innerHTML=nA;
 
