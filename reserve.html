@@ -54,10 +54,11 @@
 <link rel="stylesheet" href="assets/detail.css">
 <style>
   /* ===== 예약 페이지 전용 ===== */
+  [hidden]{display:none !important}
   .rsv-phero{padding:clamp(26px,4vw,46px) 0 clamp(20px,3vw,30px)}
   .rsv-head .num{margin-top:clamp(18px,2.6vw,26px)}
   .rsv-head h1{margin-top:12px}
-  .rsv-head .ph-lead{margin-top:clamp(18px,2.4vw,24px);padding-top:0;border-top:0;max-width:38em}
+  .rsv-head .ph-lead{margin-top:clamp(18px,2.4vw,24px);padding-top:0;border-top:0;max-width:44em}
   .rsv-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:clamp(18px,2.4vw,24px)}
   .rsv-notes li{
     display:flex;align-items:flex-start;gap:8px;
@@ -387,7 +388,7 @@
 
 <main id="main">
 
-  <section class="rsv-phero">
+  <section class="phero rsv-phero">
     <div class="wrap">
       <nav class="crumb" aria-label="위치">
         <a href="index.html">문진강원</a>
