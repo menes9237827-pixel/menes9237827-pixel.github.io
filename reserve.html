@@ -564,7 +564,7 @@
                   <p class="cal-ttl">수강 · 강의 방문 상담</p>
                   <span class="cal-badge" id="badgeB">사용 중</span>
                 </div>
-                <p class="cal-sub">12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시</p>
+                <p class="cal-sub" id="calSubB">월~일 · 평일 16~18시, 주말 16~19시</p>
                 <div class="cal-top">
                   <button type="button" class="cal-mv" id="calPrevB" aria-label="수강 · 강의 방문 상담 이전 달">‹</button>
                   <p class="ttl" id="calTitleB" aria-live="polite">2027년 1월</p>
@@ -876,7 +876,7 @@
     return (p>START_BASE ? p : new Date(START_BASE.getTime()));
   }
   function maxDate(){ var t=today(); return new Date(t.getFullYear()+1, t.getMonth(), t.getDate()); }
-  function maxDateFor(which){ return which==='B' ? new Date(CLASS_END.getTime()) : maxDate(); }
+  function maxDateFor(which){ return which==='B' ? classRange().max : maxDate(); }
 
   function dayDisabled(d, cat){
     if(!cat) return true;
@@ -1024,8 +1024,16 @@
     var p=addDays(today(),14);
     return (p>START_BASE ? p : new Date(START_BASE.getTime()));
   }
+  /* 수강 · 강의 달력 열림 구간 — 시작 max(2026-12-28, 오늘+10), 끝 max(2027-01-31, 시작+34) */
+  function classRange(){
+    var s=addDays(today(),10);
+    if(s<CLASS_START) s=new Date(CLASS_START.getTime());
+    var e=addDays(s,34);
+    if(e<CLASS_END) e=new Date(CLASS_END.getTime());
+    return {min:s, max:e};
+  }
   function minDateFor(which){
-    if(which==='B') return new Date(CLASS_START.getTime());
+    if(which==='B') return classRange().min;
     if(S.cat==='visit') return new Date(VISIT_START.getTime());
     if(S.cat==='hyu')   return new Date(HYU_START.getTime());
     return baseMin();
@@ -1108,8 +1116,14 @@
     else                   nA='<b>'+mdA+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날이라, 날이 지나면 저절로 뒤로 밀립니다.';
     el('A','Note').innerHTML=nA;
 
-    var nB='<b>수강 · 강의 방문 상담</b>은 <b>2026년 12월 28일 (월) ~ 2027년 1월 31일 (일)</b> 한 달 내내 <b>월~일</b> 엽니다. 평일 16~18시, 주말 16~19시에 상담합니다.';
+    var rB=classRange();
+    var nB='<b>수강 · 강의 방문 상담</b>은 <b>'+dateLabel(ymd(rB.min))+' ~ '+dateLabel(ymd(rB.max))+'</b> <b>월~일</b> 내내 엽니다. 평일 16~18시, 주말 16~19시에 상담합니다. 날이 지나면 시작일이 저절로 뒤로 밀립니다.';
     el('B','Note').innerHTML=nB;
+    var subB=$('calSubB');
+    if(subB){
+      var bm=classRange().min, bx=classRange().max;
+      subB.textContent=(bm.getMonth()+1)+'/'+bm.getDate()+'~'+(bx.getMonth()+1)+'/'+bx.getDate()+' · 월~일 · 평일 16~18시, 주말 16~19시';
+    }
   }
 
   function renderCal(which){
