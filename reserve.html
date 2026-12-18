@@ -197,7 +197,10 @@
   .cal-day.sat:not(:disabled){color:var(--brand-deep)}
   .cal-day:disabled{color:var(--ink-4);opacity:.4;cursor:default;background:transparent}
   .cal-day.today{border-color:rgba(31,29,26,.28)}
-  .cal-day.on,.cal-day.on:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;font-weight:700}
+  .cal-day.on,.cal-day.on:hover,
+  .cal-day.on:not(:disabled),
+  .cal-day.on.sun,.cal-day.on.sun:not(:disabled),
+  .cal-day.on.sat,.cal-day.on.sat:not(:disabled){background:var(--brand-deep)!important;border-color:var(--brand-deep)!important;color:#fff!important;font-weight:700}
   .cal-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
   .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
   .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -1102,7 +1105,7 @@
       calSub.textContent='휴휴재는 토·일 15~19시에만 엽니다.';
     } else if(cat==='class'){
       calHead.textContent='수강 · 강의 방문 상담 날짜와 시간을 고르십시오';
-      calSub.textContent='12월 28일부터 1월 31일까지 월~일 내내 엽니다. 평일 16~18시, 주말 16~19시입니다.';
+      calSub.textContent='12월 28일부터 1월 31일까지, 평일 16~18시, 주말 16~19시에 상담합니다.';
     } else {
       calHead.textContent='날짜와 시간을 고르십시오';
       calSub.textContent='평일은 16~18시, 주말은 15~19시에 상담합니다.';
@@ -1113,11 +1116,11 @@
     else if(cat==='visit') nA='<b>본원</b>은 <b>2027년 3월 1일 (월)</b>부터 엽니다. 평일에만 고르실 수 있고, 주말은 전주 한옥마을 휴휴재에서 봅니다.';
     else if(cat==='hyu')   nA='<b>휴휴재</b>는 <b>2026년 12월 20일 (일)</b> 이후 <b>토·일요일</b>만 엽니다. 주중은 고르실 수 없습니다.';
     else if(cat==='class') nA='수강 · 강의 상담은 <b>수강 · 강의 방문 상담</b> 달력에서 고르십시오. 이 달력은 1~4번 상담에 씁니다.';
-    else                   nA='<b>'+mdA+'</b>부터 날짜를 열었습니다. 오늘부터 14일 뒤와 2027년 1월 4일 가운데 늦은 날이라, 날이 지나면 저절로 뒤로 밀립니다.';
+    else                   nA='<b>'+mdA+'</b>부터 예약하실 수 있습니다.';
     el('A','Note').innerHTML=nA;
 
     var rB=classRange();
-    var nB='<b>수강 · 강의 방문 상담</b>은 <b>'+dateLabel(ymd(rB.min))+' ~ '+dateLabel(ymd(rB.max))+'</b> <b>월~일</b> 내내 엽니다. 평일 16~18시, 주말 16~19시에 상담합니다. 날이 지나면 시작일이 저절로 뒤로 밀립니다.';
+    var nB='<b>수강 · 강의 방문 상담</b>은 <b>'+dateLabel(ymd(rB.min))+' ~ '+dateLabel(ymd(rB.max))+'</b> 평일 16~18시, 주말 16~19시에 상담합니다.';
     el('B','Note').innerHTML=nB;
     var subB=$('calSubB');
     if(subB){
@@ -1201,8 +1204,8 @@
     var weekend=(w===0||w===6);
     if(which==='B'){ hintEl.textContent = weekend ? '주말 16~19시' : '평일 16~18시'; }
     else { hintEl.textContent = weekend ? '토·일 15~19시' : '평일 16~18시'; }
-    tipEl.textContent = weekend ? '주말 상담은 15시부터 19시까지 봅니다.' : '평일 상담은 16시·17시·18시에 봅니다.';
-    if(which==='B') tipEl.textContent = weekend ? '주말 수강 상담은 16시부터 19시까지 봅니다.' : '평일 수강 상담은 16시·17시·18시에 봅니다.';
+    tipEl.textContent = weekend ? '주말 상담 시간은 15시부터 19시까지입니다.' : '평일 상담 시간은 16시부터 18시까지입니다.';
+    if(which==='B') tipEl.textContent = weekend ? '주말 수강 상담 시간은 16시부터 19시까지입니다.' : '평일 수강 상담 시간은 16시부터 18시까지입니다.';
 
     var html='';
     for(var i=0;i<list.length;i++){
