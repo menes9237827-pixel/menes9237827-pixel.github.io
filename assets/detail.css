@@ -159,6 +159,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-solid:hover{background:#000;transform:translateY(-1px)}
 .btn-ghost{border-color:rgba(31,29,26,.26);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--ink);background:rgba(31,29,26,.04)}
+/* 예약 · 선결제 — 상담 문의보다 먼저 눈에 들어오는 청록 단추 */
+.btn-brand{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.btn-brand:hover{background:#00566a;transform:translateY(-1px)}
 
 .ph-card{
   position:relative;padding:24px 22px 22px;
