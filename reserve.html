@@ -310,17 +310,32 @@
   .qr-cap{margin-top:10px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.65}
 
   .send{margin-top:clamp(22px,3.4vw,32px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line-2)}
-  .send-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .send-btns .btn{flex:1 1 220px}
+  .send-primary{display:flex;margin-top:16px}
+  .send-primary .btn{flex:1 1 auto;min-height:56px;font-size:16px;font-weight:700;letter-spacing:.08em;gap:8px}
+  .send-primary .btn[disabled]{opacity:.72;cursor:default;transform:none;background:var(--brand-deep)}
+  .send-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .send-btns .btn{flex:1 1 170px}
+  .btn-sm{min-height:42px;padding:0 16px;font-size:13px;letter-spacing:.04em}
   .btn-brand{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
   .btn-brand:hover{background:#00566a;transform:translateY(-1px)}
-  .send-tip{margin-top:14px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
+  .send-tip{margin-top:12px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
   .send-tip b{color:var(--ink-2)}
-  .posted{
-    margin-top:18px;padding:14px 16px;border:1px solid rgba(0,104,126,.35);background:rgba(0,157,188,.07);
-    font-size:13px;line-height:1.75;color:var(--ink-2);
+  .send-ok{
+    display:flex;align-items:flex-start;gap:14px;margin-top:16px;padding:20px 20px 18px;
+    border:1px solid rgba(0,104,126,.45);border-left:4px solid var(--brand);background:rgba(0,157,188,.08);
   }
-  .posted b{color:var(--brand-deep)}
+  .send-ok .ic{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-deep);color:#fff;
+    display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1;
+  }
+  .send-ok .ok-msg{font-size:14.5px;line-height:1.75;color:var(--ink)}
+  .send-ok .ok-msg b{display:block;font-size:16.5px;color:var(--brand-deep);letter-spacing:.01em;margin-bottom:2px}
+  .send-fail{
+    margin-top:16px;padding:16px 18px;border:1px solid rgba(180,87,75,.4);border-left:3px solid #B4574B;
+    background:rgba(180,87,75,.06);
+  }
+  .send-fail .ttl{font-size:14.5px;font-weight:700;color:#8E4037}
+  .send-fail .tx{margin-top:4px;font-size:13px;line-height:1.7;color:var(--ink-2)}
 
   .rf{margin-top:18px;border:1px solid var(--line);background:var(--hanji-2)}
   .rf .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--ink-3)}
@@ -736,20 +751,30 @@
 
           <div class="send">
             <p class="k">신청서 전송</p>
-            <h3 class="h2" style="font-size:16.5px">신청서를 보내 주십시오</h3>
-            <p class="hint">메일로 보내시거나, 복사한 내용을 카카오톡 채널·문자로 보내 주십시오. 둘 중 하나만 하시면 됩니다.</p>
-            <div class="send-btns">
-              <a class="btn btn-brand" id="mailBtn" href="mailto:menes9237827@gmail.com">이메일로 신청서 보내기</a>
-              <button type="button" class="btn btn-ghost" id="copyAll">예약 내용 한 번에 복사</button>
+            <h3 class="h2" style="font-size:16.5px">예약 신청서를 보내 주십시오</h3>
+            <p class="hint">아래 <b>예약 신청하기</b> 버튼을 누르시면 신청서가 문진강원으로 바로 전송됩니다.</p>
+
+            <div class="send-primary" id="sendPrimary">
+              <button type="button" class="btn btn-brand" id="sendBtn">예약 신청하기</button>
             </div>
-            <p class="send-tip">
-              <b>카카오톡 채널</b> <a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">pf.kakao.com/_pguvX</a> ·
-              <b>문자</b> <a href="sms:01037072331" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">010-3707-2331</a>
-            </p>
-            <div class="posted" id="doneBox" hidden>
-              <b>접수 안내</b> — 입금과 동시에 예약이 확정됩니다.
-              보내신 신청서와 입금이 확인되는 대로 신청서에 적어 주신 연락처로 회신드립니다.
-              입금자명이 신청자 성함과 다르시면 카카오톡 채널로 한 말씀만 남겨 주십시오.
+            <p class="err" id="err4" hidden></p>
+
+            <div class="send-ok" id="sendOk" role="status" hidden>
+              <span class="ic" aria-hidden="true">✓</span>
+              <p class="ok-msg"><b>예약 신청서가 정상 접수되었습니다!</b> 입금(계좌이체 또는 제로페이)이 확인되면 확정 연락을 드립니다.</p>
+            </div>
+
+            <div class="send-fail" id="sendFail" role="alert" hidden>
+              <p class="ttl">자동 전송이 되지 않았습니다.</p>
+              <p class="tx">잠시 뒤 다시 <b>예약 신청하기</b>를 누르시거나, 아래 방법으로 신청서를 보내 주십시오.</p>
+              <div class="send-btns">
+                <a class="btn btn-brand btn-sm" id="mailBtn" href="mailto:menes9237827@gmail.com">이메일 앱으로 보내기</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyAll">내용 복사하기</button>
+              </div>
+              <p class="send-tip">
+                <b>카카오톡 채널</b> <a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">pf.kakao.com/_pguvX</a> ·
+                <b>문자</b> <a href="sms:01037072331" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">010-3707-2331</a>
+              </p>
             </div>
           </div>
 
@@ -957,7 +982,7 @@
     }
     markStep(n);
     if(n===2){ prepCalendar(); }
-    if(n===4){ renderSummary(); }
+    if(n===4){ renderSummary(); syncSendState(); }
     if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); }
     try{ shell.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ shell.scrollIntoView(); }
   }
@@ -1381,8 +1406,136 @@
   $('mailBtn').addEventListener('click', function(){
     readForm();
     buildMail();
-    $('doneBox').hidden=false;
   });
+
+  /* ---------- 신청서 자동 전송 (FormSubmit AJAX) ---------- */
+  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/menes9237827@gmail.com';
+  var sendPrimary=$('sendPrimary'), sendBtn=$('sendBtn'), sendOk=$('sendOk'), sendFail=$('sendFail'), err4=$('err4');
+  var sending=false, sentKey='', lastFailKey='';
+
+  function buildPayload(){
+    var p=productById(S.prod);
+    var catName = CATS[S.cat].no+'. '+CATS[S.cat].nm;
+    var when = dateLabel(S.date) + (S.time ? ' '+S.time : '');
+    var birth = '';
+    if(S.cat!=='class'){
+      birth = S.cal+' '+S.bd;
+      if(S.btime) birth += ' · '+S.btime+' 출생';
+      if(S.sex) birth += ' · '+S.sex;
+    }
+    return {
+      '_subject': '[문진강원 예약 신청] '+S.name+' · '+CATS[S.cat].nm+' ('+prodTitle(p)+') · '+when,
+      '_captcha': 'false',
+      '_template': 'table',
+      '상담_종류': catName,
+      '세부_품목': prodTitle(p),
+      '금액': won(p?p.price:0),
+      '예약_날짜': dateLabel(S.date),
+      '예약_시간': S.time || (S.cat==='email' ? '시간 미정 (이메일 상담)' : '—'),
+      '성함': S.name,
+      '연락처': S.tel,
+      '생년월일_시간_성별': birth || '해당 없음 (수강 상담)',
+      '이메일': S.email || '—',
+      '현금영수증_발급': S.receipt,
+      '현금영수증_번호': S.receipt==='예' ? (S.receiptTel || '—') : '—',
+      '상담_메모': S.q || '—'
+    };
+  }
+
+  function validateForSend(){
+    readForm();
+    if(!S.cat || !productById(S.prod)) return {step:1, msg:'상담 종류와 세부 품목을 하나씩 골라 주십시오.'};
+    if(!S.date) return {step:2, msg:'달력에서 날짜를 골라 주십시오.'};
+    if(S.cat!=='email' && !S.time) return {step:2, msg:'시간을 골라 주십시오.'};
+    var m=valid3();
+    if(m) return {step:3, msg:m};
+    return null;
+  }
+
+  function setSending(on){
+    sending=on;
+    sendBtn.disabled=on;
+    sendBtn.setAttribute('aria-busy', on?'true':'false');
+    sendBtn.textContent = on ? '전송 중...' : '예약 신청하기';
+  }
+
+  function showSendOk(key){
+    sentKey=key;
+    sendFail.hidden=true;
+    sendPrimary.hidden=true;
+    sendOk.hidden=false;
+    err4.hidden=true;
+  }
+
+  function showSendFail(key){
+    lastFailKey=key;
+    sendOk.hidden=true;
+    sendPrimary.hidden=false;
+    sendFail.hidden=false;
+  }
+
+  function syncSendState(){
+    if(sending) return;
+    var key=JSON.stringify(buildPayload());
+    if(sentKey && key!==sentKey){
+      sentKey='';
+      sendOk.hidden=true;
+      sendFail.hidden=true;
+      sendPrimary.hidden=false;
+    }
+    if(!sendFail.hidden && key!==lastFailKey){ sendFail.hidden=true; }
+  }
+
+  function submitApplication(){
+    if(sending) return;
+    var bad=validateForSend();
+    if(bad){
+      err4.hidden=true;
+      if(bad.step===1){ err1.textContent=bad.msg; err1.hidden=false; goStep(1); }
+      else if(bad.step===2){ err2.textContent=bad.msg; err2.hidden=false; goStep(2); }
+      else { err3.textContent=bad.msg; err3.hidden=false; goStep(3); }
+      return;
+    }
+    err4.hidden=true;
+    renderSummary();
+    var data=buildPayload();
+    var key=JSON.stringify(data);
+    if(sentKey===key && !sendOk.hidden) return;
+
+    setSending(true);
+    var ctrl=null, timer=null;
+    if(window.AbortController){
+      ctrl=new AbortController();
+      timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 25000);
+    }
+    var opts={
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    };
+    if(ctrl) opts.signal=ctrl.signal;
+
+    fetch(FORMSUBMIT_URL, opts).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(j){ return {ok:res.ok, json:j}; });
+    }).then(function(r){
+      var j=r.json;
+      if(r.ok && j && String(j.success)==='true'){
+        setSending(false);
+        showSendOk(key);
+        toast('예약 신청서를 보냈습니다.');
+      } else {
+        setSending(false);
+        showSendFail(key);
+      }
+    }).catch(function(){
+      setSending(false);
+      showSendFail(key);
+    }).then(function(){
+      if(timer) clearTimeout(timer);
+    });
+  }
+
+  sendBtn.addEventListener('click', submitApplication);
 
   /* ---------- 이동 ---------- */
   document.addEventListener('click', function(e){
