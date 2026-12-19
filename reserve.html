@@ -681,7 +681,7 @@
                 <p class="cal-sub">전화 · 이메일 · 본원 방문 · 휴휴재</p>
                 <div class="cal-top">
                   <button type="button" class="cal-mv" id="calPrevA" aria-label="일반 상담 캘린더 이전 달">‹</button>
-                  <p class="ttl" id="calTitleA" aria-live="polite">2027년 1월</p>
+                  <p class="ttl" id="calTitleA" aria-live="polite">예약 달력</p>
                   <button type="button" class="cal-mv" id="calNextA" aria-label="일반 상담 캘린더 다음 달">›</button>
                 </div>
                 <div class="cal-dow" aria-hidden="true">
@@ -1022,7 +1022,7 @@
     'class':{no:5, nm:'강의 수강 상담'}
   };
 
-  var START_BASE = new Date(2027,0,4);   /* 1·2·5번 — 2027년 1월 4일(월) 이후 */
+  /* 1·2번 일반 상담(전화·이메일)은 고정 하한선 없이 오늘(한국시간) + 14일부터 열린다 */
   var HYU_START  = new Date(2026,11,20); /* 4번 휴휴재 — 2026년 12월 20일(일) 이후 토·일 */
   var VISIT_START= new Date(2027,2,1);   /* 3번 본원 — 2027년 3월 1일 이후 */
   var CLASS_START= new Date(2026,11,28); /* 수강 · 강의 방문 상담 — 2026년 12월 28일(월)부터 */
@@ -1042,7 +1042,11 @@
   function pad(n){ return (n<10?'0':'')+n; }
   function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   function parseYmd(s){ var p=String(s).split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
-  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+  /* 오늘 날짜 — 기기 시간대와 관계없이 한국시간(UTC+9) 기준 날짜로 셈 */
+  function today(){
+    var k=new Date(Date.now()+9*60*60*1000);
+    return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
   function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
   function won(n){ return n===0 ? '무료' : n.toLocaleString('ko-KR')+'원'; }
   function productById(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
@@ -1053,13 +1057,11 @@
     return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';
   }
 
-  /* 최소 선택일 — 1·2·5번은 max(2027-01-04, 오늘+14일) */
+  /* 최소 선택일 — 1·2번은 오늘+14일, 3번 본원·4번 휴휴재는 각 시작일 */
   function minDate(cat){
     if(cat==='visit') return new Date(VISIT_START.getTime());
     if(cat==='hyu')   return new Date(HYU_START.getTime());
-    var t=today();
-    var p=addDays(t,14);
-    return (p>START_BASE ? p : new Date(START_BASE.getTime()));
+    return addDays(today(),14);
   }
   function maxDate(){ var t=today(); return new Date(t.getFullYear()+1, t.getMonth(), t.getDate()); }
   function maxDateFor(which){ return which==='B' ? classRange().max : maxDate(); }
@@ -1211,8 +1213,7 @@
   var err2=$('err2');
 
   function baseMin(){
-    var p=addDays(today(),14);
-    return (p>START_BASE ? p : new Date(START_BASE.getTime()));
+    return addDays(today(),14);   /* 오늘(한국시간) + 14일 */
   }
   /* 수강 · 강의 달력 열림 구간 — 시작 max(2026-12-28, 오늘+10), 끝 max(2027-01-31, 시작+34) */
   function classRange(){
