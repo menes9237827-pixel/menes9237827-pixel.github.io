@@ -858,6 +858,10 @@
     .map-panel{min-height:220px}
     .visit-list li{grid-template-columns:76px 1fr;gap:10px}
   }
+  @media (max-width:340px){
+    /* 아주 좁은 화면 — 두 예약 버튼을 한 줄씩 온전히 보여 준다 */
+    .hero-actions .btn-brand,.hero-actions .btn-simple{flex:1 1 100%}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}
