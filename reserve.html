@@ -368,6 +368,16 @@
   }
   .rf li b{color:var(--seal);font-weight:700}
   .rf .tail{padding:0 16px 16px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+  .rf .tail a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+  /* 1단계 상단 — 예약 취소 · 환불 신청 안내 */
+  .cxl-link{
+    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+    margin-top:16px;padding:10px 14px;
+    border:1px solid var(--line-2);background:var(--hanji-2);
+    font-size:12.5px;line-height:1.6;color:var(--ink-2);
+  }
+  .cxl-link .btn{min-height:40px;padding:0 14px;font-size:12.5px;letter-spacing:.04em;flex:none}
 
   /* 하단 이동 단추 */
   .rsv-nav{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,3vw,28px);padding-top:18px;border-top:1px solid var(--line-2)}
@@ -502,6 +512,11 @@
             <p class="k">1단계</p>
             <h2 class="h2">상담 · 강의를 하나 고르십시오</h2>
             <p class="hint">다섯 가지 가운데 하나만 고르실 수 있습니다. 고르신 뒤 아래에서 세부 품목을 하나 더 골라 주십시오.</p>
+
+            <p class="cxl-link">
+              <span class="tx">이미 예약을 하셨고 취소 · 환불을 원하시면</span>
+              <a class="btn btn-ghost btn-sm" href="cancel.html">예약 취소 · 환불 신청</a>
+            </p>
 
             <div class="cat-grid" role="radiogroup" aria-label="상담 종류">
               <label class="cat" data-cat="phone">
@@ -792,7 +807,7 @@
               <li>접수 24시간 이후 ~ 상담 <b>72시간 전</b> — <b>80% 공제</b> 후 20% 환불</li>
               <li>상담 <b>72시간 전 ~ 당일 · 노쇼</b> — 전액 환불 불가 (0%)</li>
             </ol>
-            <p class="tail">전화 · 이메일 · 방문 상담 모두 같은 기준입니다. 취소와 환불은 카카오톡 채널 또는 010-3707-2331로 알려 주십시오.</p>
+            <p class="tail">전화 · 이메일 · 방문 상담 모두 같은 기준입니다. 취소와 환불은 <a href="cancel.html">예약 취소 · 환불 신청</a> 또는 카카오톡 채널 · 010-3707-2331로 알려 주십시오.</p>
           </div>
 
           <div class="rsv-nav">
@@ -819,6 +834,7 @@
         <a href="index.html">홈</a>
         <a href="index.html#services">상담 · 강의</a>
         <a href="reserve.html">예약 · 선결제</a>
+        <a href="cancel.html">예약 취소 · 환불</a>
         <a href="index.html#about">강원 소개</a>
         <a href="index.html#channels">공식 채널</a>
         <a href="reviews.html">상담 후기</a>
