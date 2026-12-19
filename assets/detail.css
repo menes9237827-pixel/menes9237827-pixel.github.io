@@ -164,7 +164,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-brand:hover{background:#00566a;transform:translateY(-1px)}
 
 .ph-card{
-  position:relative;padding:24px 22px 22px;
+  position:relative;isolation:isolate;padding:24px 22px 22px;
   background:linear-gradient(to bottom,var(--paper),rgba(252,249,243,.5));
   border:1px solid var(--line);
 }
@@ -359,6 +359,7 @@ section[id]{scroll-margin-top:96px}
 
 /* CTA */
 .cta-band{
+  position:relative;isolation:isolate;overflow:hidden;
   display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,48px);align-items:center;
   padding:clamp(26px,3.6vw,42px);
   border:1px solid var(--line);
@@ -446,15 +447,14 @@ section[id]{scroll-margin-top:96px}
 .footer-legal a:hover{color:var(--brand-deep);border-color:var(--brand-deep)}
 .footer-legal a.privacy{font-weight:600;color:var(--ink)}
 
-/* ---------- 심벌(문양) ---------- */
-.sym-wm{position:absolute;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat}
+/* ---------- 심벌(문양) — 오른쪽 끝이 잘리지 않도록 가운데에 은은하게 ---------- */
+.sym-wm{position:absolute;z-index:-1;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;transform:translate(-50%,-50%)}
 .ph-card .card-wm{
-  right:16px;top:16px;width:62px;height:62px;
+  left:50%;top:50%;width:62px;height:62px;
   background-image:url(symbol-ink.png);opacity:.08;
 }
-.cta-band{position:relative;overflow:hidden}
 .cta-band .cta-wm{
-  right:-14px;bottom:-18px;width:132px;height:132px;
+  left:50%;top:50%;width:132px;height:132px;
   background-image:url(symbol-ink.png);opacity:.05;
 }
 @media (max-width:620px){

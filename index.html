@@ -136,11 +136,12 @@
     letter-spacing:.16em;color:var(--ink);white-space:nowrap;
   }
   .brand .romaji{
+    display:none;   /* 메뉴 8개(예약 · 선결제 포함)가 한 줄에 들어가도록 로마자 표기는 숨긴다 */
     font-size:11px;letter-spacing:.24em;color:var(--ink-3);text-transform:uppercase;
     white-space:nowrap;
   }
   /* 로고와 첫 메뉴 사이는 최소 40px를 언제나 비운다. 자리가 모자라면 메뉴가 다음 줄로 내려간다
-     (2026-12-14 '공지' 추가로 7개가 되어, 한 줄에 들어가도록 간격과 글자를 조금 좁혔다) */
+     (2026-12-14 '공지' 추가, 2026-12-20 '예약 · 선결제' 추가로 8개 — 데스크톱 한 줄 유지) */
   .nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;padding-left:40px;min-width:0}
   .nav a{
     font-size:12.5px;color:var(--ink-2);letter-spacing:.06em;position:relative;padding:4px 0;
@@ -802,7 +803,7 @@
     .header-right{margin-left:16px;gap:9px}
   }
   /* 한 줄에 다 들어가지 않는 폭(태블릿 세로·작은 창·글꼴 확대)에서는 두 줄로 내린다.
-     1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 7개(공지 포함) — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
+     1줄: 問津講院 로고 + 전화번호 / 2줄: 메뉴 8개(예약 · 선결제·공지 포함) — 로고와 메뉴가 절대 겹치지 않는다 (상세 페이지와 같은 방식) */
   @media (max-width:1100px){
     .site-header .wrap{
       display:grid;grid-template-columns:auto auto;grid-template-areas:"brand tel" "nav nav";
@@ -881,6 +882,7 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">강원 소개</a>
       <a href="#services">술수 · 학문 · 영성</a>
+      <a href="reserve.html">예약 · 선결제</a>
       <a href="#fees">비용 안내</a>
       <a href="#reviews">상담 후기</a>
       <a href="#channels">공식 채널</a>
