@@ -14,7 +14,13 @@
   </url>
   <url>
     <loc>https://menes9237827-pixel.github.io/reserve.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://menes9237827-pixel.github.io/simple-reserve.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

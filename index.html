@@ -232,6 +232,9 @@
   .btn-ghost:hover{border-color:var(--ink);background:rgba(31,29,26,.04)}
   .btn-brand{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
   .btn-brand:hover{background:#00566a;transform:translateY(-1px)}
+  /* 간편 예약 · 선결제 — 인주 빨강으로 한눈에 띄는 버튼 (2026-12-19) */
+  .btn-simple{background:var(--seal);color:#fff;border-color:var(--seal);font-weight:700;box-shadow:0 12px 24px -16px rgba(169,50,38,.95)}
+  .btn-simple:hover{background:#8E2A20;border-color:#8E2A20;transform:translateY(-1px)}
 
   .hero-figure{position:relative;margin:0}
   .photo-frame{
@@ -837,7 +840,9 @@
     .hero h1{font-size:clamp(44px,13vw,60px);letter-spacing:.1em;margin-top:18px}
     .hero-sub{font-size:14.5px;letter-spacing:.1em;gap:9px}
     .hero-desc{font-size:15px}
-    .hero-actions .btn{flex:1 1 auto}
+    .hero-actions{gap:9px}
+    .hero-actions .btn{flex:1 1 auto;padding:0 14px;font-size:13px;letter-spacing:.04em}
+    .hero-actions .btn-brand,.hero-actions .btn-simple{flex:1 1 0;white-space:nowrap}
     .cards.two,.cards.four,.channels{grid-template-columns:1fr}
     .card{min-height:auto}
     .sgroup-head h3{font-size:23px;letter-spacing:.1em;gap:9px}
@@ -916,6 +921,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-brand" href="reserve.html">문진강원 예약 · 선결제</a>
+          <a class="btn btn-simple" href="simple-reserve.html">간편 예약 · 선결제</a>
           <a class="btn btn-solid" href="tel:01037072331">상담 문의하기</a>
           <a class="btn btn-ghost" href="#services">상담 · 강의 살펴보기</a>
         </div>
@@ -1690,6 +1696,7 @@
         <a href="#fees">비용 안내</a>
         <a href="reviews.html">상담 후기</a>
         <a href="reserve.html">예약 · 선결제</a>
+        <a href="simple-reserve.html">간편 예약 · 선결제</a>
         <a href="cancel.html">예약 취소 · 환불</a>
         <a href="#channels">공식 채널</a>
         <a href="#visit">오시는 길</a>

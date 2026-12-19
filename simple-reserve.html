@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>간편 예약 · 선결제 안내 · 問津講院</title>
+<meta name="description" content="문진강원 간편 예약 · 선결제. 복잡한 4단계 없이 한눈에 보고 바로 계좌이체 또는 제로페이로 입금하거나, 카카오톡 채널 「문진강원」으로 상담하십시오. 오늘 기준 예약 가능일과 상담 요금, 보내 주실 정보, 취소·환불 규정을 한 장에 모았습니다.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="문진강원 · 미래사주">
+<link rel="canonical" href="https://menes9237827-pixel.github.io/simple-reserve.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="간편 예약 · 선결제 안내 · 問津講院">
+<meta property="og:description" content="한눈에 보고 바로 선결제하거나 카카오톡 채널로 상담하십시오. 오늘 기준 예약 가능일 자동 표시 · 계좌이체 · 제로페이 QR · 신청 양식 복사.">
+<meta property="og:image" content="assets/simple-reserve-card.png">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/simple-reserve.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/detail.css">
+<style>
+  /* ===== 간편 예약 · 선결제 페이지 전용 (2026-12-19) ===== */
+  [hidden]{display:none !important}
+
+  .sr-hero{padding:clamp(22px,3.4vw,40px) 0 clamp(16px,2.4vw,22px)}
+  .sr-head .num{margin-top:clamp(14px,2.2vw,22px)}
+  .sr-head h1{margin-top:8px;font-size:clamp(34px,6.4vw,62px);font-weight:800;letter-spacing:-.01em;line-height:1.16}
+  .sr-head h1 .fast{color:var(--seal)}
+  .sr-head .hanja-sub{margin-top:6px}
+  .sr-head .ph-lead{margin-top:clamp(12px,1.8vw,18px);padding-top:0;border-top:0;max-width:46em}
+  .sr-back{margin-top:12px;font-size:12.5px;line-height:1.6}
+  .sr-back a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .sr-back a:hover{color:var(--seal)}
+
+  /* 오늘 기준 예약 가능일 자동 배너 */
+  .sr-today{
+    margin-top:clamp(16px,2.4vw,22px);padding:15px 18px 14px;
+    background:rgba(0,157,188,.1);border:1px solid rgba(0,104,126,.3);border-left:5px solid var(--brand);
+  }
+  .sr-today .lb{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--brand-deep)}
+  .sr-today .lb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+  .sr-today .main{margin-top:7px;font-size:clamp(16px,2.15vw,19px);font-weight:700;line-height:1.62;letter-spacing:.005em;color:var(--ink)}
+  .sr-today .main b{color:var(--seal);font-weight:800}
+  .sr-today .main .note{font-size:.82em;font-weight:500;color:var(--ink-2);white-space:nowrap}
+  .sr-today .sub{margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+
+  /* 두 가지 빠른 진행 버튼 */
+  .sr-quick{padding:0 0 clamp(10px,1.6vw,16px)}
+  .sr-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qbtn{
+    display:flex;align-items:center;gap:12px;
+    min-height:80px;padding:14px 16px;border-radius:2px;border:1px solid transparent;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease;
+  }
+  .qbtn:hover{transform:translateY(-1px)}
+  .qbtn-kakao{background:#FEE500;color:#3C1E1E;border-color:#E6CF00;box-shadow:0 14px 26px -20px rgba(60,30,30,.55)}
+  .qbtn-kakao:hover{background:#F7DC00}
+  .qbtn-card{background:var(--seal);color:#fff;border-color:var(--seal);box-shadow:0 14px 26px -20px rgba(169,50,38,.9)}
+  .qbtn-card:hover{background:#8E2A20;border-color:#8E2A20}
+  .qbtn .qno{font-size:20px;font-weight:800;flex:none;width:26px;text-align:center;line-height:1}
+  .qbtn .qbody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .qbtn .qt{font-size:clamp(14px,1.65vw,15.5px);font-weight:800;line-height:1.45;letter-spacing:.01em}
+  .qbtn .qd{font-size:11.5px;line-height:1.5;opacity:.86}
+  .qbtn .qgo{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:6px 9px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;opacity:.86}
+  .sr-quick .hint-link{margin-top:10px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .sr-quick .hint-link a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .sr-quick .hint-link a:hover{color:var(--seal)}
+
+  /* 안내장 이미지 (접기 / 펼치기) */
+  .sr-card{
+    margin-top:12px;border:1px solid var(--line);background:var(--paper);
+    scroll-margin-top:98px;
+  }
+  .sr-card summary{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 18px;cursor:pointer;list-style:none;
+    font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;
+  }
+  .sr-card summary::-webkit-details-marker{display:none}
+  .sr-card summary .more{font-size:12px;font-weight:500;color:var(--brand-deep);white-space:nowrap}
+  .sr-card summary .more::after{content:" ＋"}
+  .sr-card[open] summary .more::after{content:" －"}
+  .sr-card[open] summary{border-bottom:1px solid var(--line-2)}
+  .sr-card .body{padding:16px}
+  .sr-card figure{margin:0 auto;max-width:460px;border:1px solid var(--line);background:#fff;padding:8px;box-shadow:0 16px 34px -30px rgba(48,38,24,.8)}
+  .sr-card img{width:100%;height:auto;display:block}
+  .sr-card .cap{margin-top:12px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .sr-card .save-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;margin-top:10px;
+    border:1px solid var(--brand-deep);background:#fff;color:var(--brand-deep);font-size:13px;font-weight:600;border-radius:2px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .sr-card .save-btn:hover{background:var(--brand-deep);color:#fff}
+
+  /* 본문 카드 */
+  .sr{padding:0 0 clamp(56px,8vw,96px)}
+  .sr-shell{max-width:900px;margin:0 auto}
+  .sr-blk{
+    background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 22px 46px -38px rgba(48,38,24,.65);
+    padding:clamp(18px,3vw,30px);margin-top:clamp(16px,2.4vw,22px);
+    scroll-margin-top:96px;
+  }
+  .sr-blk:first-child{margin-top:0}
+  .sr-blk .k{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.18em;color:var(--seal);margin:0 0 8px}
+  .sr-blk .k::before{content:"";width:22px;height:1px;background:var(--seal);flex:none}
+  .sr-blk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+  .sr-blk h2{font-size:clamp(19px,2.4vw,22px);font-weight:800;letter-spacing:.01em;line-height:1.45;margin:0}
+  .sr-blk .h2 .hanja{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--seal);margin-bottom:2px}
+  .sr-badge{font-size:12.5px;font-weight:700;letter-spacing:.01em;color:var(--brand-deep);white-space:nowrap}
+  .sr-intro{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink-3)}
+
+  /* 주요 상담 요금표 */
+  .sr-fee{margin-top:14px;border-top:1px solid var(--line)}
+  .sr-fee li{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;
+    padding:12px 2px;border-bottom:1px solid var(--line-2);
+  }
+  .sr-fee .nm{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+  .sr-fee .nm small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3);line-height:1.55;margin-top:2px}
+  .sr-fee .pr{font-size:16px;font-weight:800;color:var(--seal);white-space:nowrap;letter-spacing:.01em;text-align:right}
+  .sr-fee .pr .s{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .sr-fee .pr.free{color:var(--brand-deep)}
+  .sr-free-note{
+    margin-top:14px;padding:11px 14px;
+    background:rgba(0,157,188,.1);border-left:3px solid var(--brand);
+    font-size:clamp(13.5px,1.7vw,15px);font-weight:700;line-height:1.55;color:var(--brand-deep);
+  }
+  .sr-hours{margin-top:10px;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+  .sr-hours b{font-weight:600;color:var(--ink)}
+  .sr-hours .dot{margin:0 5px;color:var(--ink-4)}
+
+  /* 결제 방법 */
+  .sr-strong{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:12px;padding:12px 16px;
+    background:rgba(0,104,126,.08);border-left:3px solid var(--brand-deep);
+    font-size:clamp(15px,1.9vw,17px);font-weight:700;letter-spacing:.01em;color:var(--brand-deep);
+  }
+  .sr-strong .dot2{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+  .sr-strong small{display:block;width:100%;font-size:12.5px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+  .pay-exact{
+    display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 16px;
+    background:rgba(169,50,38,.06);border:1px solid rgba(169,50,38,.32);border-left:4px solid var(--seal);
+    font-size:clamp(14px,1.8vw,15.5px);font-weight:700;line-height:1.55;letter-spacing:.01em;color:var(--seal);
+  }
+  .pay-exact .mark{
+    flex:none;width:21px;height:21px;border-radius:50%;background:var(--seal);color:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;
+  }
+  .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;align-items:start}
+  .pay{border:1px solid var(--line);background:#fff;padding:16px 16px 18px}
+  .pay .ph{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .pay .ph .no{
+    width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--hanji);
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;
+  }
+  .pay .ph .tt{font-size:14.5px;font-weight:700}
+  .pay .acct{
+    font-size:18px;font-weight:800;letter-spacing:.03em;line-height:1.5;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .pay .owner{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    min-height:46px;padding:0 18px;border:1px solid var(--brand-deep);background:var(--brand-deep);border-radius:2px;
+    font:inherit;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+  }
+  .copy-btn:hover{background:#00566a;transform:translateY(-1px)}
+  .pay .tx{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .qr{max-width:280px;margin:2px auto 0;padding:9px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -26px rgba(48,38,24,.8)}
+  .qr img{width:100%;height:auto;display:block}
+  .qr-cap{margin-top:10px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.65}
+  .pay-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(241,234,222,.55);border-left:2px solid var(--line-2);padding:10px 12px}
+  .pay-note b{color:var(--brand-deep)}
+
+  /* 카톡으로 보내 주실 정보 */
+  .sr-info{counter-reset:si;margin-top:14px;border-top:1px solid var(--line)}
+  .sr-info li{
+    position:relative;padding:13px 2px 13px 38px;border-bottom:1px solid var(--line-2);
+    font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);
+  }
+  .sr-info li::before{
+    counter-increment:si;content:counter(si);
+    position:absolute;left:0;top:12px;width:25px;height:25px;border-radius:50%;
+    background:var(--brand-deep);color:#fff;display:grid;place-items:center;
+    font-size:12px;font-weight:700;line-height:1;
+  }
+  .sr-info li small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--ink-3);line-height:1.6}
+  .sr-form{
+    margin-top:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);
+    font-size:13px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;
+    font-family:var(--sans);
+  }
+  .sr-form .cap{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.14em;color:var(--ink-4)}
+  .sr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .sr-actions .btn{flex:1 1 210px;min-height:52px;font-size:14.5px;font-weight:700;letter-spacing:.04em}
+  .btn-copy{background:var(--seal);color:#fff;border-color:var(--seal)}
+  .btn-copy:hover{background:#8E2A20;border-color:#8E2A20;transform:translateY(-1px)}
+  .btn-kakao{background:#FEE500;color:#3C1E1E;border-color:#E6CF00}
+  .btn-kakao:hover{background:#F7DC00;border-color:#D9C200;transform:translateY(-1px)}
+
+  /* 취소 · 환불 규정 */
+  .rf{margin-top:14px;border:1px solid var(--line);background:var(--hanji-2)}
+  .rf .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--seal)}
+  .rf ol{margin:0;padding:8px 16px 16px;list-style:none;counter-reset:rf}
+  .rf li{
+    counter-increment:rf;position:relative;
+    display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+    padding:12px 0 12px 34px;border-bottom:1px solid var(--line-2);
+    font-size:13.5px;line-height:1.65;color:var(--ink-2);
+  }
+  .rf li:last-child{border-bottom:0}
+  .rf li::before{
+    content:counter(rf);position:absolute;left:0;top:12px;
+    width:23px;height:23px;border-radius:50%;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--ink-3);
+  }
+  .rf li b{color:var(--seal);font-weight:800;white-space:nowrap}
+  .rf .tail{padding:0 16px 14px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+  .rf .tail a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .rf .tail.due{padding-bottom:6px;color:var(--ink-2)}
+
+  /* 마무리 */
+  .sr-end{
+    margin-top:clamp(16px,2.4vw,22px);padding:18px 20px;
+    border:1px solid var(--line);background:rgba(241,234,222,.5);text-align:center;
+  }
+  .sr-end p{font-size:14px;line-height:1.8;color:var(--ink-2)}
+  .sr-end p b{color:var(--brand-deep)}
+  .sr-end .sr-actions{justify-content:center}
+  .sr-end .sr-actions .btn{flex:0 1 auto;min-height:46px;padding:0 20px;font-size:13.5px}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:90;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:rgba(31,29,26,.95);color:var(--hanji);
+    padding:11px 18px;border-radius:2px;font-size:13px;letter-spacing:.02em;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.7);
+    transition:opacity .22s ease,transform .22s ease;
+    max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .sr-quick-grid{grid-template-columns:1fr}
+    .qbtn{min-height:0;padding:12px 14px}
+    .sr-fee .nm{font-size:14px}
+    .sr-fee .pr{font-size:14px}
+    .sr-fee .nm small{font-size:11px}
+    .sr-card .body{padding:12px}
+    .sr-info li{font-size:14.5px}
+    .rf li{display:block}
+    .rf li b{display:block;margin-top:2px;white-space:normal}
+    .sr-end .sr-actions .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="문진강원 홈으로">
+      <img class="flag brand-flag" src="assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="술수 · 학문 · 영성 여덟 편">
+      <a href="saju.html">사주·궁합</a>
+      <a href="juyeok.html">주역점</a>
+      <a href="myeongri.html">명리학 강의</a>
+      <a href="juyeok-class.html">주역점 강의</a>
+      <a href="taegil-class.html">택일법 등 강의</a>
+      <a href="juyeok-classics.html">주역 강독</a>
+      <a href="hanmun.html">한문 강독</a>
+      <a href="meditation.html">정좌 독공</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-tel" href="tel:01037072331">
+        <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
+      </a>
+      <a class="lang-top" href="en/index.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phero sr-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="index.html">문진강원</a>
+        <span aria-hidden="true">·</span>
+        <a class="here" href="reserve.html">예약</a>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="now">간편 예약 · 선결제</span>
+      </nav>
+
+      <div class="sr-head">
+        <p class="num"><span>問津講院 · 문진강원 상담 안내</span></p>
+        <h1><span class="fast">간편</span> 예약 · 선결제</h1>
+        <p class="hanja-sub">簡便 豫約 · 先決濟</p>
+        <p class="ph-lead">
+          복잡한 4단계를 거치지 않고, 한눈에 보시고 <b>바로 선결제</b>하시거나
+          카카오톡 채널 <b>「문진강원」</b>으로 상담하실 수 있습니다.
+        </p>
+        <p class="sr-back"><a href="reserve.html">← 예약 페이지(4단계 자동 계산)로 돌아가기</a></p>
+
+        <!-- 오늘 기준 예약 가능일 — 매일 자동 갱신 -->
+        <div class="sr-today" id="todayBanner" role="status" aria-live="polite">
+          <p class="lb">오늘 기준 예약 가능일</p>
+          <p class="main" id="todayMain">오늘 기준, 예약 가능일은 <b>2027년 1월 4일(월)</b> 이후부터입니다. <span class="note">(문의일 기준 2주 뒤부터 가능)</span></p>
+          <p class="sub" id="todaySub">문의하신 날 바로 예약은 불가하며, 2주(14일) 뒤부터 가능합니다. · 12월~1월 초에는 위 날짜부터 오픈 (예: 1월 1일 문의 → 1월 15일 이후)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 두 가지 빠른 진행 -->
+  <section class="sr-quick" aria-label="빠른 진행">
+    <div class="wrap">
+      <div class="sr-quick-grid">
+        <a class="qbtn qbtn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
+          <span class="qno" aria-hidden="true">①</span>
+          <span class="qbody">
+            <span class="qt">카카오톡 채널 「문진강원」 1:1 상담</span>
+            <span class="qd">신청 양식을 복사해 붙여 보내시면 됩니다</span>
+          </span>
+          <span class="qgo">카톡 열기 →</span>
+        </a>
+        <a class="qbtn qbtn-card" href="#card">
+          <span class="qno" aria-hidden="true">②</span>
+          <span class="qbody">
+            <span class="qt">안내장 이미지 저장 · 한눈에 보기</span>
+            <span class="qd">카톡 응대 안내 카드를 펼쳐 보시거나 저장하실 수 있습니다</span>
+          </span>
+          <span class="qgo">보기 →</span>
+        </a>
+      </div>
+
+      <details class="sr-card" id="card">
+        <summary>
+          <span>안내장 이미지 한눈에 보기 · 저장</span>
+          <span class="more">펼치기</span>
+        </summary>
+        <div class="body">
+          <figure>
+            <img src="assets/simple-reserve-card.png" alt="문진강원 간편 예약 · 선결제 안내 카드 — 주요 상담 요금, 결제 방법, 카톡으로 보내 주실 정보, 취소·환불 규정" width="1080" height="1920" loading="lazy">
+          </figure>
+          <p class="cap">
+            휴대폰에서는 그림을 길게 눌러 저장하실 수 있습니다.<br>
+            <a class="save-btn" href="assets/simple-reserve-card.png" download="문진강원_간편예약_안내카드.png">안내장 이미지 저장하기</a>
+          </p>
+        </div>
+      </details>
+
+      <p class="hint-link"><a href="#fees">주요 상담 요금표 보기 ↓</a> &nbsp;·&nbsp; <a href="#pay">결제 방법 보기 ↓</a> &nbsp;·&nbsp; <a href="#send">카톡으로 보낼 정보 ↓</a> &nbsp;·&nbsp; <a href="#refund">취소 · 환불 규정 ↓</a></p>
+    </div>
+  </section>
+
+  <section class="sr">
+    <div class="wrap">
+      <div class="sr-shell">
+
+        <!-- ===== 주요 상담 요금표 ===== -->
+        <div class="sr-blk" id="fees">
+          <div class="sr-blk-head">
+            <div>
+              <p class="k">주요 상담 요금</p>
+              <h2>상담 · 강의 요금표</h2>
+            </div>
+            <span class="sr-badge">2026년 12월 기준</span>
+          </div>
+
+          <ul class="sr-fee">
+            <li><span class="nm">사주 상담</span><span class="pr">100,000원</span></li>
+            <li><span class="nm">심층 궁합 (2인)</span><span class="pr">200,000원</span></li>
+            <li><span class="nm">택일</span><span class="pr"><span class="s">1인</span> 200,000원 · <span class="s">2인</span> 300,000원</span></li>
+            <li><span class="nm">원컷 주역점 <small>한 가지 핵심 질문 풀이</small></span><span class="pr">15,000원</span></li>
+            <li><span class="nm">주역점</span><span class="pr">100,000원</span></li>
+            <li><span class="nm">자녀진로·적성</span><span class="pr">100,000원</span></li>
+            <li><span class="nm">감명</span><span class="pr">100,000원</span></li>
+            <li><span class="nm">작명·개명</span><span class="pr">500,000원</span></li>
+            <li><span class="nm">출산택일</span><span class="pr">1,000,000원</span></li>
+            <li><span class="nm">주역 타로 (내국인)</span><span class="pr">30분 30,000원 · 60분 60,000원</span></li>
+            <li><span class="nm">주역 타로 (외국인)</span><span class="pr">30분 40,000원 · 60분 80,000원</span></li>
+            <li><span class="nm">강의 수강 상담 <small>주역점 · 주역 타로 · 명리학 · 사서삼경 · 한문 · 주역원문 강의 — 무료 상담 후 수강 결정</small></span><span class="pr free">무료</span></li>
+          </ul>
+
+          <p class="sr-free-note">※ 수강 상담 · 강의 문의 · 수강 예약은 결제 없이 무료로 진행됩니다.</p>
+          <p class="sr-hours">
+            <b>전화</b> 평일 16~18시<span class="dot">·</span><b>휴휴재</b> 토·일 15~19시<span class="dot">·</span><b>본원 방문</b> 2027년 3월 1일 이후<span class="dot">·</span><b>이메일</b> 365일
+          </p>
+        </div>
+
+        <!-- ===== 결제 방법 ===== -->
+        <div class="sr-blk" id="pay">
+          <div class="sr-blk-head">
+            <div>
+              <p class="k">결제 방법</p>
+              <h2>두 가지 가운데 편한 방법으로 보내 주십시오</h2>
+            </div>
+            <span class="sr-badge">입금 즉시 예약 확정</span>
+          </div>
+
+          <p class="sr-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>위 두 가지 중 편하신 방법으로 입금하시면 예약이 확정됩니다. 계좌이체 또는 제로페이 QR로 결제하시면 따로 확인 연락을 기다리지 않으셔도 됩니다.</small></p>
+          <p class="pay-exact" role="note"><span class="mark" aria-hidden="true">!</span><span>안내된 금액과 다르게 입금하시면 예약이 확정되지 않습니다.</span></p>
+
+          <div class="pay-grid">
+            <div class="pay">
+              <div class="ph"><span class="no" aria-hidden="true">1</span><span class="tt">계좌이체</span></div>
+              <p class="acct" id="acctNo">농협 352-2351-5222-93</p>
+              <p class="owner">예금주 문종남</p>
+              <button type="button" class="copy-btn" id="copyAcct">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
+                계좌번호 복사
+              </button>
+              <p class="tx">입금하실 때 <b>입금자명</b>을 신청자 성함과 같게 적어 주십시오. 다르시면 카카오톡 채널로 알려 주십시오.</p>
+            </div>
+
+            <div class="pay">
+              <div class="ph"><span class="no" aria-hidden="true">2</span><span class="tt">제로페이 QR 결제</span></div>
+              <div class="qr">
+                <img src="assets/zeropay-qr.png" alt="문진강원 제로페이 결제 QR 코드" width="965" height="1210" loading="lazy">
+              </div>
+              <p class="qr-cap">
+                컴퓨터에서는 휴대폰 제로페이 앱으로 이 화면을 스캔하십시오<br>
+                휴대폰에서는 그림을 길게 눌러 저장한 뒤, 제로페이 앱에서 불러와 스캔하십시오
+              </p>
+            </div>
+          </div>
+
+          <p class="pay-note"><b>현금영수증 발급 가능</b> — 발급을 원하시면 아래 5번 ‘현금영수증 발급 여부’에 적어 주십시오. 입금하신 뒤에 생각나셨다면 카카오톡 채널이나 010-3707-2331로 말씀해 주셔도 됩니다.</p>
+        </div>
+
+        <!-- ===== 카톡 채널로 보내 주실 정보 ===== -->
+        <div class="sr-blk" id="send">
+          <div class="sr-blk-head">
+            <div>
+              <p class="k">카톡 채널 「문진강원」으로 보내 주실 정보</p>
+              <h2>입금하신 뒤 아래 내용을 카톡으로 남겨 주십시오</h2>
+            </div>
+            <span class="sr-badge">입금 후 바로 남겨 주세요</span>
+          </div>
+
+          <ol class="sr-info">
+            <li>성함 · 연락처</li>
+            <li>생년월일 · 태어난 시 <small>양력/음력 · 시(時) 모르면 ‘모름’이라고 적어 주십시오</small></li>
+            <li>희망 날짜 · 시간 <small>문의하신 날부터 2주(14일) 뒤부터 · 위 예약 가능일 참고</small></li>
+            <li>구체적인 질문사항 <small>원하시는 상담 내용을 자세히 적어 주십시오</small></li>
+            <li>현금영수증 발급 여부 <small>필요 시 휴대폰 번호</small></li>
+          </ol>
+
+          <div class="sr-form"><span class="cap">신청 양식 미리보기 — 아래 버튼으로 한 번에 복사하실 수 있습니다</span><span id="formText">[문진강원 간편 예약 신청]
+1. 성함 · 연락처:
+2. 생년월일 · 태어난 시 (양력/음력 · 모르면 모름):
+3. 희망 날짜 · 시간 (문의일부터 2주 뒤부터):
+4. 상담 내용 · 질문사항:
+5. 현금영수증 발급 여부 (필요 시 휴대폰 번호):
+· 받으실 상담:
+· 입금 금액:</span></div>
+
+          <div class="sr-actions">
+            <button type="button" class="btn btn-copy" id="copyForm">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
+              신청 양식 복사
+            </button>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
+              카카오톡 채널 1:1 상담 열기 →
+            </a>
+          </div>
+          <p class="sr-intro">복사하신 양식을 카카오톡 채널 「문진강원」 1:1 채팅에 붙여 넣고 빈칸을 채워 보내 주십시오.</p>
+        </div>
+
+        <!-- ===== 취소 · 환불 규정 ===== -->
+        <div class="sr-blk" id="refund">
+          <div class="sr-blk-head">
+            <div>
+              <p class="k">취소 · 환불 규정</p>
+              <h2>신청 접수 시점을 기준으로 합니다</h2>
+            </div>
+            <span class="sr-badge">일주일 이내 환불</span>
+          </div>
+
+          <div class="rf">
+            <p class="cap">취소 · 환불 규정</p>
+            <ol>
+              <li><span>신청 접수 <b style="display:inline">24시간 이내</b> 취소</span><b>100% 전액 환불</b></li>
+              <li><span>접수 24시간 이후 ~ 상담 <b style="display:inline">72시간 전</b></span><b>80% 공제 후 20% 환불</b></li>
+              <li><span>상담 <b style="display:inline">72시간 전 ~ 당일 · 노쇼</b></span><b>환불 불가 (0%)</b></li>
+            </ol>
+            <p class="tail due">환불은 신청 확인 후 일주일 이내에 입금자 본인 계좌로 진행됩니다.</p>
+            <p class="tail">전화 · 이메일 · 방문 상담 모두 같은 기준입니다. 취소와 환불은 <a href="cancel.html">예약 취소 · 환불 신청</a> 또는 카카오톡 채널 · 010-3707-2331로 알려 주십시오. · <a href="terms.html" target="_blank" rel="noopener">이용약관 전문 보기 ↗</a></p>
+          </div>
+        </div>
+
+        <!-- ===== 마무리 ===== -->
+        <div class="sr-end">
+          <p>더 궁금하신 점이 있으시면 언제든 <b>카톡 채널 「문진강원」</b>으로 편하게 물어보십시오.</p>
+          <div class="sr-actions">
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 →</a>
+            <a class="btn btn-ghost" href="tel:01037072331">전화 010-3707-2331</a>
+            <a class="btn btn-ghost" href="reserve.html">예약 페이지로 돌아가기</a>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="sr-intro" style="margin-top:16px">오늘 기준 예약 가능일은 <b>2027년 1월 4일(월)</b> 이후부터입니다. (문의일 기준 2주 뒤부터 가능) 예약 문의는 카카오톡 채널 pf.kakao.com/_pguvX 또는 전화 010-3707-2331로 알려 주십시오.</p>
+        </noscript>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="assets/flag-sm.png" alt="문진강원 강원기" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="index.html#services">상담 · 강의</a>
+        <a href="reserve.html">예약 · 선결제</a>
+        <a href="simple-reserve.html">간편 예약 · 선결제</a>
+        <a href="cancel.html">예약 취소 · 환불</a>
+        <a href="index.html#about">강원 소개</a>
+        <a href="index.html#channels">공식 채널</a>
+        <a href="reviews.html">상담 후기</a>
+        <a href="index.html#visit">오시는 길</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>상호</b>문진강원</p>
+      <p><b>사업자등록번호</b>528-09-03342</p>
+      <p><b>주소</b>전북특별자치도 전주시 완산구 곤지산3길 7-30</p>
+      <p><b>연락처</b><a href="tel:01037072331">010-3707-2331</a></p>
+      <p><b>이메일</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>카톡</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p class="biz-ch"><b>채널</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">카카오톡</a> · <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener">유튜브</a> · <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener">당근</a></p>
+    </div>
+
+    <nav class="footer-legal" aria-label="약관 및 사업자 정보">
+      <a href="terms.html">이용약관</a>
+      <a class="privacy" href="privacy.html">개인정보처리방침</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">사업자정보확인</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · 문진강원. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var WD = ['일','월','화','수','목','금','토'];
+  var START_BASE = new Date(2027,0,4);   /* 1·2·5번 — 2027년 1월 4일(월) 이후 */
+
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+  function fmtDate(d){ return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+  function minDate(){
+    var t = today();
+    var p = new Date(t.getFullYear(), t.getMonth(), t.getDate()+14);   /* 오늘 + 14일 */
+    return (p > START_BASE) ? p : new Date(START_BASE.getTime());
+  }
+
+  /* 오늘 기준 예약 가능일 — 매일 자동 갱신 */
+  var mainEl = document.getElementById('todayMain');
+  if(mainEl){
+    var t = today(), m = minDate();
+    mainEl.innerHTML = '오늘(' + fmtDate(t) + ') 기준, 예약 가능일은 <b>' + fmtDate(m) + '(' + WD[m.getDay()] + ')</b> 이후부터입니다. <span class="note">(문의일 기준 2주 뒤부터 가능)</span>';
+  }
+
+  /* 토스트 · 복사 */
+  var toastEl = document.getElementById('toast'), toastT = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if(toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : '복사하지 못했습니다. 길게 눌러 직접 복사해 주십시오.');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }).catch(fallback);
+    } else { fallback(); }
+  }
+
+  var ACCT = '352-2351-5222-93';
+  var copyAcct = document.getElementById('copyAcct');
+  if(copyAcct){
+    copyAcct.addEventListener('click', function(){
+      copyText(ACCT, '계좌번호를 복사했습니다. 농협 ' + ACCT);
+    });
+  }
+
+  var FORM_TEXT = [
+    '[문진강원 간편 예약 신청]',
+    '1. 성함 · 연락처: ',
+    '2. 생년월일 · 태어난 시 (양력/음력 · 모르면 모름): ',
+    '3. 희망 날짜 · 시간 (문의일부터 2주 뒤부터): ',
+    '4. 상담 내용 · 질문사항: ',
+    '5. 현금영수증 발급 여부 (필요 시 휴대폰 번호): ',
+    '· 받으실 상담: ',
+    '· 입금 금액: '
+  ].join('\n');
+  var formEl = document.getElementById('formText');
+  if(formEl) formEl.textContent = FORM_TEXT;
+
+  var copyForm = document.getElementById('copyForm');
+  if(copyForm){
+    copyForm.addEventListener('click', function(){
+      copyText(FORM_TEXT, '신청 양식을 복사했습니다. 카카오톡 채널에 붙여 보내 주십시오.');
+    });
+  }
+})();
+</script>
+</body>
+</html>
