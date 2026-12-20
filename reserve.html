@@ -498,10 +498,28 @@
   .loc-path{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
   .loc-path .loc-sep{color:var(--ink-4);margin:0 1px}
   .loc-path .loc-now{color:var(--brand-deep);font-weight:700}
+  /* 2026-12-21 — 모바일(480px 이하) 상단 헤더 두 줄 정리
+     첫 줄에 問津講院 · 한국어/EN, 둘째 줄에 전화번호 단추를 화면 폭에 맞춰 내려 겹침을 없앤다 */
+  @media (max-width:480px){
+    .site-header .wrap{
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"brand lang" "tel tel" "nav nav";
+      padding-top:10px;padding-bottom:8px;row-gap:7px;
+    }
+    .site-header .header-right{display:contents}
+    .site-header .lang-switch{grid-area:lang;justify-self:end;align-self:center}
+    .site-header .header-tel{
+      grid-area:tel;width:100%;justify-content:center;gap:7px;
+      padding:8px 12px;font-size:13px;letter-spacing:.06em;
+    }
+  }
   .cal-closure{margin-top:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;color:#8E4037;background:rgba(180,87,75,.08);border-left:3px solid #B4574B}
   .hide-bd .bd-row,.hide-bd .bd-hint{display:none!important}
   @media (max-width:1199px){
     .rsv-shell{scroll-margin-top:150px}
+  }
+  @media (max-width:480px){
+    .rsv-shell{scroll-margin-top:188px}
   }
 
   /* 토스트 */
