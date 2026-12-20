@@ -133,7 +133,7 @@
     border:1px solid var(--line);
     box-shadow:0 22px 46px -38px rgba(48,38,24,.65);
     padding:clamp(16px,3vw,32px);
-    scroll-margin-top:86px;
+    scroll-margin-top:110px;
   }
 
   /* 진행바 */
@@ -168,12 +168,12 @@
   .k::before{content:"";width:22px;height:1px;background:var(--seal);flex:none}
   .h2{font-size:clamp(18px,2.4vw,21px);font-weight:700;letter-spacing:.01em;line-height:1.5;margin:0}
   .hint{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink-3)}
-  /* 2단계 안내 문구 — 크기와 대비를 키워 잘 보이게 */
+  /* 2단계 안내 문구 — 크기와 대비를 키워 잘 보이게 (2026-12-21 더 크게) */
   #calSub{
-    display:inline-block;margin-top:12px;padding:9px 14px;
-    font-size:clamp(15px,1.9vw,17px);font-weight:700;line-height:1.55;
-    color:var(--brand-deep);background:rgba(0,157,188,.1);
-    border-left:3px solid var(--brand);
+    display:inline-block;margin-top:12px;padding:12px 18px;
+    font-size:clamp(19px,2.5vw,23px);font-weight:800;line-height:1.5;letter-spacing:.005em;
+    color:var(--brand-deep);background:rgba(0,157,188,.13);
+    border-left:4px solid var(--brand);
   }
 
   /* 1단계 — 메뉴판 */
@@ -472,6 +472,37 @@
   .err{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--seal)}
   .err[hidden]{display:none}
 
+  /* 2026-12-21 — 상단 언어 전환(한국어 / EN) · 현재 위치 표시줄 */
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:0;flex:none;
+    border:1px solid rgba(31,29,26,.22);border-radius:2px;background:#fff;
+    padding:2px;
+  }
+  .lang-switch .lang-opt{
+    border:0;background:none;font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.2;
+    color:var(--ink-2);padding:4px 7px;border-radius:2px;cursor:pointer;white-space:nowrap;
+    transition:background .2s ease,color .2s ease;
+  }
+  .lang-switch .lang-opt:hover{color:var(--brand-deep)}
+  .lang-switch .lang-opt.on{background:var(--brand-deep);color:#fff;font-weight:700}
+  .lang-switch .lang-slash{color:var(--ink-4);font-size:11px;margin:0 5px;line-height:1}
+  .site-header .locbar{border-top:1px solid var(--line-2);background:rgba(0,104,126,.065)}
+  .site-header .locbar .wrap{
+    display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;
+    height:auto;min-height:32px;padding-top:4px;padding-bottom:4px;
+    font-size:11.5px;line-height:1.45;color:var(--ink-2);
+  }
+  .loc-lb{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:700;color:var(--brand-deep);letter-spacing:.02em}
+  .loc-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none}
+  .loc-path{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
+  .loc-path .loc-sep{color:var(--ink-4);margin:0 1px}
+  .loc-path .loc-now{color:var(--brand-deep);font-weight:700}
+  .cal-closure{margin-top:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;color:#8E4037;background:rgba(180,87,75,.08);border-left:3px solid #B4574B}
+  .hide-bd .bd-row,.hide-bd .bd-hint{display:none!important}
+  @media (max-width:1199px){
+    .rsv-shell{scroll-margin-top:150px}
+  }
+
   /* 토스트 */
   .toast{
     position:fixed;left:50%;bottom:26px;z-index:90;
@@ -530,7 +561,17 @@
       <a class="header-tel" href="tel:01037072331">
         <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
       </a>
-      <a class="lang-top" href="en/index.html" hreflang="en" lang="en">EN</a>
+      <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="lang-opt on" data-lang="ko" aria-pressed="true">한국어</button>
+        <span class="lang-slash" aria-hidden="true">/</span>
+        <button type="button" class="lang-opt" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+  <div class="locbar" id="locBar">
+    <div class="wrap">
+      <span class="loc-lb"><span class="loc-dot" aria-hidden="true"></span><span id="locLb">현재 위치</span></span>
+      <span class="loc-path" id="locPath" aria-live="polite"></span>
     </div>
   </div>
 </header>
@@ -563,7 +604,7 @@
         </p>
         <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.</small></p>
         <ul class="rsv-notes">
-          <li><b>4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.</span></li>
+          <li><b data-en-solo="4 steps">4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.</span></li>
           <li><b>선결제</b><span>입금과 동시에 예약이 확정됩니다.</span></li>
           <li><b>환불</b><span>접수 24시간 이내 취소는 전액 환불합니다. 아래 3단계 기준을 봐 주십시오.</span></li>
         </ul>
@@ -688,6 +729,7 @@
                   <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
                 </div>
                 <div class="cal-grid" id="calGridA"></div>
+                <p class="cal-closure" id="calClosureA" hidden></p>
                 <p class="cal-email" id="emailNoteA" hidden>365일 연중 가능합니다. 신청 후 1주 후 2주 안에 분석서를 발송해 드립니다.</p>
                 <div class="slot-box" id="timeWrapA" hidden>
                   <div class="slot-head">
@@ -748,8 +790,13 @@
                 <input type="tel" id="fTel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
               </label>
 
+              <label class="fm hide-box" id="ageBox" hidden>
+                <span class="lb">나이 <span class="req">*</span></span>
+                <input type="text" id="fAge" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예) 35세" enterkeyhint="next">
+              </label>
+
               <div class="fm wide hide-box" id="birthBox">
-                <span class="lb">생년월일 · 태어난 시간 · 성별 <span class="req">*</span></span>
+                <span class="lb" id="birthLb">생년월일 · 태어난 시간 · 성별 <span class="req">*</span></span>
                 <div class="bd-row">
                   <select id="fCal" aria-label="양력 또는 음력">
                     <option value="양력">양력</option>
@@ -763,10 +810,10 @@
                   <label class="sex"><input type="radio" name="sex" value="남"><span>남</span></label>
                   <label class="sex"><input type="radio" name="sex" value="여"><span>여</span></label>
                 </div>
-                <p class="hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.</p>
+                <p class="hint bd-hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.</p>
               </div>
 
-              <label class="fm wide">
+              <label class="fm wide" id="emailBox">
                 <span class="lb">회신 이메일 <span class="req" id="emailReq" hidden>*</span><span class="opt" id="emailOpt">선택</span></span>
                 <input type="email" id="fEmail" inputmode="email" autocomplete="email" placeholder="example@email.com">
               </label>
@@ -989,37 +1036,45 @@
   'use strict';
 
   var WD = ['일','월','화','수','목','금','토'];
+  var WD_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  /* ---------- 언어 (한국어 / EN) ---------- */
+  var LANG = 'ko';          /* 'ko' | 'en' */
+  var MANUAL_LANG = null;   /* 사용자가 직접 누른 언어. null이면 외국인 주역 타로 선택에 따라 자동 */
+  function isEn(){ return LANG === 'en'; }
+  function T(ko, en){ return LANG === 'en' ? en : ko; }
 
   /* ---------- 상품 ---------- */
   var PRODUCTS = [
-    {id:'saju',      nm:'사주 상담',        ds:'사주팔자로 나의 기질과 처해진 상황', price:100000, cats:['phone','email','visit','hyu']},
-    {id:'gunghap',   nm:'심층 궁합',        ds:'4단계 심층 분석',            price:200000, cats:['phone','email'], unit:'2인'},
-    {id:'taegil1',   nm:'택일',             ds:'흉일은 피하고 길일 선택',    price:200000, cats:['phone','email'], unit:'1인'},
-    {id:'taegil2',   nm:'택일',             ds:'두 사람의 관계의 작용을 분석 후 택일', price:300000, cats:['phone','email'], unit:'2인'},
-    {id:'onepick',   nm:'원컷 주역점',      ds:'카톡, 문자 카드 발송',      price:15000,  cats:['phone','email']},
-    {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      price:100000, cats:['phone','email','visit']},
-    {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        price:100000, cats:['phone','email','visit']},
-    {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        price:100000, cats:['phone','email']},
-    {id:'jakmyeong', nm:'작명 · 개명',      ds:'큰 사람은 큰 이름으로',      price:500000, cats:['phone','email']},
-    {id:'chulsan',   nm:'출산택일',         ds:'천구대통하는 길한 팔자로',  price:1000000,cats:['phone','email']},
-    {id:'tarot-in30',nm:'주역 타로 (내국인)', ds:'30분', price:30000, cats:['hyu']},
-    {id:'tarot-in60',nm:'주역 타로 (내국인)', ds:'60분', price:60000, cats:['hyu']},
-    {id:'tarot-ex30',nm:'주역 타로 (외국인)', ds:'30분', price:40000, cats:['hyu']},
-    {id:'tarot-ex60',nm:'주역 타로 (외국인)', ds:'60분', price:80000, cats:['hyu']},
-    {id:'cls-juyeok',  nm:'주역점 강의',   ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-tarot',   nm:'주역 타로 강의', ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-myeongri',nm:'명리학 강의',   ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-saseo',   nm:'사서삼경 강의', ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-hanmun',  nm:'한문 강의',     ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']},
-    {id:'cls-wonmun',  nm:'주역원문강의',  ds:'상담 후 결정 · 무료 상담', price:0, cats:['class']}
+    {id:'saju',      nm:'사주 상담',        ds:'사주팔자로 나의 기질과 처해진 상황', en:'Saju Consultation', enDs:'Your temperament and current situation through your Four Pillars', price:100000, cats:['phone','email','visit','hyu']},
+    {id:'gunghap',   nm:'심층 궁합',        ds:'4단계 심층 분석',            en:'In-Depth Compatibility', enDs:'Four-stage in-depth analysis', price:200000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
+    {id:'taegil1',   nm:'택일',             ds:'흉일은 피하고 길일 선택',    en:'Auspicious Date Selection', enDs:'Avoid inauspicious days and choose a fortunate date', price:200000, cats:['phone','email'], unit:'1인', unitEn:'1 person'},
+    {id:'taegil2',   nm:'택일',             ds:'두 사람의 관계의 작용을 분석 후 택일', en:'Auspicious Date Selection', enDs:'Analyze how the two relate, then choose an auspicious date', price:300000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
+    {id:'onepick',   nm:'원컷 주역점',      ds:'카톡, 문자 카드 발송',      en:'One-Cut I Ching Reading', enDs:'Card sent via KakaoTalk or SMS', price:15000,  cats:['phone','email']},
+    {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      en:'I Ching Divination', enDs:'Asking the will of Heaven', price:100000, cats:['phone','email','visit']},
+    {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        en:'Child’s Career & Aptitude', enDs:'Your child’s temperament and strengths', price:100000, cats:['phone','email','visit']},
+    {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['phone','email']},
+    {id:'jakmyeong', nm:'작명 · 개명',      ds:'큰 사람은 큰 이름으로',      en:'Naming · Name Change', enDs:'A great person deserves a great name', price:500000, cats:['phone','email']},
+    {id:'chulsan',   nm:'출산택일',         ds:'천구대통하는 길한 팔자로',  en:'Birth Date Selection', enDs:'A fortunate chart in harmony with Heaven', price:1000000,cats:['phone','email']},
+    {id:'tarot-in30',nm:'주역 타로 (내국인)', ds:'30분', en:'I Ching Tarot (Korean)', enDs:'30 min', price:30000, cats:['hyu']},
+    {id:'tarot-in60',nm:'주역 타로 (내국인)', ds:'60분', en:'I Ching Tarot (Korean)', enDs:'60 min', price:60000, cats:['hyu']},
+    {id:'tarot-ex30',nm:'주역 타로 (외국인)', ds:'30분', en:'I Ching Tarot (International)', enDs:'30 min', price:40000, cats:['hyu']},
+    {id:'tarot-ex60',nm:'주역 타로 (외국인)', ds:'60분', en:'I Ching Tarot (International)', enDs:'60 min', price:80000, cats:['hyu']},
+    {id:'cls-juyeok',  nm:'주역점 강의',   ds:'상담 후 결정 · 무료 상담', en:'I Ching Divination Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-tarot',   nm:'주역 타로 강의', ds:'상담 후 결정 · 무료 상담', en:'I Ching Tarot Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-myeongri',nm:'명리학 강의',   ds:'상담 후 결정 · 무료 상담', en:'Myeongri Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-saseo',   nm:'사서삼경 강의', ds:'상담 후 결정 · 무료 상담', en:'Four Books & Three Classics Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-hanmun',  nm:'한문 강의',     ds:'상담 후 결정 · 무료 상담', en:'Classical Chinese Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-wonmun',  nm:'주역원문강의',  ds:'상담 후 결정 · 무료 상담', en:'I Ching Original Text Class', enDs:'Free consultation · Decide after', price:0, cats:['class']}
   ];
 
   var CATS = {
-    phone:{no:1, nm:'전화 상담'},
-    email:{no:2, nm:'이메일 상담'},
-    visit:{no:3, nm:'방문 상담 (본원)'},
-    hyu:  {no:4, nm:'휴휴재 주말 방문 상담'},
-    'class':{no:5, nm:'강의 수강 상담'}
+    phone:{no:1, nm:'전화 상담', en:'Phone Consultation'},
+    email:{no:2, nm:'이메일 상담', en:'Email Consultation'},
+    visit:{no:3, nm:'방문 상담 (본원)', en:'In-Center Consultation'},
+    hyu:  {no:4, nm:'휴휴재 주말 방문 상담', en:'Hyuhyujae Weekend Visit'},
+    'class':{no:5, nm:'강의 수강 상담', en:'Class Enrollment Consultation'}
   };
 
   /* 1·2번 일반 상담(전화·이메일)은 고정 하한선 없이 오늘(한국시간) + 14일부터 열린다 */
@@ -1028,10 +1083,15 @@
   var CLASS_START= new Date(2026,11,28); /* 수강 · 강의 방문 상담 — 2026년 12월 28일(월)부터 */
   var CLASS_END  = new Date(2027,0,31);  /* 수강 · 강의 방문 상담 — 2027년 1월 31일(일)까지 */
 
+  /* 2027년 2월 문진강원 휴무 — 2월 1일(월) ~ 12일(금) 선택 불가, 2월 13일(토)부터 오픈 */
+  var CLOSED_FROM = new Date(2027,1,1);
+  var CLOSED_TO   = new Date(2027,1,12);
+  function isClosedDate(d){ return d >= CLOSED_FROM && d <= CLOSED_TO; }
+
   /* ---------- 상태 ---------- */
   var S = {
     cat:null, prod:null, date:null, time:null,
-    name:'', tel:'', cal:'양력', bd:'', btime:'', sex:'', email:'', q:'', agree:false,
+    name:'', tel:'', cal:'양력', bd:'', btime:'', age:'', sex:'', email:'', q:'', agree:false,
     receipt:'아니오', receiptTel:'', lastReceiptAuto:'',
     termsAgree:false, termsReview:false,
     view:{y:0,m:0}
@@ -1048,12 +1108,21 @@
     return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
   }
   function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
-  function won(n){ return n===0 ? '무료' : n.toLocaleString('ko-KR')+'원'; }
+  function won(n){ return n===0 ? T('무료','Free') : n.toLocaleString(isEn()?'en-US':'ko-KR') + T('원',' KRW'); }
   function productById(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
-  function prodTitle(p){ return p ? p.nm + (p.unit ? ' ('+p.unit+')' : '') : ''; }
+  function prodTitle(p){
+    if(!p) return '';
+    if(isEn()) return p.en + (p.unit ? ' ('+(p.unitEn||p.unit)+')' : '');
+    return p.nm + (p.unit ? ' ('+p.unit+')' : '');
+  }
+  function catNm(c){ return isEn() ? CATS[c].en : CATS[c].nm; }
+  function isTarotId(id){ return !!id && id.indexOf('tarot-') === 0; }
+  function isForeignTarotId(id){ return id === 'tarot-ex30' || id === 'tarot-ex60'; }
+  function isTarot(){ return isTarotId(S.prod); }
   function dateLabel(s){
     if(!s) return '';
     var d=parseYmd(s);
+    if(isEn()) return WD_EN[d.getDay()]+', '+MON_EN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
     return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';
   }
 
@@ -1069,6 +1138,7 @@
   function dayDisabled(d, cat){
     if(!cat) return true;
     if(d<today()) return true;
+    if(isClosedDate(d)) return true;   /* 2027년 2월 1일~12일 휴무 */
     if(d<minDate(cat) || d>maxDate()) return true;
     var w=d.getDay();
     if(cat==='hyu')   return !(w===0 || w===6);     /* 휴휴재는 토·일만 */
@@ -1100,7 +1170,7 @@
       var ok=false;
       try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
       document.body.removeChild(ta);
-      toast(ok ? okMsg : '복사하지 못했습니다. 길게 눌러 직접 복사해 주십시오.');
+      toast(ok ? okMsg : T('복사하지 못했습니다. 길게 눌러 직접 복사해 주십시오.','Could not copy. Please long-press and copy manually.'));
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }).catch(fallback);
@@ -1121,14 +1191,38 @@
 
   var panels = document.querySelectorAll('.panel');
   var shell = $('rsvShell');
+  var currentStep = 1;
+  function stepName(n){
+    if(n===1) return T('메뉴판','Menu');
+    if(n===2) return T('달력 · 시간','Date · Time');
+    if(n===3) return T('신청자 정보','Your Info');
+    return S.cat==='class' ? T('접수','Submit') : T('결제 · 접수','Payment · Submit');
+  }
+  function updateLoc(){
+    var path=$('locPath'), lb=$('locLb');
+    if(lb) lb.textContent = T('현재 위치','You are here');
+    if(!path) return;
+    var parts=[];
+    parts.push(stepName(currentStep));
+    if(S.cat) parts.push(CATS[S.cat].no+'. '+catNm(S.cat));
+    if(S.prod) parts.push(prodTitle(productById(S.prod)));
+    var html='';
+    for(var i=0;i<parts.length;i++){
+      if(i) html+='<span class="loc-sep" aria-hidden="true">›</span>';
+      html+='<span'+(i===0?' class="loc-now"':'')+'>'+escapeHtml(parts[i])+'</span>';
+    }
+    path.innerHTML = T('예약 · 선결제','Reservation · Prepayment') + '<span class="loc-sep" aria-hidden="true">›</span>' + html;
+  }
   function goStep(n){
     for(var i=0;i<panels.length;i++){
       panels[i].hidden = (+panels[i].getAttribute('data-step') !== n);
     }
     markStep(n);
+    currentStep = n;
     if(n===2){ prepCalendar(); }
     if(n===4){ renderSummary(); syncTermsGate(); syncSendState(); }
     if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); syncQGuide(); }
+    updateLoc();
     try{ shell.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ shell.scrollIntoView(); }
   }
 
@@ -1147,35 +1241,57 @@
       for(var i=0;i<labels.length;i++){
         labels[i].classList.toggle('on', labels[i].getAttribute('data-cat')===S.cat);
       }
+      if(applyAutoLang()){ /* 언어가 바뀌면 refreshLang이 다시 그린다 */ }
       renderProducts();
       syncBirth(); syncEmailReq();
       resetTerms(); syncTermsGate();
       err1.hidden=true;
+      updateLoc();
     });
+  }
+
+  function applyAutoLang(){
+    if(MANUAL_LANG) return false;
+    var want = isForeignTarotId(S.prod) ? 'en' : 'ko';
+    if(LANG !== want){ LANG = want; refreshLang(); return true; }
+    return false;
+  }
+
+  function syncPriceBar(){
+    var p=productById(S.prod);
+    if(p && S.cat){
+      priceBar.hidden=false;
+      priceLabel.textContent = CATS[S.cat].no+'. '+catNm(S.cat)+' — '+prodTitle(p);
+      priceAmt.textContent = won(p.price);
+    } else { priceBar.hidden=true; }
   }
 
   function renderProducts(){
     if(!S.cat){ prodWrap.hidden=true; priceBar.hidden=true; return; }
-    prodWrap.hidden=false; priceBar.hidden=true;
+    prodWrap.hidden=false;
     var items = PRODUCTS.filter(function(p){ return p.cats.indexOf(S.cat)>=0; });
     var html='';
     for(var i=0;i<items.length;i++){
       var p=items[i];
-      html += '<button type="button" class="prod" data-prod="'+p.id+'" role="radio" aria-checked="false">'+
+      var on = (S.prod===p.id);
+      html += '<button type="button" class="prod'+(on?' on':'')+'" data-prod="'+p.id+'" role="radio" aria-checked="'+(on?'true':'false')+'">'+
                 '<span class="nm">'+prodTitle(p)+'</span>'+
                 '<span class="pr">'+won(p.price)+'</span>'+
-                '<span class="ds">'+p.ds+'</span>'+
+                '<span class="ds">'+(isEn()?p.enDs:p.ds)+'</span>'+
               '</button>';
     }
     prodGrid.innerHTML=html;
+    var hp=$('prodHint');
+    if(hp) hp.textContent = T('하나만 골라 주십시오. 고르시면 금액이 바로 보입니다.','Choose one. The price appears as soon as you select.');
 
     var note='';
-    if(S.cat==='hyu') note='휴휴재에서는 주역 타로도 함께 봅니다. 내국인과 외국인의 요금이 다르니 알맞은 것을 골라 주십시오.';
-    else if(S.cat==='class') note='강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다. 수강 상담은 무료입니다.';
-    else if(S.cat==='email') note='이메일 상담은 시간을 정하지 않고, 정하신 날까지 분석서를 보내 드립니다.';
-    else if(S.cat==='visit') note='본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.';
+    if(S.cat==='hyu') note=T('휴휴재에서는 주역 타로도 함께 봅니다. 내국인과 외국인의 요금이 다르니 알맞은 것을 골라 주십시오.','At Hyuhyujae we also offer I Ching Tarot. Rates differ for Korean and international guests — please choose the one that fits you.');
+    else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다. 수강 상담은 무료입니다.','Classes begin after a free enrollment consultation, where we decide on the course and schedule.');
+    else if(S.cat==='email') note=T('이메일 상담은 시간을 정하지 않고, 정하신 날까지 분석서를 보내 드립니다.','Email consultations have no set time; your written analysis is sent by the date you choose.');
+    else if(S.cat==='visit') note=T('본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.','In-center consultations open from March 1, 2027, on weekdays 16:00–18:00.');
     prodNote.textContent=note;
     prodNote.hidden = !note;
+    syncPriceBar();
   }
 
   prodGrid.addEventListener('click', function(e){
@@ -1185,20 +1301,18 @@
     var next = (S.prod===id) ? null : id;
     if(next!==S.prod){ resetTerms(); }
     S.prod = next;
+    applyAutoLang();
     var all=prodGrid.querySelectorAll('.prod');
     for(var i=0;i<all.length;i++){
       var on = all[i].getAttribute('data-prod')===S.prod;
       all[i].classList.toggle('on', on);
       all[i].setAttribute('aria-checked', on?'true':'false');
     }
-    var p=productById(S.prod);
-    if(p){
-      priceBar.hidden=false;
-      priceLabel.textContent = CATS[S.cat].no+'. '+CATS[S.cat].nm+' — '+prodTitle(p);
-      priceAmt.textContent = won(p.price);
-    } else { priceBar.hidden=true; }
+    syncPriceBar();
     syncQGuide();
+    syncBirth();
     syncTermsGate();
+    updateLoc();
     err1.hidden=true;
   });
 
@@ -1237,6 +1351,7 @@
     if(!S.cat) return true;
     if(!isActive(which)) return true;
     if(d<today()) return true;
+    if(isClosedDate(d)) return true;                 /* 2027년 2월 1일~12일 문진강원 휴무 (한국어·영문 동일) */
     if(d<minDateFor(which) || d>maxDateFor(which)) return true;
     var w=d.getDay();
     if(which==='B') return false;                    /* 수강·강의는 일주일 내내 */
@@ -1268,26 +1383,29 @@
     var cat=S.cat;
 
     if(cat==='email'){
-      calHead.textContent='언제 분석서를 받으시겠습니까';
-      calSub.textContent='365일 연중 가능합니다. 접수 후 1주 이상 2주 안에 분석서를 발송해 드립니다.';
+      calHead.textContent=T('언제 분석서를 받으시겠습니까','When would you like to receive your report?');
+      calSub.textContent=T('365일 연중 가능합니다. 접수 후 1주 이상 2주 안에 분석서를 발송해 드립니다.','Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.');
     } else if(cat==='visit'){
-      calHead.textContent='방문하실 날짜와 시간을 고르십시오';
-      calSub.textContent='본원 방문 상담은 평일 16~18시에 엽니다.';
+      calHead.textContent=T('방문하실 날짜와 시간을 고르십시오','Choose the date and time for your visit');
+      calSub.textContent=T('본원 방문 상담은 평일 16~18시에 엽니다.','In-center consultations are held on weekdays, 16:00–18:00.');
     } else if(cat==='hyu'){
-      calHead.textContent='토요일·일요일과 시간을 고르십시오';
-      calSub.textContent='휴휴재는 토·일 15~19시에만 엽니다.';
+      calHead.textContent=T('토요일·일요일과 시간을 고르십시오','Choose a Saturday or Sunday and a time');
+      calSub.textContent=T('휴휴재는 토·일 15~19시에만 엽니다.','Hyuhyujae is open Saturdays and Sundays, 15:00–19:00.');
     } else if(cat==='class'){
-      calHead.textContent='수강 · 강의 방문 상담 날짜와 시간을 고르십시오';
-      calSub.textContent='12월 28일부터 1월 31일까지, 평일 16~18시, 주말 16~19시에 상담합니다.';
+      calHead.textContent=T('수강 · 강의 방문 상담 날짜와 시간을 고르십시오','Choose a date and time for your class consultation');
+      calSub.textContent=T('12월 28일부터 1월 31일까지, 평일 16~18시, 주말 16~19시에 상담합니다.','From December 28 to January 31 — weekdays 16:00–18:00, weekends 16:00–19:00.');
     } else {
-      calHead.textContent='날짜와 시간을 고르십시오';
-      calSub.textContent='평일은 16~18시, 주말은 15~19시에 상담합니다.';
+      calHead.textContent=T('날짜와 시간을 고르십시오','Choose a date and time');
+      calSub.textContent=T('평일은 16~18시, 주말은 15~19시에 상담합니다.','We are available weekdays 16:00–18:00 and weekends 15:00–19:00.');
     }
 
     var subB=$('calSubB');
     if(subB){
       var bm=classRange().min, bx=classRange().max;
-      subB.textContent=(bm.getMonth()+1)+'/'+bm.getDate()+'~'+(bx.getMonth()+1)+'/'+bx.getDate()+' · 월~일 · 평일 16~18시, 주말 16~19시';
+      var range=(bm.getMonth()+1)+'/'+bm.getDate()+'~'+(bx.getMonth()+1)+'/'+bx.getDate();
+      subB.textContent = isEn()
+        ? range+' · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00'
+        : range+' · 월~일 · 평일 16~18시, 주말 16~19시';
     }
   }
 
@@ -1300,7 +1418,7 @@
     card.hidden = !active;
 
     var v=CAL.A.view, y=v.y, m=v.m;
-    $('calTitleA').textContent = y+'년 '+(m+1)+'월';
+    $('calTitleA').textContent = isEn() ? (MON_EN[m]+' '+y) : (y+'년 '+(m+1)+'월');
 
     var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
     var tStr=ymd(today());
@@ -1317,6 +1435,13 @@
       html+='<button type="button" class="'+cls+'" data-cal="A" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
     }
     box.innerHTML=html;
+
+    var closeEl=$('calClosureA');
+    if(closeEl){
+      var showClose = (y===2027 && m===1);
+      closeEl.hidden = !showClose;
+      if(showClose) closeEl.textContent = T('문진강원 휴무 — 2027년 2월 1일(월)~12일(금)은 선택할 수 없습니다. 2월 13일(토)부터 예약할 수 있습니다.','Munjin Gangwon is closed February 1–12, 2027. Bookings are open from Saturday, February 13.');
+    }
 
     var mn=minDateFor('A'), mx=maxDateFor('A');
     $('calPrevA').disabled = !active || (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
@@ -1347,8 +1472,12 @@
   function calMonthHtml(which, y, m, active, tStr){
     var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
     var h='<div class="cal-month">';
-    h+='<p class="cal-month-ttl">'+y+'년 '+(m+1)+'월</p>';
-    h+='<div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+    h+='<p class="cal-month-ttl">'+(isEn() ? (MON_EN[m]+' '+y) : (y+'년 '+(m+1)+'월'))+'</p>';
+    if(isEn()){
+      h+='<div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>';
+    } else {
+      h+='<div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+    }
     h+='<div class="cal-grid">';
     for(var i=0;i<startPad;i++) h+='<span class="pad" aria-hidden="true"></span>';
     for(var d=1; d<=dim; d++){
@@ -1404,10 +1533,10 @@
     var list=slotsFor(which, S.date);
     var w=parseYmd(S.date).getDay();
     var weekend=(w===0||w===6);
-    if(which==='B'){ hintEl.textContent = weekend ? '주말 16~19시' : '평일 16~18시'; }
-    else { hintEl.textContent = weekend ? '토·일 15~19시' : '평일 16~18시'; }
-    tipEl.textContent = weekend ? '주말 상담 시간은 15시부터 19시까지입니다.' : '평일 상담 시간은 16시부터 18시까지입니다.';
-    if(which==='B') tipEl.textContent = weekend ? '주말 수강 상담 시간은 16시부터 19시까지입니다.' : '평일 수강 상담 시간은 16시부터 18시까지입니다.';
+    if(which==='B'){ hintEl.textContent = weekend ? T('주말 16~19시','Weekends 16:00–19:00') : T('평일 16~18시','Weekdays 16:00–18:00'); }
+    else { hintEl.textContent = weekend ? T('토·일 15~19시','Sat–Sun 15:00–19:00') : T('평일 16~18시','Weekdays 16:00–18:00'); }
+    tipEl.textContent = weekend ? T('주말 상담 시간은 15시부터 19시까지입니다.','Weekend consultation hours are 15:00–19:00.') : T('평일 상담 시간은 16시부터 18시까지입니다.','Weekday consultation hours are 16:00–18:00.');
+    if(which==='B') tipEl.textContent = weekend ? T('주말 수강 상담 시간은 16시부터 19시까지입니다.','Weekend class consultations are 16:00–19:00.') : T('평일 수강 상담 시간은 16시부터 18시까지입니다.','Weekday class consultations are 16:00–18:00.');
 
     var html='';
     for(var i=0;i<list.length;i++){
@@ -1429,23 +1558,29 @@
   });
 
   /* ---------- 3단계 : 신청자 정보 ---------- */
-  var birthBox=$('birthBox');
+  var birthBox=$('birthBox'), birthLb=$('birthLb'), ageBox=$('ageBox'), emailBox=$('emailBox');
   var emailReq=$('emailReq'), emailOpt=$('emailOpt');
   var qReq=$('qReq');
   var err3=$('err3');
   var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
   var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
-  var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래 계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
+  var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.';
   var Q_S_ONEPICK='원컷주역점은 구체적인 질문과 함께 자신의 상황을 자세히 설명해 주시면 더 명확한 답변을 해드릴 수 있습니다.';
   var Q_S_TAROT='주역타로는 구체적인 질문과 현재 처한 상황을 자세히 설명해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
-  var Q_S_GAMMYEONG='감명은 감명하시려는 이름을 구체적으로 말씀해 주세요.';
+  var Q_S_GAMMYEONG='감명은 감명하시려는 이유를 구체적으로 말씀해 주세요.';
+  var Q_PH_DEFAULT_EN='Please describe your current situation and background in detail.';
+  var Q_PH_CLASS_EN='Please tell us what you would like to study and how much you have studied so far.';
+  var Q_S_SAJU_EN='For a Saju consultation, please share your specific questions, current situation, wishes, and future plans in detail — this helps us give you a more accurate reading.';
+  var Q_S_ONEPICK_EN='For a One-Cut I Ching reading, please ask a specific question and describe your situation in detail for a clearer answer.';
+  var Q_S_TAROT_EN='For I Ching Tarot, please describe your specific question and current situation in detail for a more accurate reading.';
+  var Q_S_GAMMYEONG_EN='For name analysis (Gammyeong), please explain in detail why you would like your name analyzed.';
   var Q_SAJU_BASED={saju:1, career:1, gunghap:1, taegil1:1, taegil2:1, jakmyeong:1, chulsan:1};
   function qGuideFor(prodId){
     if(!prodId) return '';
-    if(prodId==='onepick') return Q_S_ONEPICK;
-    if(prodId==='gammyeong') return Q_S_GAMMYEONG;
-    if(prodId.indexOf('tarot-')===0) return Q_S_TAROT;
-    if(Q_SAJU_BASED[prodId]) return Q_S_SAJU;
+    if(prodId==='onepick') return T(Q_S_ONEPICK,Q_S_ONEPICK_EN);
+    if(prodId==='gammyeong') return T(Q_S_GAMMYEONG,Q_S_GAMMYEONG_EN);
+    if(prodId.indexOf('tarot-')===0) return T(Q_S_TAROT,Q_S_TAROT_EN);
+    if(Q_SAJU_BASED[prodId]) return T(Q_S_SAJU,Q_S_SAJU_EN);
     return '';
   }
   function syncQGuide(){
@@ -1453,13 +1588,29 @@
     if(!fQ) return;
     var txt = (S.cat==='class') ? '' : qGuideFor(S.prod);
     if(g){ g.textContent=txt; g.hidden=!txt; }
-    fQ.placeholder = (S.cat==='class') ? Q_PH_CLASS : Q_PH_DEFAULT;
+    fQ.placeholder = (S.cat==='class') ? T(Q_PH_CLASS,Q_PH_CLASS_EN) : T(Q_PH_DEFAULT,Q_PH_DEFAULT_EN);
   }
   var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_DEFAULT_EN='Collected: name, phone, date of birth, birth time, gender, email, question; phone number for a cash receipt if requested / Purpose: booking and conducting consultations, sending reports, issuing cash receipts / Retention: destroyed after the consultation ends (or as long as required by law)';
+  var AGREE_SUB_TAROT='받는 항목 — 성함·연락처·나이·성별·질문 내용 / 쓰는 목적 — 상담 예약 접수와 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_TAROT_EN='Collected: name, phone, age, gender, question / Purpose: booking and conducting your consultation / Retention: destroyed after the consultation ends (or as long as required by law)';
+  var AGREE_SUB_CLASS='받는 항목 — 성함·연락처·이메일·질문 내용 / 쓰는 목적 — 수강 상담 접수와 방문 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_CLASS_EN='Collected: name, phone, email, question / Purpose: class consultation booking and visit / Retention: destroyed after the consultation ends (or as long as required by law)';
 
+  /* 3단계 — 주역 타로(내국인·외국인 모두)는 이름·전화번호·나이·성별·질문만 받는다 */
   function syncBirth(){
     var isClass = (S.cat==='class');
+    var tarot = isTarot() && !isClass;
     birthBox.hidden = isClass;
+    birthBox.classList.toggle('hide-bd', tarot);
+    birthBox.classList.toggle('wide', !tarot);
+    if(birthLb){
+      birthLb.innerHTML = tarot
+        ? T('성별 <span class="req">*</span>','Gender <span class="req">*</span>')
+        : T('생년월일 · 태어난 시간 · 성별 <span class="req">*</span>','Date of birth · Birth time · Gender <span class="req">*</span>');
+    }
+    if(ageBox) ageBox.hidden = !tarot;
+    if(emailBox) emailBox.hidden = tarot;
     qReq.style.display = isClass ? 'none' : '';
     syncClassFlow();
   }
@@ -1467,15 +1618,16 @@
   /* 5번 수강 상담일 때는 무료 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
   function syncClassFlow(){
     var isClass = (S.cat==='class');
+    var tarot = isTarot() && !isClass;
     syncQGuide();
     var rb=$('receiptBox');
-    if(rb) rb.hidden = isClass;
+    if(rb) rb.hidden = isClass || tarot;
     var n3=$('step3Next');
-    if(n3) n3.textContent = isClass ? '신청서 접수로' : '결제 · 접수로';
+    if(n3) n3.textContent = isClass ? T('신청서 접수로','Submit Application') : T('결제 · 접수로','Proceed to Payment');
     var tab=$('step4Tab');
-    if(tab) tab.textContent = isClass ? '접수' : '결제 · 접수';
+    if(tab) tab.textContent = isClass ? T('접수','Submit') : T('결제 · 접수','Payment · Submit');
     var h4=$('step4Head');
-    if(h4) h4.textContent = isClass ? '신청 내용을 확인해 주십시오' : '신청 내용을 확인하고 결제해 주십시오';
+    if(h4) h4.textContent = isClass ? T('신청 내용을 확인해 주십시오','Review your details') : T('신청 내용을 확인하고 결제해 주십시오','Review your booking and complete payment');
     var fn=$('classFreeNote');
     if(fn) fn.hidden = !isClass;
     var pb=$('payBlk');
@@ -1483,12 +1635,10 @@
     syncTermsGate();
     var ok=$('okMsg');
     if(ok) ok.innerHTML = isClass
-      ? '<b>예약 신청서가 정상 접수되었습니다!</b> 내용을 확인한 뒤 이메일, 문자 또는 카카오톡으로 방문 일정을 확정해 드립니다.'
-      : '<b>예약 신청서가 정상 접수되었습니다!</b> 입금이 확인되면 이메일, 문자 또는 카카오톡으로 예약 확정 안내를 드립니다.';
+      ? T('<b>예약 신청서가 정상 접수되었습니다!</b> 내용을 확인한 뒤 이메일, 문자 또는 카카오톡으로 방문 일정을 확정해 드립니다.','<b>Your request has been received!</b> We will check the details and confirm your visit by email, SMS, or KakaoTalk.')
+      : T('<b>예약 신청서가 정상 접수되었습니다!</b> 입금이 확인되면 이메일, 문자 또는 카카오톡으로 예약 확정 안내를 드립니다.','<b>Your reservation request has been received!</b> Once your payment is confirmed, we will send your booking confirmation by email, SMS, or KakaoTalk.');
     var ag=$('agreeSub');
-    if(ag) ag.textContent = isClass
-      ? '받는 항목 — 성함·연락처·이메일·질문 내용 / 쓰는 목적 — 수강 상담 접수와 방문 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)'
-      : AGREE_SUB_DEFAULT;
+    if(ag) ag.textContent = isClass ? T(AGREE_SUB_CLASS, AGREE_SUB_CLASS_EN) : tarot ? T(AGREE_SUB_TAROT, AGREE_SUB_TAROT_EN) : T(AGREE_SUB_DEFAULT, AGREE_SUB_DEFAULT_EN);
   }
   var receiptTelBox=$('receiptTelBox'), fReceiptTel=$('fReceiptTel');
   function receiptOn(){
@@ -1514,20 +1664,26 @@
     var isEmail=(S.cat==='email');
     emailReq.hidden = !isEmail;
     emailOpt.hidden = false;
-    emailOpt.textContent = isEmail ? '이메일 상담은 필수' : '선택';
+    emailOpt.textContent = isEmail ? T('이메일 상담은 필수','Required for email consultation') : T('선택','Optional');
   }
 
   function readForm(){
+    var tarot = isTarot() && S.cat!=='class';
     S.name = ($('fName').value||'').trim();
     S.tel  = ($('fTel').value||'').trim();
-    S.cal  = $('fCal').value;
-    S.bd   = $('fBd').value;
-    S.btime = ($('fBtime').value||'').trim();
+    S.cal  = tarot ? '' : $('fCal').value;
+    S.bd   = tarot ? '' : $('fBd').value;
+    S.btime = tarot ? '' : ($('fBtime').value||'').trim();
+    S.age  = ($('fAge').value||'').trim();
     var sexEl=document.querySelector('input[name="sex"]:checked');
     S.sex = sexEl ? sexEl.value : '';
-    S.receipt = (S.cat==='class' || !receiptOn()) ? (S.cat==='class' ? '' : '아니오') : '예';
-    S.receiptTel = (S.cat==='class') ? '' : (($('fReceiptTel').value||'').trim());
-    S.email= ($('fEmail').value||'').trim();
+    if(tarot){
+      S.receipt='아니오'; S.receiptTel=''; S.email='';
+    } else {
+      S.receipt = (S.cat==='class' || !receiptOn()) ? (S.cat==='class' ? '' : '아니오') : '예';
+      S.receiptTel = (S.cat==='class') ? '' : (($('fReceiptTel').value||'').trim());
+      S.email= ($('fEmail').value||'').trim();
+    }
     S.q    = ($('fQ').value||'').trim();
     S.agree= $('fAgree').checked;
   }
@@ -1536,15 +1692,16 @@
 
   function valid3(){
     readForm();
-    var msg='';
-    if(!S.name) msg='성함을 적어 주십시오.';
-    else if(digits(S.tel).length<9) msg='연락처를 정확히 적어 주십시오. (예: 010-3707-2331)';
-    else if(S.cat!=='class' && !S.bd) msg='생년월일을 골라 주십시오. (모르시는 항목은 비워 두셔도 됩니다)';
-    else if(S.cat!=='class' && !S.sex) msg='성별을 골라 주십시오.';
-    else if(S.cat==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) msg='이메일 상담은 회신 이메일 주소를 정확히 적어 주십시오.';
-    else if(S.receipt==='예' && digits(S.receiptTel).length<9) msg='현금영수증 발급용 휴대폰 번호를 적어 주십시오. (연락처와 같으면 그대로 두셔도 됩니다)';
-    else if(S.cat!=='class' && S.q.length<5) msg='질문사항을 조금 더 적어 주십시오. 현재 상황과 배경이 있으면 상담이 정확해집니다.';
-    else if(!S.agree) msg='개인정보 수집·이용에 동의해 주십시오.';
+    var msg=''; var tarot = isTarot() && S.cat!=='class';
+    if(!S.name) msg=T('성함을 적어 주십시오.','Please enter your name.');
+    else if(digits(S.tel).length<9) msg=T('연락처를 정확히 적어 주십시오. (예: 010-3707-2331)','Please enter a valid phone number. (e.g. 010-3707-2331)');
+    else if(tarot && (digits(S.age).length<1 || digits(S.age).length>3)) msg=T('나이를 숫자로 적어 주십시오. (예: 35)','Please enter your age in numbers. (e.g. 35)');
+    else if(S.cat!=='class' && !tarot && !S.bd) msg=T('생년월일을 골라 주십시오. (모르시는 항목은 비워 두셔도 됩니다)','Please choose your date of birth.');
+    else if(S.cat!=='class' && !S.sex) msg=T('성별을 골라 주십시오.','Please select your gender.');
+    else if(S.cat==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) msg=T('이메일 상담은 회신 이메일 주소를 정확히 적어 주십시오.','For an email consultation, please enter a valid reply email address.');
+    else if(S.receipt==='예' && digits(S.receiptTel).length<9) msg=T('현금영수증 발급용 휴대폰 번호를 적어 주십시오. (연락처와 같으면 그대로 두셔도 됩니다)','Please enter the phone number for the cash receipt. (If it is the same as above, leave it as is.)');
+    else if(S.cat!=='class' && S.q.length<5) msg=T('질문사항을 조금 더 적어 주십시오. 현재 상황과 배경이 있으면 상담이 정확해집니다.','Please write a little more about your question. Your situation and background help make the consultation more accurate.');
+    else if(!S.agree) msg=T('개인정보 수집·이용에 동의해 주십시오.','Please agree to the collection and use of your personal information.');
     return msg;
   }
 
@@ -1577,7 +1734,7 @@
     if(termsAgreeRow) termsAgreeRow.hidden = agreed;
     if(termsDone) termsDone.hidden = !agreed;
     if(termsToggle){
-      termsToggle.textContent = review ? '접기' : '다시 보기';
+      termsToggle.textContent = review ? T('접기','Close') : T('다시 보기','View again');
       termsToggle.setAttribute('aria-expanded', review ? 'true' : 'false');
     }
     payGateContent.hidden = !agreed;
@@ -1607,21 +1764,25 @@
   function renderSummary(){
     readForm();
     var p=productById(S.prod);
+    var tarot = isTarot() && S.cat!=='class';
     var rows=[];
-    rows.push(['상품', CATS[S.cat].no+'. '+CATS[S.cat].nm + ' — ' + prodTitle(p)]);
-    rows.push(['금액', '<span class="amt">'+won(p?p.price:0)+'</span>']);
-    rows.push([S.cat==='email'?'희망 수령일':'상담 날짜', dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
-    rows.push(['신청자', S.name + (S.tel ? ' · ' + S.tel : '')]);
-    if(S.cat!=='class'){
+    rows.push([T('상품','Service'), CATS[S.cat].no+'. '+catNm(S.cat) + ' — ' + prodTitle(p)]);
+    rows.push([T('금액','Price'), '<span class="amt">'+won(p?p.price:0)+'</span>']);
+    rows.push([S.cat==='email'?T('희망 수령일','Report date'):T('상담 날짜','Date'), dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
+    rows.push([T('신청자','Applicant'), escapeHtml(S.name) + (S.tel ? ' · ' + escapeHtml(S.tel) : '')]);
+    if(tarot){
+      rows.push([T('나이','Age'), escapeHtml(S.age)]);
+      rows.push([T('성별','Gender'), S.sex==='남'?T('남','Male'):T('여','Female')]);
+    } else if(S.cat!=='class'){
       var b=[];
-      b.push(S.cal+' '+(S.bd||''));
-      b.push(S.btime ? S.btime+' 출생' : '시간 모름');
-      if(S.sex) b.push(S.sex);
-      rows.push(['생년월일', b.join(' · ')]);
+      b.push((S.cal==='양력'&&isEn()?'Solar':S.cal)+' '+(S.bd||''));
+      b.push(S.btime ? (isEn() ? 'born '+S.btime : S.btime+' 출생') : T('시간 모름','time unknown'));
+      if(S.sex) b.push(S.sex==='남'?T('남','Male'):T('여','Female'));
+      rows.push([T('생년월일','Birth'), b.join(' · ')]);
     }
-    if(S.email) rows.push(['회신 이메일', S.email]);
-    if(S.cat!=='class') rows.push(['현금영수증', S.receipt==='예' ? '예 <span class="pre">· 발급 번호 '+escapeHtml(S.receiptTel)+'</span>' : '아니오']);
-    if(S.q) rows.push(['질문사항', '<span class="pre">'+escapeHtml(S.q)+'</span>']);
+    if(S.email) rows.push([T('회신 이메일','Reply email'), escapeHtml(S.email)]);
+    if(S.cat!=='class' && !tarot) rows.push([T('현금영수증','Cash receipt'), S.receipt==='예' ? T('예 <span class="pre">· 발급 번호 ','Yes <span class="pre">· no. ')+escapeHtml(S.receiptTel)+'</span>' : T('아니오','No')]);
+    if(S.q) rows.push([T('질문사항','Question'), '<span class="pre">'+escapeHtml(S.q)+'</span>']);
     var html='';
     for(var i=0;i<rows.length;i++){
       html+='<div><dt>'+rows[i][0]+'</dt><dd>'+rows[i][1]+'</dd></div>';
@@ -1638,20 +1799,55 @@
 
   function buildText(){
     var p=productById(S.prod);
+    var tarot = isTarot() && S.cat!=='class';
     var L=[];
+    if(isEn()){
+      L.push('[Munjin Gangwon Reservation Request]');
+      L.push('');
+      L.push('· Service: '+CATS[S.cat].no+'. '+catNm(S.cat)+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
+      L.push('· '+(S.cat==='email'?'Report date':'Date')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
+      L.push('· Name: '+S.name);
+      L.push('· Phone: '+S.tel);
+      if(tarot){
+        L.push('· Age: '+S.age);
+        L.push('· Gender: '+(S.sex==='남'?'Male':'Female'));
+      } else if(S.cat!=='class'){
+        var be=S.cal+' '+S.bd+' · '+(S.btime ? 'born '+S.btime : 'time unknown');
+        if(S.sex) be+=' · '+(S.sex==='남'?'Male':'Female');
+        L.push('· Birth: '+be);
+      }
+      if(S.email) L.push('· Reply email: '+S.email);
+      if(S.cat!=='class' && !tarot) L.push('· Cash receipt: '+(S.receipt==='예' ? 'Yes (no. '+S.receiptTel+')' : 'No'));
+      if(S.cat!=='class') L.push('· Terms & Cancellation/Refund Policy: reviewed and agreed');
+      L.push('');
+      if(S.q){ L.push('· Question'); L.push(S.q); L.push(''); }
+      if(S.cat==='class'){
+        L.push('· Payment: free visit consultation (no payment)');
+        L.push('');
+        L.push('I would like to request a class consultation with the details above. Please let me know the visit date and time.');
+        return L.join('\n');
+      }
+      L.push('· Payment: Bank transfer NH 352-2351-5222-93 (Account holder: Moon Jong-nam) / ZeroPay QR');
+      L.push('');
+      L.push('I would like to reserve a consultation with the details above. Please confirm my payment.');
+      return L.join('\n');
+    }
     L.push('[문진강원 예약 신청]');
     L.push('');
     L.push('· 상품: '+CATS[S.cat].no+'. '+CATS[S.cat].nm+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
     L.push('· '+(S.cat==='email'?'희망 분석서 수령일':'상담 날짜')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
     L.push('· 신청자: '+S.name);
     L.push('· 연락처: '+S.tel);
-    if(S.cat!=='class'){
+    if(tarot){
+      L.push('· 나이: '+S.age);
+      L.push('· 성별: '+(S.sex==='남'?'남':'여'));
+    } else if(S.cat!=='class'){
       var b=S.cal+' '+S.bd+' · '+(S.btime ? S.btime+' 출생' : '시간 모름');
       if(S.sex) b+=' · '+S.sex;
       L.push('· 생년월일: '+b);
     }
     if(S.email) L.push('· 회신 이메일: '+S.email);
-    if(S.cat!=='class') L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
+    if(S.cat!=='class' && !tarot) L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
     if(S.cat!=='class') L.push('· 이용약관 · 취소 · 환불 규정: 확인 및 동의함');
     L.push('');
     if(S.q){ L.push('· 질문사항'); L.push(S.q); L.push(''); }
@@ -1670,20 +1866,20 @@
   function buildMail(){
     var p=productById(S.prod);
     if(!p) return;
-    var subject='[문진강원 예약] '+prodTitle(p)+' · '+dateLabel(S.date)+(S.time?' '+S.time:'');
+    var subject=(isEn()?'[Munjin Gangwon] ':'[문진강원 예약] ')+prodTitle(p)+' · '+dateLabel(S.date)+(S.time?' '+S.time:'');
     var href='mailto:menes9237827@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildText());
     $('mailBtn').setAttribute('href', href);
   }
 
   /* ---------- 결제 · 복사 ---------- */
   $('copyAcct').addEventListener('click', function(){
-    copyText('352-2351-5222-93', '계좌번호를 복사했습니다. 농협 352-2351-5222-93');
+    copyText('352-2351-5222-93', T('계좌번호를 복사했습니다. 농협 352-2351-5222-93','Account number copied. NH 352-2351-5222-93'));
   });
 
   $('copyAll').addEventListener('click', function(){
     readForm();
-    if(!S.prod || !S.date){ toast('먼저 상품과 날짜를 골라 주십시오.'); return; }
-    copyText(buildText(), '예약 내용을 복사했습니다. 카카오톡 채널이나 문자에 붙여 넣어 주십시오.');
+    if(!S.prod || !S.date){ toast(T('먼저 상품과 날짜를 골라 주십시오.','Please choose a service and a date first.')); return; }
+    copyText(buildText(), T('예약 내용을 복사했습니다. 카카오톡 채널이나 문자에 붙여 넣어 주십시오.','Reservation details copied. Please paste them into KakaoTalk Channel or an SMS.'));
   });
 
   $('mailBtn').addEventListener('click', function(){
@@ -1699,29 +1895,34 @@
 
   function buildPayload(){
     var p=productById(S.prod);
-    var catName = CATS[S.cat].no+'. '+CATS[S.cat].nm;
+    var tarot = isTarot() && S.cat!=='class';
+    var catName = CATS[S.cat].no+'. '+catNm(S.cat);
     var when = dateLabel(S.date) + (S.time ? ' '+S.time : '');
     var birth = '';
-    if(S.cat!=='class'){
-      birth = S.cal+' '+S.bd+' · '+(S.btime ? S.btime+' 출생' : '시간 모름');
-      if(S.sex) birth += ' · '+S.sex;
+    if(S.cat!=='class' && !tarot){
+      birth = (S.cal==='양력'&&isEn()?'Solar':S.cal)+' '+S.bd+' · '+(S.btime ? (isEn()?'born '+S.btime:S.btime+' 출생') : T('시간 모름','time unknown'));
+      if(S.sex) birth += ' · '+(S.sex==='남'?'남 (Male)':'여 (Female)');
     }
+    var sexVal = S.sex ? (S.sex==='남' ? '남 (Male)' : '여 (Female)') : '—';
     var payload = {
       'access_key': WEB3FORMS_KEY,
-      'subject': '[문진강원 예약 신청] '+S.name+' · '+CATS[S.cat].nm+' ('+prodTitle(p)+') · '+when,
-      'from_name': '문진강원 예약 페이지',
+      'subject': (isEn()?'[Munjin Gangwon Reservation] ':'[문진강원 예약 신청] ')+S.name+' · '+catNm(S.cat)+' ('+prodTitle(p)+') · '+when,
+      'from_name': isEn() ? 'Munjin Gangwon Reserve Page' : '문진강원 예약 페이지',
       '상담_종류': catName,
       '세부_품목': prodTitle(p),
       '금액': won(p?p.price:0),
       '예약_날짜': dateLabel(S.date),
-      '예약_시간': S.time || (S.cat==='email' ? '시간 미정 (이메일 상담)' : '—'),
+      '예약_시간': S.time || (S.cat==='email' ? T('시간 미정 (이메일 상담)','Time TBD (email consultation)') : '—'),
       '성함': S.name,
       '연락처': S.tel,
-      '생년월일_시간_성별': birth || '해당 없음 (수강 상담)',
+      '나이': tarot ? S.age : '—',
+      '성별': sexVal,
+      '생년월일_시간_성별': tarot ? '해당 없음 (주역 타로)' : (birth || '해당 없음 (수강 상담)'),
       '이메일': S.email || '—',
-      '현금영수증_발급': S.cat==='class' ? '해당 없음 (무료 수강 상담)' : S.receipt,
-      '현금영수증_번호': S.cat==='class' ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
+      '현금영수증_발급': S.cat==='class' ? '해당 없음 (무료 수강 상담)' : (tarot ? '해당 없음 (주역 타로)' : S.receipt),
+      '현금영수증_번호': (S.cat==='class' || tarot) ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
       '이용약관_환불규정_동의': S.cat==='class' ? '해당 없음 (무료 수강 상담)' : (S.termsAgree ? '동의함' : '미동의'),
+      '질문사항': S.q || '—',
       '상담_메모': S.q || '—'
     };
     if(S.email) payload['replyto'] = S.email;
@@ -1730,12 +1931,12 @@
 
   function validateForSend(){
     readForm();
-    if(!S.cat || !productById(S.prod)) return {step:1, msg:'상담 종류와 세부 품목을 하나씩 골라 주십시오.'};
-    if(!S.date) return {step:2, msg:'달력에서 날짜를 골라 주십시오.'};
-    if(S.cat!=='email' && !S.time) return {step:2, msg:'시간을 골라 주십시오.'};
+    if(!S.cat || !productById(S.prod)) return {step:1, msg:T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.')};
+    if(!S.date) return {step:2, msg:T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.')};
+    if(S.cat!=='email' && !S.time) return {step:2, msg:T('시간을 골라 주십시오.','Please choose a time.')};
     var m=valid3();
     if(m) return {step:3, msg:m};
-    if(S.cat!=='class' && !S.termsAgree) return {step:4, msg:'이용약관 및 취소 · 환불 규정에 동의해 주십시오.'};
+    if(S.cat!=='class' && !S.termsAgree) return {step:4, msg:T('이용약관 및 취소 · 환불 규정에 동의해 주십시오.','Please agree to the Terms of Service and Cancellation & Refund Policy.')};
     return null;
   }
 
@@ -1743,7 +1944,7 @@
     sending=on;
     sendBtn.disabled=on;
     sendBtn.setAttribute('aria-busy', on?'true':'false');
-    sendBtn.textContent = on ? '전송 중...' : '예약 신청하기';
+    sendBtn.textContent = on ? T('전송 중...','Sending...') : T('예약 신청하기','Submit Reservation');
   }
 
   function showSendOk(key){
@@ -1810,7 +2011,7 @@
       if(r.ok && j && (j.success===true || String(j.success)==='true')){
         setSending(false);
         showSendOk(key);
-        toast('예약 신청서를 보냈습니다.');
+        toast(T('예약 신청서를 보냈습니다.','Your reservation request has been sent.'));
       } else {
         setSending(false);
         showSendFail(key);
@@ -1831,12 +2032,12 @@
     if(nx){
       var n=+nx.getAttribute('data-next');
       if(n===1){
-        if(!S.cat || !S.prod){ err1.textContent='상담 종류와 세부 품목을 하나씩 골라 주십시오.'; err1.hidden=false; return; }
+        if(!S.cat || !S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; }
         err1.hidden=true; goStep(2); return;
       }
       if(n===2){
-        if(!S.date){ err2.textContent='달력에서 날짜를 골라 주십시오.'; err2.hidden=false; return; }
-        if(S.cat!=='email' && !S.time){ err2.textContent='시간을 골라 주십시오.'; err2.hidden=false; return; }
+        if(!S.date){ err2.textContent=T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.'); err2.hidden=false; return; }
+        if(S.cat!=='email' && !S.time){ err2.textContent=T('시간을 골라 주십시오.','Please choose a time.'); err2.hidden=false; return; }
         err2.hidden=true; goStep(3); return;
       }
       if(n===3){
@@ -1852,14 +2053,252 @@
     if(st){
       var target=+st.getAttribute('data-go');
       if(target<=1){ goStep(1); return; }
-      if(target===2){ if(!S.cat||!S.prod){ err1.textContent='상담 종류와 세부 품목을 하나씩 골라 주십시오.'; err1.hidden=false; return; } goStep(2); return; }
+      if(target===2){ if(!S.cat||!S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; } goStep(2); return; }
       if(target===3){ if(!S.cat||!S.prod){ goStep(1); return; } if(!S.date || (S.cat!=='email' && !S.time)){ goStep(2); return; } goStep(3); return; }
       if(target===4){ var mm=valid3(); if(mm){ goStep(3); err3.textContent=mm; err3.hidden=false; return; } goStep(4); return; }
     }
   });
 
+  /* ---------- 한국어 / EN 전환 (2026-12-21) ---------- */
+  var EN_TEXT = {
+    '본문 바로가기':'Skip to content',
+    '사주·궁합':'Saju · Compatibility',
+    '주역점':'I Ching',
+    '명리학 강의':'Myeongri Class',
+    '주역점 강의':'I Ching Class',
+    '택일법 등 강의':'Date Selection Class',
+    '주역 강독':'I Ching Classics',
+    '한문 강독':'Classical Chinese',
+    '정좌 독공':'Seated Meditation',
+    '상담 문의':'Contact',
+    '문진강원':'Munjin Gangwon',
+    '예약':'Reservation',
+    '예약 · 선결제 안내':'Reservation · Prepayment',
+    '문진강원 · 미래사주':'Munjin Gangwon · Mirae Saju',
+    '豫約 · 先決濟':'Reservation · Prepayment',
+    '4단계 없이 바로 하시려면':'Prefer to skip the 4 steps?',
+    '간편 예약 · 선결제':'Quick Reservation · Prepayment',
+    '한눈에 보고 바로 입금하시거나 카카오톡 채널로 상담하실 수 있습니다':'See everything at a glance, pay directly, or chat with us on KakaoTalk Channel.',
+    '바로 가기 →':'Go now →',
+    '다섯 가지 상담 가운데 하나를 고르시고, 달력에서 날짜와 시간을 정하신 뒤 신청자 정보를 적어 주십시오. 결제하시고 신청서를 보내시면 예약이 확정됩니다.':'Choose one of the five consultations, pick a date and time on the calendar, and enter your details. Send the form with your payment and your booking is confirmed.',
+    '입금과 동시에 예약이 확정됩니다.':'Your booking is confirmed as soon as payment arrives.',
+    '신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.':'Sending the form without payment does not reserve your spot. We will contact you if anything needs to be added.',
+    '4단계':'Step 4',
+    '나이':'Age',
+    '메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.':'Menu → Date → Your Info → Payment, done in 3 minutes.',
+    '선결제':'Prepayment',
+    '환불':'Refund',
+    '접수 24시간 이내 취소는 전액 환불합니다. 아래 3단계 기준을 봐 주십시오.':'Cancel within 24 hours of applying for a full refund. See the three-tier policy below.',
+    '메뉴판':'Menu',
+    '달력 · 시간':'Date · Time',
+    '신청자 정보':'Your Info',
+    '결제 · 접수':'Payment · Submit',
+    '1단계':'Step 1',
+    '상담 · 강의 중 하나 고르십시오':'Choose a consultation or class',
+    '다섯 가지 가운데 하나만 고르실 수 있습니다. 고르신 뒤 아래에서 세부 품목을 하나 더 골라 주십시오.':'You can choose only one of the five. After choosing, select one service below.',
+    '이미 예약을 하셨고 취소 · 환불을 원하시면':'Already booked and want to cancel or request a refund?',
+    '예약 취소 · 환불 신청':'Cancel · Refund Request',
+    '전화 상담':'Phone Consultation',
+    '전화로 1:1 상담 · 평일 16~18시 · 토·일 15~19시':'1:1 phone consultation · Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00',
+    '이메일 상담':'Email Consultation',
+    '365일 연중 가능 · 분석서 발송':'Available 365 days · Written report',
+    '방문 상담 (본원)':'In-Center Consultation',
+    '본원 · 2027년 3월 1일 이후':'Main center · From March 1, 2027',
+    '휴휴재 주말 방문 상담':'Hyuhyujae Weekend Visit',
+    '토·일 15~19시 · 전주 한옥마을':'Sat–Sun 15:00–19:00 · Jeonju Hanok Village',
+    '강의 수강 상담':'Class Enrollment Consultation',
+    '무료 상담 후 수강 결정':'Free consultation, then enroll',
+    '세부 품목':'Select a Service',
+    '하나만 골라 주십시오. 고르시면 금액이 바로 보입니다.':'Choose one. The price appears as soon as you select.',
+    '선택하신 품목':'Selected service',
+    '다음 단계':'Next',
+    '2단계':'Step 2',
+    '날짜와 시간을 고르십시오':'Choose a date and time',
+    '고르신 상담에 맞는 달력이 열립니다.':'The calendar opens to match your consultation.',
+    '일반 상담 캘린더':'General Consultation Calendar',
+    '전화 · 이메일 · 본원 방문 · 휴휴재':'Phone · Email · Main Center · Hyuhyujae',
+    '예약 달력':'Booking Calendar',
+    '일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat',
+    '365일 연중 가능합니다. 신청 후 1주 후 2주 안에 분석서를 발송해 드립니다.':'Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.',
+    '시간':'Time',
+    '수강 · 강의 방문 상담':'Class Visit Consultation',
+    '12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시':'Dec 28–Jan 31 · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00',
+    '고르신 날':'Selected day',
+    '고를 수 없는 날':'Unavailable',
+    '이전':'Back',
+    '3단계':'Step 3',
+    '신청자 정보를 적어 주십시오':'Enter your details',
+    '상담에 필요한 만큼만 받습니다. 적어 주신 내용은 상담 목적으로만 쓰고, 상담이 끝나면 파기합니다.':'We only ask for what your consultation needs. Your details are used solely for the consultation and are destroyed when it ends.',
+    '성함':'Name',
+    '예명도 좋습니다':'Pen name is fine',
+    '연락처':'Phone',
+    '생년월일 · 태어난 시간 · 성별':'Date of birth · Birth time · Gender',
+    '양력':'Solar',
+    '음력':'Lunar',
+    '음력(윤달)':'Lunar (leap month)',
+    '남':'Male',
+    '여':'Female',
+    '태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.':'Leave your birth time blank if you do not know it. A Saju reading is still possible without the hour, though the analysis may be less detailed.',
+    '회신 이메일':'Reply email',
+    '선택':'Optional',
+    '현금영수증 발급':'Cash receipt',
+    '아니오':'No',
+    '예 (입력하신 연락처로 발급)':'Yes (issued to the phone number above)',
+    '현금영수증 발급용 휴대폰 번호':'Phone number for the cash receipt',
+    '연락처와 같은 번호면 그대로 두셔도 됩니다. 다른 번호로 발급받으시려면 이 칸을 고쳐 적어 주십시오.':'If it is the same as your phone number, leave it as is. To use another number, edit this field.',
+    '질문사항':'Question',
+    '개인정보 수집·이용에 동의합니다.':'I agree to the collection and use of my personal information.',
+    '개인정보처리방침':'Privacy Policy',
+    '결제 · 접수로':'Proceed to Payment',
+    '신청 내용을 확인하고 결제해 주십시오':'Review your booking and complete payment',
+    '아래 내용으로 접수됩니다. 틀린 곳이 있으면 ‘이전’을 눌러 고쳐 주십시오.':'Your request will be submitted as shown below. If anything is wrong, press ‘Back’ to edit it.',
+    '신청 요약':'Booking Summary',
+    '수강 상담 안내':'Class Consultation Info',
+    '수강 · 강의 방문 상담은 무료입니다.':'Class visit consultations are free.',
+    '날짜를 바꾸시거나 오시기 어려우시면 카카오톡 채널이나 010-3707-2331로 미리 알려 주십시오.':'If you need to change the date or cannot make it, please let us know in advance via KakaoTalk Channel or 010-3707-2331.',
+    '약관 동의':'Terms Agreement',
+    '결제하시기 전에 이용약관과 취소 · 환불 규정을 확인해 주십시오':'Please review the Terms of Service and Cancellation & Refund Policy before paying',
+    '아래 내용을 확인하시고 동의해 주시면 결제 계좌와 ‘예약 신청하기’ 버튼이 열립니다.':'Review and agree below to reveal the payment details and the ‘Submit Reservation’ button.',
+    '취소 · 환불 규정':'Cancellation & Refund Policy',
+    '환불은 신청 확인 후 일주일 이내에 입금자 본인 계좌로 진행됩니다.':'Refunds are sent to the payer’s own account within one week after the request is confirmed.',
+    '전화 · 이메일 · 방문 상담 모두 같은 기준입니다. 취소와 환불은':'The same policy applies to phone, email, and in-person consultations. For cancellation or a refund,',
+    '또는 카카오톡 채널 · 010-3707-2331로 알려 주십시오.':'or let us know via KakaoTalk Channel or 010-3707-2331.',
+    '이용약관 전문 보기 (새 창) ↗':'View full Terms of Service (new window) ↗',
+    '위 이용약관 및 취소 · 환불 규정을 확인하였으며 이에 동의합니다.':'I have reviewed and agree to the Terms of Service and Cancellation & Refund Policy above.',
+    '이용약관 및 취소 · 환불 규정에 동의하셨습니다':'You have agreed to the Terms of Service and Cancellation & Refund Policy.',
+    '다시 보기':'View again',
+    '결제':'Payment',
+    '두 가지 가운데 편한 방법으로 보내 주십시오':'Choose whichever of the two methods is easier for you',
+    '계좌이체 또는 제로페이 QR로 결제하시면 따로 확인 연락을 기다리지 않으셔도 됩니다.':'With bank transfer or ZeroPay QR, you do not need to wait for a separate confirmation message.',
+    '안내된 금액과 다르게 입금하시면 예약이 확정되지 않습니다.':'Your booking will not be confirmed if the transferred amount differs from the amount shown.',
+    '계좌이체':'Bank Transfer',
+    '농협 352-2351-5222-93':'NH Bank 352-2351-5222-93',
+    '예금주 문종남':'Account holder: Moon Jong-nam',
+    '입금하실 금액':'Amount to pay',
+    '계좌번호 복사':'Copy account number',
+    '카카오톡 채널 바로 열기 →':'Open KakaoTalk Channel →',
+    '제로페이 QR 결제':'ZeroPay QR Payment',
+    '컴퓨터에서는 휴대폰 제로페이 앱으로 이 화면을 스캔하십시오':'On a computer, scan this screen with the ZeroPay app on your phone',
+    '휴대폰에서는 그림을 길게 눌러 저장한 뒤, 제로페이 앱에서 불러와 스캔하십시오':'On a phone, long-press the image to save it, then load it in the ZeroPay app to scan',
+    '신청서 전송':'Submit Application',
+    '예약 신청서를 보내 주십시오':'Send your reservation request',
+    '예약 신청하기':'Submit Reservation',
+    '예약 신청서가 정상 접수되었습니다!':'Your reservation request has been received!',
+    '입금이 확인되면 이메일, 문자 또는 카카오톡으로 예약 확정 안내를 드립니다.':'Once your payment is confirmed, we will send your booking confirmation by email, SMS, or KakaoTalk.',
+    '자동 전송이 되지 않았습니다.':'Automatic submission failed.',
+    '이메일 앱으로 보내기':'Send via Email App',
+    '내용 복사하기':'Copy Details',
+    '카카오톡 채널':'KakaoTalk Channel',
+    '문자':'SMS',
+    '홈으로':'Home',
+    '홈':'Home',
+    '상담 · 강의':'Consultation · Classes',
+    '예약 · 선결제':'Reservation · Prepayment',
+    '예약 취소 · 환불':'Cancellation · Refund',
+    '강원 소개':'About',
+    '공식 채널':'Official Channels',
+    '상담 후기':'Reviews',
+    '오시는 길':'Location',
+    '상호':'Business name',
+    '사업자등록번호':'Business registration no.',
+    '주소':'Address',
+    '전북특별자치도 전주시 완산구 곤지산3길 7-30':'7-30 Gonjisan 3-gil, Wansan-gu, Jeonju-si, Jeonbuk, Republic of Korea',
+    '이메일':'Email',
+    '카톡':'KakaoTalk',
+    '채널':'Channels',
+    '카카오톡':'KakaoTalk',
+    '네이버 블로그':'Naver Blog',
+    '인스타그램':'Instagram',
+    '유튜브':'YouTube',
+    '당근':'Daangn',
+    '이용약관':'Terms of Service',
+    '사업자정보확인':'Business information',
+    '현재 위치':'You are here'
+  };
+  var HTML_OVR = [
+    ['.send > .hint', 'Press <b>Submit Reservation</b> below and your request is sent directly to Munjin Gangwon.'],
+    ['.send-fail .tx', 'Please press <b>Submit Reservation</b> again in a moment, or send your request by one of the methods below.'],
+    ['#payBlk .pay .tx', 'When transferring, please make the <b>sender name</b> the same as the applicant’s name. If it differs, please tell us via KakaoTalk Channel.'],
+    ['#payBlk .pay-note', '<b>Cash receipt available</b> — To request one, choose ‘Yes’ under ‘Cash receipt’ in your details. If you remember after submitting the form, you can also contact us separately (KakaoTalk Channel or SMS).'],
+    ['#refundBlk ol li:nth-child(1)', 'Cancellation within <b>24 hours</b> of application — full refund (100%)'],
+    ['#refundBlk ol li:nth-child(2)', 'More than 24 hours after application, up to <b>72 hours before</b> the consultation — <b>20% refunded</b> after an 80% deduction'],
+    ['#refundBlk ol li:nth-child(3)', '<b>72 hours before the consultation through the day of · No-show</b> — no refund (0%)']
+  ];
+  var staticSaved = [], staticActive = false;
+  function normTxt(s){ return String(s).replace(/\s+/g,' ').trim(); }
+  function setPh(id, attr, ko, en){ var el=$(id); if(el) el.setAttribute(attr, isEn()?en:ko); }
+  function applyStaticLang(){
+    var solos=document.querySelectorAll('[data-en-solo]');
+    for(var si=0; si<solos.length; si++){
+      var sh=solos[si];
+      if(!sh.hasAttribute('data-ko-text')) sh.setAttribute('data-ko-text', sh.textContent);
+      sh.textContent = isEn() ? sh.getAttribute('data-en-solo') : sh.getAttribute('data-ko-text');
+    }
+    if(isEn()){
+      if(!staticActive){
+        var walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var n, nodes=[];
+        while((n=walker.nextNode())){
+          var pe=n.parentElement; if(!pe) continue;
+          var tag=pe.tagName;
+          if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT') continue;
+          nodes.push(n);
+        }
+        for(var i=0;i<nodes.length;i++){
+          var node=nodes[i], orig=node.nodeValue||'', key=normTxt(orig);
+          if(key && Object.prototype.hasOwnProperty.call(EN_TEXT, key)){
+            var lead=(orig.match(/^\s*/)||[''])[0], trail=(orig.match(/\s*$/)||[''])[0];
+            staticSaved.push([node,orig]);
+            node.nodeValue=lead+EN_TEXT[key]+trail;
+          }
+        }
+        staticActive=true;
+      }
+    } else if(staticActive){
+      for(var j=0;j<staticSaved.length;j++){
+        try{ staticSaved[j][0].nodeValue=staticSaved[j][1]; }catch(e){}
+      }
+      staticSaved=[]; staticActive=false;
+    }
+    for(var k=0;k<HTML_OVR.length;k++){
+      var el=document.querySelector(HTML_OVR[k][0]);
+      if(!el) continue;
+      if(!el.hasAttribute('data-ko-html')) el.setAttribute('data-ko-html', el.innerHTML);
+      el.innerHTML = isEn() ? HTML_OVR[k][1] : el.getAttribute('data-ko-html');
+    }
+    setPh('fName','placeholder','예) 두루','e.g. Duru');
+    setPh('fBtime','placeholder','예) 14시 25분 · 모르면 비워 두세요','e.g. 14:25 · leave blank if unknown');
+    setPh('fAge','placeholder','예) 35세','e.g. 35');
+  }
+  function markLangButtons(){
+    var opts=document.querySelectorAll('.lang-switch .lang-opt');
+    for(var i=0;i<opts.length;i++){
+      var on=opts[i].getAttribute('data-lang')===LANG;
+      opts[i].classList.toggle('on',on);
+      opts[i].setAttribute('aria-pressed', on?'true':'false');
+    }
+  }
+  function refreshLang(){
+    document.documentElement.lang = isEn() ? 'en' : 'ko';
+    markLangButtons();
+    applyStaticLang();
+    if(S.cat){ renderProducts(); prepCalendar(); } else { prodWrap.hidden=true; priceBar.hidden=true; }
+    syncBirth(); syncEmailReq(); syncReceipt(); syncQGuide(); syncTermsGate();
+    if(S.cat && S.prod && S.date) renderSummary();
+    updateLoc();
+  }
+  var langBtns=document.querySelectorAll('.lang-switch .lang-opt');
+  for(var lb=0; lb<langBtns.length; lb++){
+    langBtns[lb].addEventListener('click', function(){
+      var want=this.getAttribute('data-lang');
+      MANUAL_LANG=want;
+      if(LANG!==want){ LANG=want; refreshLang(); }
+      else { markLangButtons(); }
+    });
+  }
+
   /* 시작 */
-  syncBirth(); syncEmailReq(); markStep(1);
+  syncBirth(); syncEmailReq(); markStep(1); updateLoc(); markLangButtons();
 })();
 </script>
 </body>
