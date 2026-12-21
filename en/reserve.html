@@ -720,7 +720,7 @@
                 <input type="radio" name="cat" value="class">
                 <span class="no">5</span>
                 <span class="nm">Class Enrollment Consultation</span>
-                <span class="ds">Free consultation, then enroll</span>
+                <span class="ds">Consultation first, then enroll</span>
               </label>
             </div>
           </div>
@@ -911,7 +911,7 @@
 
           <div class="blk" id="classFreeNote" hidden>
             <p class="k">Class Consultation Info</p>
-            <p class="pay-note" style="margin-top:10px"><b>Class visit consultations are free.</b> If you need to change the date or cannot make it, please let us know in advance via KakaoTalk Channel or 010-3707-2331.</p>
+            <p class="pay-note" style="margin-top:10px">If you need to change the date or cannot make it, please let us know in advance via KakaoTalk Channel or 010-3707-2331.</p>
           </div>
 
           <div class="blk terms-gate" id="termsGate" aria-label="Agreement to the Terms of Service and Cancellation &amp; Refund Policy">
@@ -1099,12 +1099,12 @@
     {id:'gammyeong', nm:'Name Analysis (Gammyeong)',ds:'Balance and harmony of a name',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['phone','email']},
     {id:'jakmyeong', nm:'Naming · Name Change',     ds:'A great person deserves a great name',      en:'Naming · Name Change', enDs:'A great person deserves a great name', price:500000, cats:['phone','email']},
     {id:'chulsan',   nm:'Birth Date Selection',     ds:'A fortunate chart in harmony with Heaven',  en:'Birth Date Selection', enDs:'A fortunate chart in harmony with Heaven', price:1000000,cats:['phone','email']},
-    {id:'cls-juyeok',  nm:'I Ching Divination Class',   ds:'Free consultation · Decide after', en:'I Ching Divination Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
-    {id:'cls-tarot',   nm:'I Ching Tarot Class',        ds:'Free consultation · Decide after', en:'I Ching Tarot Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
-    {id:'cls-myeongri',nm:'Myeongri Class',             ds:'Free consultation · Decide after', en:'Myeongri Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
-    {id:'cls-saseo',   nm:'Four Books & Three Classics Class', ds:'Free consultation · Decide after', en:'Four Books & Three Classics Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
-    {id:'cls-hanmun',  nm:'Classical Chinese Class',    ds:'Free consultation · Decide after', en:'Classical Chinese Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
-    {id:'cls-wonmun',  nm:'I Ching Original Text Class',ds:'Free consultation · Decide after', en:'I Ching Original Text Class', enDs:'Free consultation · Decide after', price:0, cats:['class']}
+    {id:'cls-juyeok',  nm:'I Ching Divination Class',   ds:'Visit consultation · Decide after', en:'I Ching Divination Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-tarot',   nm:'I Ching Tarot Class',        ds:'Visit consultation · Decide after', en:'I Ching Tarot Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-myeongri',nm:'Myeongri Class',             ds:'Visit consultation · Decide after', en:'Myeongri Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-saseo',   nm:'Four Books & Three Classics Class', ds:'Visit consultation · Decide after', en:'Four Books & Three Classics Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-hanmun',  nm:'Classical Chinese Class',    ds:'Visit consultation · Decide after', en:'Classical Chinese Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-wonmun',  nm:'I Ching Original Text Class',ds:'Visit consultation · Decide after', en:'I Ching Original Text Class', enDs:'Visit consultation · Decide after', price:0, cats:['class']}
   ];
 
   var CATS = {
@@ -1148,7 +1148,7 @@
     return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
   }
   function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
-  function won(n){ return n===0 ? T('무료','Free') : n.toLocaleString(isEn()?'en-US':'ko-KR') + T('원',' KRW'); }
+  function won(n){ return n===0 ? T('방문 상담','Consultation') : n.toLocaleString(isEn()?'en-US':'ko-KR') + T('원',' KRW'); }
   function productById(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
   function prodTitle(p){
     if(!p) return '';
@@ -1319,7 +1319,7 @@
 
     var note='';
     if(S.cat==='hyu') note=T('','I Ching Tarot is held at Hyuhyujae in the Jeonju Hanok Village, Saturdays and Sundays 15:00–19:00. 30 min 40,000 KRW · 60 min 80,000 KRW (English · Chinese · Japanese); 30 min 30,000 KRW · 60 min 60,000 KRW in Korean. Saju is available on request.');
-    else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다. 수강 상담은 무료입니다.','Classes begin after a free enrollment consultation, where we decide on the course and schedule.');
+    else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다.','Classes begin after an enrollment consultation, where we decide on the course and schedule.');
     else if(S.cat==='email') note=T('이메일 상담은 시간을 정하지 않고, 정하신 날까지 분석서를 보내 드립니다.','Email consultations have no set time; your written analysis is sent by the date you choose.');
     else if(S.cat==='visit') note=T('본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.','In-center consultations open from March 1, 2027, on weekdays 16:00–18:00.');
     prodNote.textContent=note;
@@ -1655,7 +1655,7 @@
     syncClassFlow();
   }
 
-  /* 5번 수강 상담일 때는 무료 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
+  /* 5번 수강 상담일 때는 방문 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
   function syncClassFlow(){
     var isClass = (S.cat==='class');
     var tarot = isTarot() && !isClass;
@@ -1862,7 +1862,7 @@
       L.push('');
       if(S.q){ L.push('· Question'); L.push(S.q); L.push(''); }
       if(S.cat==='class'){
-        L.push('· Payment: free visit consultation (no payment)');
+        L.push('· Payment: visit consultation (no payment)');
         L.push('');
         L.push('I would like to request a class consultation with the details above. Please let me know the visit date and time.');
         return L.join('\n');
@@ -1892,7 +1892,7 @@
     L.push('');
     if(S.q){ L.push('· 질문사항'); L.push(S.q); L.push(''); }
     if(S.cat==='class'){
-      L.push('· 결제: 무료 방문 상담 (결제 없음)');
+      L.push('· 결제: 방문 상담 (결제 없음)');
       L.push('');
       L.push('위 내용으로 수강 상담을 신청합니다. 방문 상담 날짜와 시간을 정해 주십시오.');
       return L.join('\n');
@@ -1960,9 +1960,9 @@
       '성별': sexVal,
       '생년월일_시간_성별': tarot ? 'N/A (I Ching Tarot)' : (birth || 'N/A (class consultation)'),
       '이메일': S.email || '—',
-      '현금영수증_발급': S.cat==='class' ? 'N/A (free class consultation)' : (tarot ? 'N/A (I Ching Tarot)' : (S.receipt==='예' ? 'Yes' : 'No')),
+      '현금영수증_발급': S.cat==='class' ? 'N/A (class consultation)' : (tarot ? 'N/A (I Ching Tarot)' : (S.receipt==='예' ? 'Yes' : 'No')),
       '현금영수증_번호': (S.cat==='class' || tarot) ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
-      '이용약관_환불규정_동의': S.cat==='class' ? 'N/A (free class consultation)' : (S.termsAgree ? 'Agreed' : 'Not agreed'),
+      '이용약관_환불규정_동의': S.cat==='class' ? 'N/A (class consultation)' : (S.termsAgree ? 'Agreed' : 'Not agreed'),
       '질문사항': S.q || '—',
       '상담_메모': S.q || '—',
       '접수_경로': 'en/reserve.html (English page)'
