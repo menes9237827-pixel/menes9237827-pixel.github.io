@@ -1435,7 +1435,7 @@
     if(subB){
       var bm=classRange().min, bx=classRange().max;
       var range = isEn()
-        ? (MON_EN[bm.getMonth()]+' '+bm.getDate()+' – '+MON_EN[bx.getMonth()]+' '+bx.getDate())
+        ? (MON_EN[bm.getMonth()].slice(0,3)+' '+bm.getDate()+' – '+MON_EN[bx.getMonth()].slice(0,3)+' '+bx.getDate())
         : (bm.getMonth()+1)+'/'+bm.getDate()+'~'+(bx.getMonth()+1)+'/'+bx.getDate();
       subB.textContent = isEn()
         ? range+' · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00'
