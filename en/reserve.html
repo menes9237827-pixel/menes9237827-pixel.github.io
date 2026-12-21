@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservation · Prepayment | Munjin Gangwon</title>
+<meta name="description" content="Book a consultation or class at Munjin Gangwon. I Ching Tarot (Korean Tarot) at Hyuhyujae in the Jeonju Hanok Village on weekends — 30 min 40,000 KRW · 60 min 80,000 KRW — and Saju, I Ching and class consultations by phone or email. Pick a date and time, prepay by bank transfer or ZeroPay, and your booking is confirmed.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Munjin Gangwon · Mirae Saju">
+<link rel="canonical" href="https://menes9237827-pixel.github.io/en/reserve.html">
+
+<link rel="alternate" hreflang="ko" href="https://menes9237827-pixel.github.io/reserve.html">
+<link rel="alternate" hreflang="en" href="https://menes9237827-pixel.github.io/en/reserve.html">
+<link rel="alternate" hreflang="x-default" href="https://menes9237827-pixel.github.io/reserve.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reservation · Prepayment | Munjin Gangwon">
+<meta property="og:description" content="I Ching Tarot (Korean Tarot) at Hyuhyujae, Jeonju Hanok Village — weekends, by reservation. 30 min 40,000 KRW · 60 min 80,000 KRW. Book and prepay online.">
+<meta property="og:image" content="https://menes9237827-pixel.github.io/assets/hanok-yard.jpg">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/en/reserve.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Munjin Gangwon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&amp;family=Noto+Sans+KR:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/detail.css">
+<style>
+  /* ===== 예약 페이지 전용 ===== */
+  [hidden]{display:none !important}
+  .rsv-phero{padding:clamp(26px,4vw,46px) 0 clamp(20px,3vw,30px)}
+  .rsv-head .num{margin-top:clamp(18px,2.6vw,26px)}
+  .rsv-head h1{margin-top:12px;font-size:clamp(33px,5.2vw,56px);letter-spacing:-.01em}
+  .rsv-head .ph-lead{margin-top:clamp(18px,2.4vw,24px);padding-top:0;border-top:0;max-width:44em}
+  .rsv-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:clamp(18px,2.4vw,24px)}
+  .rsv-notes li{
+    display:flex;align-items:flex-start;gap:8px;
+    font-size:12.5px;line-height:1.6;color:var(--ink-2);
+    border:1px solid var(--line-2);background:rgba(252,249,243,.7);padding:9px 12px;
+  }
+  .rsv-notes li b{color:var(--brand-deep);font-weight:700;flex:none}
+  .rsv-strong{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:clamp(16px,2.2vw,22px);padding:14px 18px;
+    background:rgba(0,104,126,.08);border-left:3px solid var(--brand-deep);
+    font-size:clamp(15px,1.9vw,17.5px);font-weight:700;letter-spacing:.01em;color:var(--brand-deep);
+  }
+  .rsv-strong .dot2{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+  .rsv-strong small{display:block;width:100%;font-size:12.5px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+  .pay-exact{
+    display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 16px;
+    background:rgba(169,50,38,.06);border:1px solid rgba(169,50,38,.32);border-left:4px solid var(--seal);
+    font-size:clamp(14px,1.8vw,15.5px);font-weight:700;line-height:1.55;letter-spacing:.01em;color:var(--seal);
+  }
+  .pay-exact .mark{
+    flex:none;width:21px;height:21px;border-radius:50%;background:var(--seal);color:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;
+  }
+  /* 4단계 결제 안내 — 빨간 테두리로 크게 강조 */
+  .pay-confirm{
+    margin-top:14px;padding:16px 18px;
+    background:#FFF4F1;border:2px solid #C0392B;border-left:7px solid #C0392B;border-radius:3px;
+    box-shadow:0 12px 26px -20px rgba(192,57,43,.6);
+    font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.45;color:#A93226;
+  }
+  .pay-confirm .dot2{width:10px;height:10px;background:#C0392B;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+  .pay-confirm small{font-size:13px;font-weight:500;color:var(--ink-2);line-height:1.6;margin-top:5px}
+  .pay-kakao-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;
+    padding:11px 15px;border:1px solid #D9C200;border-radius:2px;
+    background:#FEE500;color:#3C1E1E;font-size:13.5px;font-weight:800;line-height:1.4;
+    text-decoration:none;box-shadow:0 8px 18px -14px rgba(60,30,30,.6);
+    transition:background .2s ease,transform .2s ease;
+  }
+  .pay-kakao-link:hover{background:#F7DC00;transform:translateY(-1px)}
+
+  /* 상단 간편 예약 · 선결제 배너 — 제목 아래, 무광 놋쇠 · 금빛 (2026-12-19, #B08644 / 호버 #9A7338 / 흰 글씨) */
+  .simple-banner{
+    display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;
+    margin:clamp(14px,2vw,20px) 0 0;padding:15px 20px;
+    background:#B08644;color:#FFFFFF;border:1px solid #B08644;border-radius:2px;
+    box-shadow:0 16px 30px -22px rgba(176,134,68,.95);
+    transition:background .25s ease,transform .25s ease;
+  }
+  .simple-banner:hover{background:#9A7338;border-color:#9A7338;transform:translateY(-1px)}
+  .simple-banner .sb-lb{font-size:11.5px;letter-spacing:.16em;color:#FFFFFF;opacity:.95;white-space:nowrap}
+  .simple-banner .sb-ttl{font-size:clamp(19px,2.6vw,23px);font-weight:800;letter-spacing:.02em;line-height:1.3;white-space:nowrap}
+  .simple-banner .sb-desc{flex:1 1 180px;font-size:12.5px;line-height:1.55;color:#FFFFFF}
+  .simple-banner .sb-go{
+    flex:none;margin-left:auto;padding:7px 12px;border:1px solid rgba(255,255,255,.85);border-radius:2px;
+    font-size:12.5px;letter-spacing:.04em;white-space:nowrap;
+  }
+  @media (max-width:640px){
+    .simple-banner{padding:13px 14px;gap:4px 10px}
+    .simple-banner .sb-lb{width:100%}
+    .simple-banner .sb-desc{flex:1 1 100%;order:3}
+    .simple-banner .sb-go{order:2}
+  }
+
+  .rsv{padding:0 0 clamp(56px,8vw,96px)}
+  .rsv-shell{
+    max-width:900px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow:0 22px 46px -38px rgba(48,38,24,.65);
+    padding:clamp(16px,3vw,32px);
+    scroll-margin-top:110px;
+  }
+
+  /* 진행바 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(20px,3vw,30px);padding:0;list-style:none}
+  .steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px}
+  .steps li::before{
+    content:"";position:absolute;top:13px;left:calc(50% + 17px);right:calc(-50% + 17px);
+    height:1px;background:var(--line);
+  }
+  .steps li:last-child::before{display:none}
+  .steps li.done::before{background:var(--brand)}
+  .steps .n{
+    position:relative;z-index:1;
+    width:27px;height:27px;border-radius:50%;border:1px solid var(--line);
+    background:var(--hanji);color:var(--ink-3);
+    display:grid;place-items:center;font-size:12px;font-weight:600;line-height:1;
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .steps .t{font-size:11px;letter-spacing:.02em;color:var(--ink-3);text-align:center;line-height:1.35}
+  .steps button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .steps li.on .n{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+  .steps li.on .t{color:var(--brand-deep);font-weight:700}
+  .steps li.done .n{background:var(--brand);border-color:var(--brand);color:#fff}
+  .steps li.done .t{color:var(--ink-2)}
+
+  .panel[hidden]{display:none}
+  .blk+.blk{margin-top:clamp(22px,3.4vw,34px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line-2)}
+  .k{
+    display:flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.18em;color:var(--seal);margin:0 0 8px;
+  }
+  .k::before{content:"";width:22px;height:1px;background:var(--seal);flex:none}
+  .h2{font-size:clamp(18px,2.4vw,21px);font-weight:700;letter-spacing:.01em;line-height:1.5;margin:0}
+  .hint{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink-3)}
+  /* 2단계 안내 문구 — 크기와 대비를 키워 잘 보이게 (2026-12-21 더 크게) */
+  #calSub{
+    display:inline-block;margin-top:12px;padding:12px 18px;
+    font-size:clamp(19px,2.5vw,23px);font-weight:800;line-height:1.5;letter-spacing:.005em;
+    color:var(--brand-deep);background:rgba(0,157,188,.13);
+    border-left:4px solid var(--brand);
+  }
+
+  /* 1단계 — 메뉴판 */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:9px;margin-top:16px}
+  .cat{
+    position:relative;display:block;cursor:pointer;
+    border:1px solid var(--line);background:#fff;border-radius:2px;
+    padding:13px 13px 13px 48px;
+    transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .cat:hover{border-color:rgba(0,104,126,.5)}
+  .cat input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .cat .no{
+    position:absolute;left:13px;top:13px;width:24px;height:24px;border-radius:50%;
+    border:1px solid var(--line);color:var(--ink-3);background:var(--hanji);
+    display:grid;place-items:center;font-size:11.5px;font-weight:600;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .cat .nm{display:block;font-size:15px;font-weight:600;line-height:1.45}
+  .cat .ds{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+  .cat.on{border-color:var(--brand);background:rgba(0,157,188,.055);box-shadow:inset 0 0 0 1px var(--brand)}
+  .cat.on .no{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cat input:focus-visible+.no{outline:2px solid var(--seal);outline-offset:2px}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:9px;margin-top:14px}
+  .prod{
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;
+    text-align:left;cursor:pointer;
+    border:1px solid var(--line);background:#fff;border-radius:2px;
+    padding:12px 14px;font:inherit;
+    transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .prod:hover{border-color:rgba(0,104,126,.5)}
+  .prod .nm{grid-column:1;grid-row:1;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .prod .ds{grid-column:1;grid-row:2;font-size:12px;color:var(--ink-3);line-height:1.5}
+  .prod .pr{grid-column:2;grid-row:1/span 2;align-self:center;text-align:right;
+    font-size:14.5px;font-weight:700;color:var(--seal);white-space:nowrap;letter-spacing:.01em}
+  .prod.on{border-color:var(--brand-deep);background:rgba(0,104,126,.06);box-shadow:inset 0 0 0 1px var(--brand-deep)}
+  .prod.on .nm{color:var(--brand-deep)}
+  .prod-note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+
+  .price-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-top:18px;padding:13px 16px;
+    background:var(--hanji-2);border:1px solid var(--line-2);
+  }
+  .price-bar .lb2{font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+  .price-bar .amt{font-size:19px;font-weight:700;color:var(--seal);letter-spacing:.01em}
+
+  /* 2단계 — 달력 */
+  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(20px,3.4vw,38px);margin-top:16px;align-items:start}
+  .cal{width:100%;max-width:none}
+  .cal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .cal-top .ttl{font-size:16px;font-weight:700;letter-spacing:.04em}
+  .cal-mv{
+    width:40px;height:40px;display:grid;place-items:center;
+    border:1px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;
+    font-size:19px;line-height:1;color:var(--ink-2);
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .cal-mv:hover:not(:disabled){border-color:var(--brand);color:var(--brand-deep)}
+  .cal-mv:disabled{opacity:.32;cursor:default}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+  .cal-dow span{text-align:center;font-size:11.5px;letter-spacing:.04em;color:var(--ink-4)}
+  .cal-dow span:first-child{color:#B4574B}
+  .cal-dow span:last-child{color:var(--brand-deep)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+  .cal-grid .pad{display:block}
+  .cal-day{
+    aspect-ratio:1/1;min-height:38px;border:1px solid transparent;background:transparent;border-radius:2px;
+    display:grid;place-items:center;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .cal-day.sun{color:#B4574B}
+  .cal-day.sat{color:var(--brand-deep)}
+  .cal-day:hover:not(:disabled){background:rgba(0,157,188,.2);border-color:rgba(0,157,188,.5)}
+  .cal-day:not(:disabled){background:rgba(0,157,188,.13);color:var(--brand-deep);font-weight:600}
+  .cal-day.sun:not(:disabled){color:#B4574B}
+  .cal-day.sat:not(:disabled){color:var(--brand-deep)}
+  .cal-day:disabled{color:var(--ink-4);opacity:.4;cursor:default;background:transparent}
+  .cal-day.today{border-color:rgba(31,29,26,.28)}
+  .cal-day.on,.cal-day.on:hover,
+  .cal-day.on:not(:disabled),
+  .cal-day.on.sun,.cal-day.on.sun:not(:disabled),
+  .cal-day.on.sat,.cal-day.on.sat:not(:disabled){background:var(--brand-deep)!important;border-color:var(--brand-deep)!important;color:#fff!important;font-weight:700}
+  .cal-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
+  .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+  .time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;margin-top:12px}
+  .time{
+    min-height:46px;border:1px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;
+    font:inherit;font-size:14px;color:var(--ink);letter-spacing:.03em;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .time:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .time.on{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;font-weight:700}
+  .time-tip{margin-top:10px;font-size:12px;line-height:1.6;color:var(--ink-3)}
+  .slot-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .slot-head .k{margin:0}
+
+  /* 선택한 달력 하나만 가운데에 단독으로 보여 준다 */
+  .cal-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:540px;margin:16px auto 0;align-items:start}
+  .cal-months{display:grid;gap:16px;margin-top:10px}
+  .cal-month+.cal-month{padding-top:14px;border-top:1px solid var(--line-2)}
+  .cal-month-ttl{font-size:15px;font-weight:700;letter-spacing:.04em}
+  .cal-empty{font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .cal-card{border:1px solid var(--line);background:#fff;padding:14px 14px 16px}
+  .cal-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cal-ttl{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+  .cal-sub{margin-top:3px;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em}
+  .cal-email{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(0,157,188,.06);border-left:2px solid var(--brand);padding:10px 12px}
+  .pay-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:rgba(241,234,222,.55);border-left:2px solid var(--line-2);padding:10px 12px}
+  .pay-note b{color:var(--brand-deep)}
+  .slot-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .slot-box .slot-head{margin-bottom:2px}
+
+  /* 3단계 — 신청자 정보 */
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:16px}
+  .fm{display:block}
+  .fm.wide{grid-column:1/-1}
+  .fm .lb{display:block;font-size:12.5px;letter-spacing:.03em;color:var(--ink-2);margin-bottom:7px}
+  .fm .lb .req{color:var(--seal);margin-left:2px}
+  .fm .lb .opt{color:var(--ink-4);font-size:11.5px;margin-left:4px}
+  .fm input[type="text"],.fm input[type="tel"],.fm input[type="email"],.fm input[type="date"],.fm input[type="time"],.fm select,.fm textarea{
+    width:100%;min-height:47px;padding:0 12px;
+    border:1px solid var(--line);border-radius:2px;background:#fff;
+    font:inherit;font-size:14.5px;color:var(--ink);
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  .fm textarea{min-height:132px;padding:12px;line-height:1.75;resize:vertical}
+  .fm input:focus,.fm select:focus,.fm textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,157,188,.14)}
+  .fm input::placeholder,.fm textarea::placeholder{color:#A79E8F}
+  .bd-row{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+  .sex-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .sex{position:relative;display:inline-flex}
+  .sex input{position:absolute;opacity:0;width:1px;height:1px}
+  .sex span{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:74px;min-height:44px;padding:0 16px;
+    border:1px solid var(--line);background:#fff;border-radius:2px;font-size:14px;color:var(--ink-2);cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .sex input:checked+span{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;font-weight:600}
+  .sex input:focus-visible+span{outline:2px solid var(--seal);outline-offset:2px}
+  .yn span{min-width:0;padding:0 18px;line-height:1.45;min-height:46px;text-align:center}
+  .hide-box[hidden]{display:none}
+  .receipt-tel-box{margin-top:12px;padding:12px 14px;border:1px solid var(--brand);background:rgba(0,157,188,.06)}
+  .receipt-tel-box .lb{margin-bottom:7px}
+  .q-guide{
+    display:block;margin:0 0 8px;padding:10px 12px;
+    font-size:13.5px;line-height:1.7;font-weight:500;color:var(--brand-deep);
+    background:rgba(0,157,188,.075);border-left:3px solid var(--brand);
+  }
+  .birth-off{
+    margin-top:16px;padding:13px 16px;border:1px dashed var(--line);
+    font-size:13px;line-height:1.7;color:var(--ink-3);background:rgba(241,234,222,.5);
+  }
+  .agree{margin-top:22px;padding:14px 16px;border:1px solid var(--line-2);background:var(--hanji-2)}
+  .agree label{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7;color:var(--ink-2);cursor:pointer}
+  .agree input{margin-top:4px;width:17px;height:17px;flex:none;accent-color:var(--brand-deep)}
+  .agree a{color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px}
+  .agree .sub{margin-top:8px;padding-left:27px;font-size:11.5px;line-height:1.65;color:var(--ink-3)}
+
+  /* 4단계 — 요약 · 결제 */
+  .sum{border:1px solid var(--line);background:#fff}
+  .sum .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--ink-4)}
+  .sum dl{margin:0;padding:6px 16px 14px}
+  .sum dl>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .sum dl>div:last-child{border-bottom:0}
+  .sum dt{font-size:12px;letter-spacing:.03em;color:var(--ink-3);padding-top:2px}
+  .sum dd{font-size:14px;line-height:1.65;margin:0;word-break:break-all}
+  .sum dd .amt{font-size:17px;font-weight:700;color:var(--seal)}
+  .sum dd.pre{white-space:pre-wrap;font-size:13px;color:var(--ink-2)}
+  html[lang="en"] .sum dd{word-break:normal;overflow-wrap:break-word}
+
+  .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;align-items:start}
+  .pay-amt{margin-top:10px;font-size:13px;color:var(--ink-2)}
+  .pay-amt b{font-size:16px;color:var(--seal);letter-spacing:.01em}
+  .pay{border:1px solid var(--line);background:#fff;padding:16px 16px 18px}
+  .pay .ph{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .pay .ph .no{
+    width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--hanji);
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;
+  }
+  .pay .ph .tt{font-size:14.5px;font-weight:700}
+  .pay .acct{
+    font-size:17.5px;font-weight:700;letter-spacing:.03em;line-height:1.5;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .pay .owner{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    min-height:42px;padding:0 16px;border:1px solid var(--brand-deep);background:#fff;border-radius:2px;
+    font:inherit;font-size:13px;color:var(--brand-deep);cursor:pointer;
+    transition:background .2s ease,color .2s ease;
+  }
+  .copy-btn:hover{background:var(--brand-deep);color:#fff}
+  .pay .tx{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  .qr{max-width:270px;margin:2px auto 0;padding:9px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -26px rgba(48,38,24,.8)}
+  .qr img{width:100%;height:auto;display:block}
+  .qr-cap{margin-top:10px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.65}
+
+  .send{margin-top:clamp(22px,3.4vw,32px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line-2)}
+  .send-primary{display:flex;margin-top:16px}
+  .send-primary .btn{flex:1 1 auto;min-height:56px;font-size:16px;font-weight:700;letter-spacing:.08em;gap:8px}
+  .send-primary .btn[disabled]{opacity:.72;cursor:default;transform:none;background:var(--brand-deep)}
+  .send-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .send-btns .btn{flex:1 1 170px}
+  .btn-sm{min-height:42px;padding:0 16px;font-size:13px;letter-spacing:.04em}
+  .btn-brand{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+  .btn-brand:hover{background:#00566a;transform:translateY(-1px)}
+  .send-tip{margin-top:12px;font-size:12.5px;line-height:1.75;color:var(--ink-3)}
+  .send-tip b{color:var(--ink-2)}
+  .send-ok{
+    display:flex;align-items:flex-start;gap:14px;margin-top:16px;padding:20px 20px 18px;
+    border:1px solid rgba(0,104,126,.45);border-left:4px solid var(--brand);background:rgba(0,157,188,.08);
+  }
+  .send-ok .ic{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-deep);color:#fff;
+    display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1;
+  }
+  .send-ok .ok-msg{font-size:14.5px;line-height:1.75;color:var(--ink)}
+  .send-ok .ok-msg b{display:block;font-size:16.5px;color:var(--brand-deep);letter-spacing:.01em;margin-bottom:2px}
+  .send-fail{
+    margin-top:16px;padding:16px 18px;border:1px solid rgba(180,87,75,.4);border-left:3px solid #B4574B;
+    background:rgba(180,87,75,.06);
+  }
+  .send-fail .ttl{font-size:14.5px;font-weight:700;color:#8E4037}
+  .send-fail .tx{margin-top:4px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+
+  .rf{margin-top:18px;border:1px solid var(--line);background:var(--hanji-2)}
+  .rf .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--ink-3)}
+  .rf ol{margin:0;padding:8px 16px 16px;list-style:none;counter-reset:rf}
+  .rf li{
+    counter-increment:rf;position:relative;
+    padding:11px 0 11px 34px;border-bottom:1px solid var(--line-2);
+    font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  }
+  .rf li:last-child{border-bottom:0}
+  .rf li::before{
+    content:counter(rf);position:absolute;left:0;top:11px;
+    width:23px;height:23px;border-radius:50%;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--ink-3);
+  }
+  .rf li b{color:var(--seal);font-weight:700}
+  .rf .tail{padding:0 16px 16px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+  .rf .tail a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .rf .tail.due{padding-bottom:6px;color:var(--ink-2)}
+
+  /* 4단계 — 이용약관 · 환불 규정 동의 게이트 */
+  .terms-gate{
+    border:1px solid rgba(0,104,126,.38);
+    background:rgba(0,157,188,.05);
+    padding:clamp(14px,2.4vw,20px) clamp(14px,2.4vw,20px);
+  }
+  .terms-gate .terms-sub{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .terms-gate .rf{margin-top:14px}
+  .terms-gate .rf .cap{color:var(--seal)}
+  .terms-link{margin:10px 2px 0;font-size:12.5px;line-height:1.7}
+  .terms-link a{color:var(--brand-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .terms-agree{margin-top:14px;background:#fff;border-color:rgba(0,104,126,.35)}
+  .terms-agree label{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .terms-done{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;
+    font-size:12.5px;line-height:1.6;color:var(--brand-deep);font-weight:600;
+  }
+  .terms-done:focus{outline:none}
+  .terms-done .chk{
+    width:19px;height:19px;border-radius:50%;background:var(--brand-deep);color:#fff;
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;line-height:1;
+  }
+  .terms-toggle{
+    background:none;border:0;padding:0;margin-left:2px;
+    font:inherit;font-size:12.5px;font-weight:500;color:var(--ink-3);
+    text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+  }
+  .terms-toggle:hover{color:var(--brand-deep)}
+  .terms-gate.agreed{padding:10px 14px;background:var(--hanji-2);border-color:var(--line-2)}
+  .terms-gate.agreed.reviewing{padding:clamp(14px,2.4vw,20px) clamp(14px,2.4vw,20px);background:rgba(0,157,188,.05);border-color:rgba(0,104,126,.38)}
+  .terms-gate.agreed.reviewing .terms-done{margin-top:12px}
+  #payGateContent>.blk:first-child{margin-top:clamp(22px,3.4vw,34px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line-2)}
+
+  /* 1단계 상단 — 예약 취소 · 환불 신청 안내 */
+  .cxl-link{
+    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+    margin-top:16px;padding:10px 14px;
+    border:1px solid var(--line-2);background:var(--hanji-2);
+    font-size:12.5px;line-height:1.6;color:var(--ink-2);
+  }
+  .cxl-link .btn{min-height:40px;padding:0 14px;font-size:12.5px;letter-spacing:.04em;flex:none}
+
+  /* 하단 이동 단추 */
+  .rsv-nav{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,3vw,28px);padding-top:18px;border-top:1px solid var(--line-2)}
+  .rsv-nav .btn{min-width:104px}
+  .rsv-nav .grow{flex:1}
+  .rsv-nav .next{margin-left:auto}
+  .err{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--seal)}
+  .err[hidden]{display:none}
+
+  /* 2026-12-21 — 상단 언어 전환(한국어 / EN) · 현재 위치 표시줄 */
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:0;flex:none;
+    border:1px solid rgba(31,29,26,.22);border-radius:2px;background:#fff;
+    padding:2px;
+  }
+  .lang-switch .lang-opt{
+    border:0;background:none;font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.2;
+    color:var(--ink-2);padding:4px 7px;border-radius:2px;cursor:pointer;white-space:nowrap;
+    transition:background .2s ease,color .2s ease;
+  }
+  .lang-switch .lang-opt:hover{color:var(--brand-deep)}
+  .lang-switch .lang-opt.on{background:var(--brand-deep);color:#fff;font-weight:700}
+  .lang-switch .lang-slash{color:var(--ink-4);font-size:11px;margin:0 5px;line-height:1}
+  .site-header .locbar{border-top:1px solid var(--line-2);background:rgba(0,104,126,.065)}
+  .site-header .locbar .wrap{
+    display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;
+    height:auto;min-height:32px;padding-top:4px;padding-bottom:4px;
+    font-size:11.5px;line-height:1.45;color:var(--ink-2);
+  }
+  .loc-lb{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:700;color:var(--brand-deep);letter-spacing:.02em}
+  .loc-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none}
+  .loc-path{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
+  .loc-path .loc-sep{color:var(--ink-4);margin:0 1px}
+  .loc-path .loc-now{color:var(--brand-deep);font-weight:700}
+  /* 2026-12-21 — 모바일(480px 이하) 상단 헤더 두 줄 정리
+     첫 줄에 問津講院 · 한국어/EN, 둘째 줄에 전화번호 단추를 화면 폭에 맞춰 내려 겹침을 없앤다 */
+  @media (max-width:480px){
+    .site-header .wrap{
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"brand lang" "tel tel" "nav nav";
+      padding-top:10px;padding-bottom:8px;row-gap:7px;
+    }
+    .site-header .header-right{display:contents}
+    .site-header .lang-switch{grid-area:lang;justify-self:end;align-self:center}
+    .site-header .header-tel{
+      grid-area:tel;width:100%;justify-content:center;gap:7px;
+      padding:8px 12px;font-size:13px;letter-spacing:.06em;
+    }
+  }
+  .cal-closure{margin-top:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;color:#8E4037;background:rgba(180,87,75,.08);border-left:3px solid #B4574B}
+  .hide-bd .bd-row,.hide-bd .bd-hint{display:none!important}
+  @media (max-width:1199px){
+    .rsv-shell{scroll-margin-top:150px}
+  }
+  @media (max-width:480px){
+    .rsv-shell{scroll-margin-top:188px}
+  }
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:90;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:rgba(31,29,26,.95);color:var(--hanji);
+    padding:11px 18px;border-radius:2px;font-size:13px;letter-spacing:.02em;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.7);
+    transition:opacity .22s ease,transform .22s ease;
+    max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .cal-duo{max-width:520px}
+    .cal-wrap{grid-template-columns:1fr}
+    .cal{max-width:none}
+    .sum dl>div{grid-template-columns:70px minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .form-grid{grid-template-columns:1fr}
+    .bd-row{grid-template-columns:86px minmax(0,1fr)}
+    .bd-row .btime-input{grid-column:1/-1}
+    .steps .t{font-size:10px;letter-spacing:-.01em}
+    .steps .n{width:25px;height:25px;font-size:11.5px}
+    .steps li::before{left:calc(50% + 15px);right:calc(-50% + 15px);top:12px}
+    .rsv-shell{padding:14px 14px 18px}
+    .cat-grid,.prod-grid{grid-template-columns:1fr}
+    .prod{grid-template-columns:1fr auto}
+    .cal-day{min-height:40px;font-size:14px}
+    .time-grid{grid-template-columns:repeat(3,1fr)}
+    .rsv-nav .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:13.5px}
+  }
+
+  /* 영문 예약 페이지(en/reserve.html) 조판 — detail.css의 한국어 본문 기준을 영문에 맞춘다 */
+  body{font-family:"Noto Sans","Noto Sans KR","Noto Sans CJK KR",-apple-system,"Segoe UI",sans-serif;word-break:normal;letter-spacing:.004em}
+  .lang-switch .lang-opt{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Munjin Gangwon — home">
+      <img class="flag brand-flag" src="../assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="Main menu">
+      <a href="./#about">About</a>
+      <a href="./#readings">Readings</a>
+      <a href="./#travellers">Korean Tarot</a>
+      <a href="./#fees">Fees</a>
+      <a href="./#reviews">Reviews</a>
+      <a href="./#visit">Visit</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-tel" href="tel:+821037072331">
+        <span class="dot" aria-hidden="true"></span><span class="label">Contact</span> +82 10-3707-2331
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a class="lang-opt" href="../reserve.html" hreflang="ko" lang="ko">한국어</a>
+        <span class="lang-slash" aria-hidden="true">/</span>
+        <span class="lang-opt on" aria-current="true" lang="en">EN</span>
+      </div>
+    </div>
+  </div>
+  <div class="locbar" id="locBar">
+    <div class="wrap">
+      <span class="loc-lb"><span class="loc-dot" aria-hidden="true"></span><span id="locLb">You are here</span></span>
+      <span class="loc-path" id="locPath" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phero rsv-phero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="You are here">
+        <a href="./">Munjin Gangwon</a>
+        <span aria-hidden="true">·</span>
+        <a class="here" href="reserve.html">Reservation</a>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="now">Reservation · Prepayment</span>
+      </nav>
+
+      <div class="rsv-head">
+        <p class="num"><span>Munjin Gangwon · Mirae Saju</span></p>
+        <h1>Reservation · Prepayment</h1>
+        <p class="hanja-sub" lang="zh-Hant">豫約 · 先決濟</p>
+        <a class="simple-banner" href="../simple-reserve.html" hreflang="ko">
+          <span class="sb-lb">Prefer to skip the 4 steps? (Korean page)</span>
+          <span class="sb-ttl">Quick Reservation · Prepayment</span>
+          <span class="sb-desc">The one-page summary in Korean — prices, account number and ZeroPay QR at a glance</span>
+          <span class="sb-go">Go now →</span>
+        </a>
+        <p class="ph-lead">
+          I Ching Tarot (Korean Tarot) is the reading for visitors at Hyuhyujae in the Jeonju Hanok
+          Village — Saturdays and Sundays, 15:00–19:00. Choose I Ching Tarot first, or one of the
+          other consultations below; pick a date and time on the calendar, enter your details, pay,
+          and send the form. Your booking is confirmed as soon as payment arrives.
+        </p>
+        <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>Your booking is confirmed as soon as payment arrives.<small>Sending the form without payment does not reserve your spot. We will contact you if anything needs to be added.</small></p>
+        <ul class="rsv-notes">
+          <li><b>4 steps</b><span>Menu → Date → Your Info → Payment, done in 3 minutes.</span></li>
+          <li><b>Prepayment</b><span>Bank transfer or ZeroPay QR.</span></li>
+          <li><b>Refund</b><span>Cancel within 24 hours of applying for a full refund.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsv">
+    <div class="wrap">
+      <div class="rsv-shell" id="rsvShell">
+
+        <ol class="steps" id="steps">
+          <li data-s="1" class="on">
+            <button type="button" data-go="1" aria-current="step">
+              <span class="n">1</span><span class="t">Menu</span>
+            </button>
+          </li>
+          <li data-s="2">
+            <button type="button" data-go="2">
+              <span class="n">2</span><span class="t">Date · Time</span>
+            </button>
+          </li>
+          <li data-s="3">
+            <button type="button" data-go="3">
+              <span class="n">3</span><span class="t">Your Info</span>
+            </button>
+          </li>
+          <li data-s="4">
+            <button type="button" data-go="4">
+              <span class="n">4</span><span class="t" id="step4Tab">Payment · Submit</span>
+            </button>
+          </li>
+        </ol>
+
+        <!-- ========== 1단계 ========== -->
+        <section class="panel" data-step="1" aria-label="Step 1 — Menu">
+          <div class="blk">
+            <p class="k">Step 1</p>
+            <h2 class="h2">Choose a consultation or class</h2>
+            <p class="hint">I Ching Tarot comes first — the reading for visitors at Hyuhyujae. Choose one of the five, then select a service below.</p>
+
+            <p class="cxl-link">
+              <span class="tx">Already booked and want to cancel or request a refund?</span>
+              <a class="btn btn-ghost btn-sm" href="../cancel.html">Cancel · Refund Request (Korean page)</a>
+            </p>
+
+            <div class="cat-grid" role="radiogroup" aria-label="Consultation type">
+              <label class="cat" data-cat="hyu">
+                <input type="radio" name="cat" value="hyu">
+                <span class="no">1</span>
+                <span class="nm">I Ching Tarot · Hyuhyujae</span>
+                <span class="ds">Korean Tarot at Hyuhyujae, Jeonju Hanok Village · Sat–Sun 15:00–19:00 · 30 min 40,000 KRW / 60 min 80,000 KRW</span>
+              </label>
+              <label class="cat" data-cat="phone">
+                <input type="radio" name="cat" value="phone">
+                <span class="no">2</span>
+                <span class="nm">Phone Consultation</span>
+                <span class="ds">1:1 phone consultation · Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00</span>
+              </label>
+              <label class="cat" data-cat="email">
+                <input type="radio" name="cat" value="email">
+                <span class="no">3</span>
+                <span class="nm">Email Consultation</span>
+                <span class="ds">Available 365 days · Written report sent by email</span>
+              </label>
+              <label class="cat" data-cat="visit">
+                <input type="radio" name="cat" value="visit">
+                <span class="no">4</span>
+                <span class="nm">In-Center Consultation (Main Center)</span>
+                <span class="ds">Main center (Gonjisan) · From March 1, 2027</span>
+              </label>
+              <label class="cat" data-cat="class">
+                <input type="radio" name="cat" value="class">
+                <span class="no">5</span>
+                <span class="nm">Class Enrollment Consultation</span>
+                <span class="ds">Free consultation, then enroll</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="blk" id="prodWrap" hidden>
+            <div class="slot-head">
+              <p class="k">Select a Service</p>
+            </div>
+            <p class="hint" id="prodHint">Choose one. The price appears as soon as you select.</p>
+            <div class="prod-grid" id="prodGrid" role="radiogroup" aria-label="Service"></div>
+            <p class="prod-note" id="prodNote" hidden></p>
+          </div>
+
+          <div class="price-bar" id="priceBar" hidden>
+            <span class="lb2" id="priceLabel">Selected service</span>
+            <span class="amt" id="priceAmt">—</span>
+          </div>
+
+          <p class="err" id="err1" hidden></p>
+
+          <div class="rsv-nav">
+            <span class="grow"></span>
+            <button type="button" class="btn btn-solid next" data-next="1">Next</button>
+          </div>
+        </section>
+
+        <!-- ========== 2단계 ========== -->
+        <section class="panel" data-step="2" hidden aria-label="Step 2 — Date and time">
+          <div class="blk">
+            <p class="k">Step 2</p>
+            <h2 class="h2" id="calHead">Choose a date and time</h2>
+            <p class="hint" id="calSub">The calendar opens to match your consultation.</p>
+
+            <div class="cal-duo">
+              <div class="cal-card" id="calCardA">
+                <div class="cal-card-head">
+                  <p class="cal-ttl">General Consultation Calendar</p>
+                </div>
+                <p class="cal-sub">I Ching Tarot · Phone · Email · Main Center</p>
+                <div class="cal-top">
+                  <button type="button" class="cal-mv" id="calPrevA" aria-label="General consultation calendar — previous month">‹</button>
+                  <p class="ttl" id="calTitleA" aria-live="polite">Booking Calendar</p>
+                  <button type="button" class="cal-mv" id="calNextA" aria-label="General consultation calendar — next month">›</button>
+                </div>
+                <div class="cal-dow" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal-grid" id="calGridA"></div>
+                <p class="cal-closure" id="calClosureA" hidden></p>
+                <p class="cal-email" id="emailNoteA" hidden>Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.</p>
+                <div class="slot-box" id="timeWrapA" hidden>
+                  <div class="slot-head">
+                    <p class="k">Time</p>
+                    <span class="hint" id="timeHintA"></span>
+                  </div>
+                  <div class="time-grid" id="timeGridA" role="radiogroup" aria-label="General consultation time"></div>
+                  <p class="time-tip" id="timeTipA"></p>
+                </div>
+              </div>
+
+              <div class="cal-card" id="calCardB">
+                <div class="cal-card-head">
+                  <p class="cal-ttl">Class Visit Consultation</p>
+                </div>
+                <p class="cal-sub" id="calSubB">Dec 28–Jan 31 · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00</p>
+                <div class="cal-months" id="calMonthsB"></div>
+                <div class="slot-box" id="timeWrapB" hidden>
+                  <div class="slot-head">
+                    <p class="k">Time</p>
+                    <span class="hint" id="timeHintB"></span>
+                  </div>
+                  <div class="time-grid" id="timeGridB" role="radiogroup" aria-label="Class consultation time"></div>
+                  <p class="time-tip" id="timeTipB"></p>
+                </div>
+              </div>
+            </div>
+
+            <p class="cal-legend">
+              <span><i style="background:#00687E"></i>Selected day</span>
+              <span><i style="background:#EAE1D1"></i>Unavailable</span>
+            </p>
+
+            <p class="err" id="err2" hidden></p>
+          </div>
+
+          <div class="rsv-nav">
+            <button type="button" class="btn btn-ghost" data-prev="2">Back</button>
+            <button type="button" class="btn btn-solid next" data-next="2">Next</button>
+          </div>
+        </section>
+
+        <!-- ========== 3단계 ========== -->
+        <section class="panel" data-step="3" hidden aria-label="Step 3 — Your details">
+          <div class="blk">
+            <p class="k">Step 3</p>
+            <h2 class="h2">Enter your details</h2>
+            <p class="hint">We only ask for what your consultation needs. Your details are used solely for the consultation and are destroyed when it ends.</p>
+
+            <div class="form-grid">
+              <label class="fm">
+                <span class="lb">Name <span class="req">*</span><span class="opt">Pen name is fine</span></span>
+                <input type="text" id="fName" autocomplete="name" placeholder="e.g. Duru" enterkeyhint="next">
+              </label>
+
+              <label class="fm">
+                <span class="lb">Phone <span class="req">*</span></span>
+                <input type="tel" id="fTel" inputmode="tel" autocomplete="tel" placeholder="+82 10-0000-0000">
+              </label>
+
+              <label class="fm hide-box" id="ageBox" hidden>
+                <span class="lb">Age <span class="req">*</span></span>
+                <input type="text" id="fAge" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 35" enterkeyhint="next">
+              </label>
+
+              <div class="fm wide hide-box" id="birthBox">
+                <span class="lb" id="birthLb">Date of birth · Birth time · Gender <span class="req">*</span></span>
+                <div class="bd-row">
+                  <select id="fCal" aria-label="Solar or lunar calendar">
+                    <option value="양력">Solar</option>
+                    <option value="음력">Lunar</option>
+                    <option value="음력(윤달)">Lunar (leap month)</option>
+                  </select>
+                  <input type="date" id="fBd" aria-label="Date of birth" min="1900-01-01" max="2026-12-31">
+                  <input type="text" id="fBtime" class="btime-input" placeholder="e.g. 14:25 · leave blank if unknown" aria-label="Birth time" enterkeyhint="next">
+                </div>
+                <div class="sex-row" role="radiogroup" aria-label="Gender">
+                  <label class="sex"><input type="radio" name="sex" value="남"><span>Male</span></label>
+                  <label class="sex"><input type="radio" name="sex" value="여"><span>Female</span></label>
+                </div>
+                <p class="hint bd-hint" style="margin-top:8px">Leave your birth time blank if you do not know it. A Saju reading is still possible without the hour, though the analysis may be less detailed.</p>
+              </div>
+
+              <label class="fm wide" id="emailBox">
+                <span class="lb">Reply email <span class="req" id="emailReq" hidden>*</span><span class="opt" id="emailOpt">Optional</span></span>
+                <input type="email" id="fEmail" inputmode="email" autocomplete="email" placeholder="example@email.com">
+              </label>
+
+              <div class="fm wide hide-box" id="receiptBox">
+                <span class="lb">Cash receipt <span class="opt">Optional</span></span>
+                <div class="sex-row yn" role="radiogroup" aria-label="Cash receipt — yes or no">
+                  <label class="sex"><input type="radio" name="receipt" value="아니오" checked><span>No</span></label>
+                  <label class="sex"><input type="radio" name="receipt" value="예"><span>Yes (issued to the phone number above)</span></label>
+                </div>
+                <div class="receipt-tel-box hide-box" id="receiptTelBox" hidden>
+                  <label class="lb" for="fReceiptTel">Phone number for the cash receipt <span class="req">*</span></label>
+                  <input type="tel" id="fReceiptTel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-label="Phone number for the cash receipt">
+                  <p class="hint" style="margin-top:8px">If it is the same as your phone number, leave it as is. To use another number, edit this field.</p>
+                </div>
+              </div>
+
+              <label class="fm wide">
+                <span class="lb">Question <span class="req" id="qReq">*</span></span>
+                <span class="q-guide" id="qGuide" hidden></span>
+                <textarea id="fQ" maxlength="5000" placeholder="Please describe your current situation and background in detail."></textarea>
+              </label>
+            </div>
+
+            <div class="agree">
+              <label>
+                <input type="checkbox" id="fAgree">
+                <span>I agree to the collection and use of my personal information. <a href="../privacy.html" target="_blank" rel="noopener">Privacy Policy (Korean)</a></span>
+              </label>
+              <p class="sub" id="agreeSub">Collected: name, phone, date of birth, birth time, gender, email, question; phone number for a cash receipt if requested / Purpose: booking and conducting consultations, sending reports, issuing cash receipts / Retention: destroyed after the consultation ends (or as long as required by law)</p>
+            </div>
+
+            <p class="err" id="err3" hidden></p>
+          </div>
+
+          <div class="rsv-nav">
+            <button type="button" class="btn btn-ghost" data-prev="3">Back</button>
+            <button type="button" class="btn btn-solid next" data-next="3" id="step3Next">Proceed to Payment</button>
+          </div>
+        </section>
+
+        <!-- ========== 4단계 ========== -->
+        <section class="panel" data-step="4" hidden aria-label="Step 4 — Payment and submission">
+          <div class="blk">
+            <p class="k">Step 4</p>
+            <h2 class="h2" id="step4Head">Review your booking and complete payment</h2>
+            <p class="hint">Your request will be submitted as shown below. If anything is wrong, press ‘Back’ to edit it.</p>
+
+            <div class="sum" style="margin-top:16px">
+              <p class="cap">Booking Summary</p>
+              <dl id="sumList"></dl>
+            </div>
+          </div>
+
+          <div class="blk" id="classFreeNote" hidden>
+            <p class="k">Class Consultation Info</p>
+            <p class="pay-note" style="margin-top:10px"><b>Class visit consultations are free.</b> If you need to change the date or cannot make it, please let us know in advance via KakaoTalk Channel or 010-3707-2331.</p>
+          </div>
+
+          <div class="blk terms-gate" id="termsGate" aria-label="Agreement to the Terms of Service and Cancellation &amp; Refund Policy">
+            <div id="termsIntro">
+              <p class="k">Terms Agreement</p>
+              <h3 class="h2" style="font-size:16.5px">Please review the Terms of Service and Cancellation &amp; Refund Policy before paying</h3>
+              <p class="terms-sub">Review and agree below to reveal the payment details and the ‘Submit Reservation’ button.</p>
+            </div>
+
+            <div id="termsRules">
+              <div class="rf" id="refundBlk">
+                <p class="cap">Cancellation &amp; Refund Policy</p>
+                <ol>
+                  <li>Cancellation within <b>24 hours</b> of application — full refund (100%)</li>
+                  <li>More than 24 hours after application, up to <b>72 hours before</b> the consultation — <b>20% refunded</b> after an 80% deduction</li>
+                  <li><b>72 hours before the consultation through the day of · No-show</b> — no refund (0%)</li>
+                </ol>
+                <p class="tail due">Refunds are sent to the payer’s own account within one week after the request is confirmed.</p>
+                <p class="tail">The same policy applies to phone, email, and in-person consultations. For cancellation or a refund, <a href="../cancel.html">Cancel · Refund Request (Korean page)</a> or let us know via KakaoTalk Channel or 010-3707-2331.</p>
+              </div>
+              <p class="terms-link"><a href="../terms.html" target="_blank" rel="noopener">View full Terms of Service (Korean, new window) ↗</a></p>
+            </div>
+
+            <div class="agree terms-agree" id="termsAgreeRow">
+              <label>
+                <input type="checkbox" id="termsAgree">
+                <span>I have reviewed and agree to the Terms of Service and Cancellation &amp; Refund Policy above.</span>
+              </label>
+            </div>
+
+            <p class="terms-done" id="termsDone" tabindex="-1" hidden>
+              <span class="chk" aria-hidden="true">✓</span>
+              <span>You have agreed to the Terms of Service and Cancellation &amp; Refund Policy.</span>
+              <button type="button" class="terms-toggle" id="termsToggle" aria-expanded="false" aria-controls="termsRules">View again</button>
+            </p>
+          </div>
+
+          <div id="payGateContent" hidden>
+          <div class="blk" id="payBlk">
+            <p class="k">Payment</p>
+            <h3 class="h2" style="font-size:16.5px">Choose whichever of the two methods is easier for you</h3>
+            <p class="rsv-strong pay-confirm"><span class="dot2" aria-hidden="true"></span>Your booking is confirmed as soon as payment arrives.<small>With bank transfer or ZeroPay QR, you do not need to wait for a separate confirmation message.</small></p>
+            <p class="pay-exact" id="payExactNote" role="note"><span class="mark" aria-hidden="true">!</span><span>Your booking will not be confirmed if the transferred amount differs from the amount shown.</span></p>
+            <div class="pay-grid">
+              <div class="pay">
+                <div class="ph"><span class="no">1</span><span class="tt">Bank Transfer</span></div>
+                <p class="acct" id="acctNo">NH Bank 352-2351-5222-93</p>
+                <p class="owner">Account holder: Moon Jong-nam</p>
+                <p class="pay-amt">Amount to pay <b id="payAmt">—</b></p>
+                <button type="button" class="copy-btn" id="copyAcct">
+                  <svg width="14" height="14" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"></path></svg>
+                  Copy account number
+                </button>
+                <p class="tx">When transferring, please make the <b>sender name</b> the same as the applicant’s name. If it differs, please tell us via KakaoTalk Channel.</p>
+                <a class="pay-kakao-link" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">Open KakaoTalk Channel →</a>
+              </div>
+
+              <div class="pay">
+                <div class="ph"><span class="no">2</span><span class="tt">ZeroPay QR Payment</span></div>
+                <div class="qr">
+                  <img src="../assets/zeropay-qr.png" alt="ZeroPay payment QR code for Munjin Gangwon" width="965" height="1210" loading="lazy">
+                </div>
+                <p class="qr-cap">
+                  On a computer, scan this screen with the ZeroPay app on your phone<br>
+                  On a phone, long-press the image to save it, then load it in the ZeroPay app to scan
+                </p>
+              </div>
+            </div>
+
+            <p class="pay-note"><b>Cash receipt available</b> — To request one, choose ‘Yes’ under ‘Cash receipt’ in your details. If you remember after submitting the form, you can also contact us separately (KakaoTalk Channel or SMS).</p>
+          </div>
+
+          <div class="send">
+            <p class="k">Submit Application</p>
+            <h3 class="h2" style="font-size:16.5px">Send your reservation request</h3>
+            <p class="hint">Press <b>Submit Reservation</b> below and your request is sent directly to Munjin Gangwon.</p>
+
+            <div class="send-primary" id="sendPrimary">
+              <button type="button" class="btn btn-brand" id="sendBtn">Submit Reservation</button>
+            </div>
+
+            <div class="send-ok" id="sendOk" role="status" hidden>
+              <span class="ic" aria-hidden="true">✓</span>
+              <p class="ok-msg" id="okMsg"><b>Your reservation request has been received!</b> Once your payment is confirmed, we will send your booking confirmation by email, SMS, or KakaoTalk.</p>
+            </div>
+
+            <div class="send-fail" id="sendFail" role="alert" hidden>
+              <p class="ttl">Automatic submission failed.</p>
+              <p class="tx">Please press <b>Submit Reservation</b> again in a moment, or send your request by one of the methods below.</p>
+              <div class="send-btns">
+                <a class="btn btn-brand btn-sm" id="mailBtn" href="mailto:menes9237827@gmail.com">Send via Email App</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyAll">Copy Details</button>
+              </div>
+              <p class="send-tip">
+                <b>KakaoTalk Channel</b> <a href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">pf.kakao.com/_pguvX</a> ·
+                <b>SMS</b> <a href="sms:01037072331" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:2px">010-3707-2331</a>
+              </p>
+            </div>
+          </div>
+          </div><!-- /#payGateContent -->
+
+          <p class="err" id="err4" hidden></p>
+
+          <div class="rsv-nav">
+            <button type="button" class="btn btn-ghost" data-prev="4">Back</button>
+            <a class="btn btn-ghost" href="./">Home</a>
+          </div>
+        </section>
+
+        <noscript><p class="hint" style="margin-top:18px">This booking form needs JavaScript. If you cannot turn it on, please call +82 10-3707-2331 or reach us on KakaoTalk Channel at pf.kakao.com/_pguvX.</p></noscript>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="../assets/flag-sm.png" alt="Munjin Gangwon flag" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="Footer menu">
+        <a href="./">Home</a>
+        <a href="./#readings">Readings &amp; classes</a>
+        <a href="reserve.html" aria-current="page">Reservation · Prepayment</a>
+        <a href="../simple-reserve.html" hreflang="ko" lang="ko">Quick Reservation (Korean)</a>
+        <a href="../cancel.html" hreflang="ko" lang="ko">Cancellation · Refund (Korean)</a>
+        <a href="./#about">About</a>
+        <a href="./#reviews">Reviews</a>
+        <a href="./#visit">Visit</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>Business</b>Munjin Gangwon</p>
+      <p><b>Registration</b>528-09-03342</p>
+      <p><b>Address</b>7-30 Gonjisan 3-gil, Wansan-gu, Jeonju-si, Jeollabuk-do, Republic of Korea</p>
+      <p><b>Phone</b><a href="tel:+821037072331">+82 10-3707-2331</a></p>
+      <p><b>Email</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>KakaoTalk</b><a href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p><b>Hours</b>Phone: weekdays 16:00–18:00 · Sat–Sun 15:00–19:00, Korea time (open year-round)</p>
+      <p class="biz-ch"><b>Channels</b><a href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">KakaoTalk</a> · <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener">Naver Blog</a> · <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@%EB%AF%B8%EB%9E%98%EC%82%AC%EC%A3%BC" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener">Daangn</a></p>
+    </div>
+
+    <nav class="footer-legal" aria-label="Terms and business information">
+      <a href="../terms.html" hreflang="ko" lang="ko">Terms of Service (Korean)</a>
+      <a class="privacy" href="../privacy.html" hreflang="ko" lang="ko">Privacy Policy (Korean)</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">Business information (FTC)</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · Munjin Gangwon. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var WD = ['일','월','화','수','목','금','토'];
+  var WD_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  /* ---------- 언어 (한국어 / EN) ---------- */
+  var LANG = 'en';          /* 영문 전용 페이지 */
+  function isEn(){ return LANG === 'en'; }
+  function T(ko, en){ return LANG === 'en' ? en : ko; }
+
+  /* ---------- 상품 ---------- */
+  var PRODUCTS = [
+    {id:'tarot-ex30',nm:'I Ching Tarot · 30 min', ds:'English · Chinese · Japanese · Hyuhyujae', en:'I Ching Tarot · 30 min', enDs:'English · Chinese · Japanese · Hyuhyujae', price:40000, cats:['hyu']},
+    {id:'tarot-ex60',nm:'I Ching Tarot · 60 min', ds:'English · Chinese · Japanese · Hyuhyujae', en:'I Ching Tarot · 60 min', enDs:'English · Chinese · Japanese · Hyuhyujae', price:80000, cats:['hyu']},
+    {id:'tarot-in30',nm:'I Ching Tarot · 30 min (in Korean)', ds:'In Korean · Hyuhyujae', en:'I Ching Tarot · 30 min (in Korean)', enDs:'In Korean · Hyuhyujae', price:30000, cats:['hyu']},
+    {id:'tarot-in60',nm:'I Ching Tarot · 60 min (in Korean)', ds:'In Korean · Hyuhyujae', en:'I Ching Tarot · 60 min (in Korean)', enDs:'In Korean · Hyuhyujae', price:60000, cats:['hyu']},
+    {id:'saju',      nm:'Saju Consultation',        ds:'Your temperament and current situation through your Four Pillars', en:'Saju Consultation', enDs:'Your temperament and current situation through your Four Pillars', price:100000, cats:['phone','email','visit','hyu']},
+    {id:'gunghap',   nm:'In-Depth Compatibility',   ds:'Four-stage in-depth analysis',            en:'In-Depth Compatibility', enDs:'Four-stage in-depth analysis', price:200000, cats:['phone','email'], unit:'2 people', unitEn:'2 people'},
+    {id:'taegil1',   nm:'Auspicious Date Selection',ds:'Avoid inauspicious days and choose a fortunate date', en:'Auspicious Date Selection', enDs:'Avoid inauspicious days and choose a fortunate date', price:200000, cats:['phone','email'], unit:'1 person', unitEn:'1 person'},
+    {id:'taegil2',   nm:'Auspicious Date Selection',ds:'Analyze how the two relate, then choose an auspicious date', en:'Auspicious Date Selection', enDs:'Analyze how the two relate, then choose an auspicious date', price:300000, cats:['phone','email'], unit:'2 people', unitEn:'2 people'},
+    {id:'onepick',   nm:'One-Cut I Ching Reading',  ds:'Card sent via KakaoTalk or SMS',      en:'One-Cut I Ching Reading', enDs:'Card sent via KakaoTalk or SMS', price:15000,  cats:['phone','email']},
+    {id:'juyeok',    nm:'I Ching Divination',       ds:'Asking the will of Heaven',      en:'I Ching Divination', enDs:'Asking the will of Heaven', price:100000, cats:['phone','email','visit']},
+    {id:'career',    nm:'Child’s Career & Aptitude',ds:'Your child’s temperament and strengths',        en:'Child’s Career & Aptitude', enDs:'Your child’s temperament and strengths', price:100000, cats:['phone','email','visit']},
+    {id:'gammyeong', nm:'Name Analysis (Gammyeong)',ds:'Balance and harmony of a name',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['phone','email']},
+    {id:'jakmyeong', nm:'Naming · Name Change',     ds:'A great person deserves a great name',      en:'Naming · Name Change', enDs:'A great person deserves a great name', price:500000, cats:['phone','email']},
+    {id:'chulsan',   nm:'Birth Date Selection',     ds:'A fortunate chart in harmony with Heaven',  en:'Birth Date Selection', enDs:'A fortunate chart in harmony with Heaven', price:1000000,cats:['phone','email']},
+    {id:'cls-juyeok',  nm:'I Ching Divination Class',   ds:'Free consultation · Decide after', en:'I Ching Divination Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-tarot',   nm:'I Ching Tarot Class',        ds:'Free consultation · Decide after', en:'I Ching Tarot Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-myeongri',nm:'Myeongri Class',             ds:'Free consultation · Decide after', en:'Myeongri Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-saseo',   nm:'Four Books & Three Classics Class', ds:'Free consultation · Decide after', en:'Four Books & Three Classics Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-hanmun',  nm:'Classical Chinese Class',    ds:'Free consultation · Decide after', en:'Classical Chinese Class', enDs:'Free consultation · Decide after', price:0, cats:['class']},
+    {id:'cls-wonmun',  nm:'I Ching Original Text Class',ds:'Free consultation · Decide after', en:'I Ching Original Text Class', enDs:'Free consultation · Decide after', price:0, cats:['class']}
+  ];
+
+  var CATS = {
+    hyu:  {no:1, nm:'I Ching Tarot · Hyuhyujae', en:'I Ching Tarot · Hyuhyujae'},
+    phone:{no:2, nm:'Phone Consultation', en:'Phone Consultation'},
+    email:{no:3, nm:'Email Consultation', en:'Email Consultation'},
+    visit:{no:4, nm:'In-Center Consultation (Main Center)', en:'In-Center Consultation (Main Center)'},
+    'class':{no:5, nm:'Class Enrollment Consultation', en:'Class Enrollment Consultation'}
+  };
+
+  /* 1·2번 일반 상담(전화·이메일)은 고정 하한선 없이 오늘(한국시간) + 14일부터 열린다 */
+  var HYU_START  = new Date(2026,11,20); /* 4번 휴휴재 — 2026년 12월 20일(일) 이후 토·일 */
+  var VISIT_START= new Date(2027,2,1);   /* 3번 본원 — 2027년 3월 1일 이후 */
+  var CLASS_START= new Date(2026,11,28); /* 수강 · 강의 방문 상담 — 2026년 12월 28일(월)부터 */
+  var CLASS_END  = new Date(2027,0,31);  /* 수강 · 강의 방문 상담 — 2027년 1월 31일(일)까지 */
+
+  /* 2027년 2월 문진강원 휴무 — 2월 1일(월) ~ 12일(금) 선택 불가, 2월 13일(토)부터 오픈 */
+  var CLOSED_FROM = new Date(2027,1,1);
+  var CLOSED_TO   = new Date(2027,1,12);
+  function isClosedDate(d){ return d >= CLOSED_FROM && d <= CLOSED_TO; }
+
+  /* ---------- 상태 ---------- */
+  var S = {
+    cat:null, prod:null, date:null, time:null,
+    name:'', tel:'', cal:'양력', bd:'', btime:'', age:'', sex:'', email:'', q:'', agree:false,
+    receipt:'아니오', receiptTel:'', lastReceiptAuto:'',
+    termsAgree:false, termsReview:false,
+    view:{y:0,m:0}
+  };
+
+  /* ---------- 도우미 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function parseYmd(s){ var p=String(s).split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  /* 오늘 날짜 — 기기 시간대와 관계없이 한국시간(UTC+9) 기준 날짜로 셈 */
+  function today(){
+    var k=new Date(Date.now()+9*60*60*1000);
+    return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
+  function won(n){ return n===0 ? T('무료','Free') : n.toLocaleString(isEn()?'en-US':'ko-KR') + T('원',' KRW'); }
+  function productById(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
+  function prodTitle(p){
+    if(!p) return '';
+    if(isEn()) return p.en + (p.unit ? ' ('+(p.unitEn||p.unit)+')' : '');
+    return p.nm + (p.unit ? ' ('+p.unit+')' : '');
+  }
+  function catNm(c){ return isEn() ? CATS[c].en : CATS[c].nm; }
+  function isTarotId(id){ return !!id && id.indexOf('tarot-') === 0; }
+  function isForeignTarotId(id){ return id === 'tarot-ex30' || id === 'tarot-ex60'; }
+  function isTarot(){ return isTarotId(S.prod); }
+  function dateLabel(s){
+    if(!s) return '';
+    var d=parseYmd(s);
+    if(isEn()) return WD_EN[d.getDay()]+', '+MON_EN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+    return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';
+  }
+
+  /* 최소 선택일 — 1·2번은 오늘+14일, 3번 본원·4번 휴휴재는 각 시작일 */
+  function minDate(cat){
+    if(cat==='visit') return new Date(VISIT_START.getTime());
+    if(cat==='hyu')   return new Date(HYU_START.getTime());
+    return addDays(today(),14);
+  }
+  function maxDate(){ var t=today(); return new Date(t.getFullYear()+1, t.getMonth(), t.getDate()); }
+  function maxDateFor(which){ return which==='B' ? classRange().max : maxDate(); }
+
+  function dayDisabled(d, cat){
+    if(!cat) return true;
+    if(d<today()) return true;
+    if(isClosedDate(d)) return true;   /* 2027년 2월 1일~12일 휴무 */
+    if(d<minDate(cat) || d>maxDate()) return true;
+    var w=d.getDay();
+    if(cat==='hyu')   return !(w===0 || w===6);     /* 휴휴재는 토·일만 */
+    if(cat==='visit') return (w===0 || w===6);       /* 본원 방문은 평일만 */
+    return false;
+  }
+
+  function slotsFor(dateStr){
+    var w = parseYmd(dateStr).getDay();
+    return (w===0 || w===6) ? ['15:00','16:00','17:00','18:00','19:00'] : ['16:00','17:00','18:00'];
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastEl=$('toast'), toastT=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('on');
+    if(toastT) clearTimeout(toastT);
+    toastT=setTimeout(function(){ toastEl.classList.remove('on'); }, 2600);
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : T('복사하지 못했습니다. 길게 눌러 직접 복사해 주십시오.','Could not copy. Please long-press and copy manually.'));
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }).catch(fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- 진행바 ---------- */
+  var stepLis = document.querySelectorAll('#steps li');
+  function markStep(n){
+    for(var i=0;i<stepLis.length;i++){
+      var s=+stepLis[i].getAttribute('data-s');
+      stepLis[i].classList.toggle('on', s===n);
+      stepLis[i].classList.toggle('done', s<n);
+      var b=stepLis[i].querySelector('button');
+      if(s===n){ b.setAttribute('aria-current','step'); } else { b.removeAttribute('aria-current'); }
+    }
+  }
+
+  var panels = document.querySelectorAll('.panel');
+  var shell = $('rsvShell');
+  var currentStep = 1;
+  function stepName(n){
+    if(n===1) return T('메뉴판','Menu');
+    if(n===2) return T('달력 · 시간','Date · Time');
+    if(n===3) return T('신청자 정보','Your Info');
+    return S.cat==='class' ? T('접수','Submit') : T('결제 · 접수','Payment · Submit');
+  }
+  function updateLoc(){
+    var path=$('locPath'), lb=$('locLb');
+    if(lb) lb.textContent = T('현재 위치','You are here');
+    if(!path) return;
+    var parts=[];
+    parts.push(stepName(currentStep));
+    if(S.cat) parts.push(CATS[S.cat].no+'. '+catNm(S.cat));
+    if(S.prod) parts.push(prodTitle(productById(S.prod)));
+    var html='';
+    for(var i=0;i<parts.length;i++){
+      if(i) html+='<span class="loc-sep" aria-hidden="true">›</span>';
+      html+='<span'+(i===0?' class="loc-now"':'')+'>'+escapeHtml(parts[i])+'</span>';
+    }
+    path.innerHTML = T('예약 · 선결제','Reservation · Prepayment') + '<span class="loc-sep" aria-hidden="true">›</span>' + html;
+  }
+  function goStep(n){
+    for(var i=0;i<panels.length;i++){
+      panels[i].hidden = (+panels[i].getAttribute('data-step') !== n);
+    }
+    markStep(n);
+    currentStep = n;
+    if(n===2){ prepCalendar(); }
+    if(n===4){ renderSummary(); syncTermsGate(); syncSendState(); }
+    if(n===3){ readForm(); syncReceipt(); syncBirth(); syncEmailReq(); syncQGuide(); }
+    updateLoc();
+    try{ shell.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ shell.scrollIntoView(); }
+  }
+
+  /* ---------- 1단계 ---------- */
+  var prodWrap=$('prodWrap'), prodGrid=$('prodGrid'), prodNote=$('prodNote');
+  var priceBar=$('priceBar'), priceLabel=$('priceLabel'), priceAmt=$('priceAmt');
+  var err1=$('err1');
+
+  var catInputs = document.querySelectorAll('input[name="cat"]');
+  for(var ci=0; ci<catInputs.length; ci++){
+    catInputs[ci].addEventListener('change', function(){
+      S.cat = this.value;
+      S.prod=null; S.date=null; S.time=null;
+      CAL.A.view={y:0,m:0}; CAL.B.view={y:0,m:0};
+      var labels=document.querySelectorAll('.cat');
+      for(var i=0;i<labels.length;i++){
+        labels[i].classList.toggle('on', labels[i].getAttribute('data-cat')===S.cat);
+      }
+      renderProducts();
+      syncBirth(); syncEmailReq();
+      resetTerms(); syncTermsGate();
+      err1.hidden=true;
+      updateLoc();
+    });
+  }
+
+
+  function syncPriceBar(){
+    var p=productById(S.prod);
+    if(p && S.cat){
+      priceBar.hidden=false;
+      priceLabel.textContent = CATS[S.cat].no+'. '+catNm(S.cat)+' — '+prodTitle(p);
+      priceAmt.textContent = won(p.price);
+    } else { priceBar.hidden=true; }
+  }
+
+  function renderProducts(){
+    if(!S.cat){ prodWrap.hidden=true; priceBar.hidden=true; return; }
+    prodWrap.hidden=false;
+    var items = PRODUCTS.filter(function(p){ return p.cats.indexOf(S.cat)>=0; });
+    var html='';
+    for(var i=0;i<items.length;i++){
+      var p=items[i];
+      var on = (S.prod===p.id);
+      html += '<button type="button" class="prod'+(on?' on':'')+'" data-prod="'+p.id+'" role="radio" aria-checked="'+(on?'true':'false')+'">'+
+                '<span class="nm">'+prodTitle(p)+'</span>'+
+                '<span class="pr">'+won(p.price)+'</span>'+
+                '<span class="ds">'+(isEn()?p.enDs:p.ds)+'</span>'+
+              '</button>';
+    }
+    prodGrid.innerHTML=html;
+    var hp=$('prodHint');
+    if(hp) hp.textContent = T('하나만 골라 주십시오. 고르시면 금액이 바로 보입니다.','Choose one. The price appears as soon as you select.');
+
+    var note='';
+    if(S.cat==='hyu') note=T('','I Ching Tarot is held at Hyuhyujae in the Jeonju Hanok Village, Saturdays and Sundays 15:00–19:00. 30 min 40,000 KRW · 60 min 80,000 KRW (English · Chinese · Japanese); 30 min 30,000 KRW · 60 min 60,000 KRW in Korean. Saju is available on request.');
+    else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다. 수강 상담은 무료입니다.','Classes begin after a free enrollment consultation, where we decide on the course and schedule.');
+    else if(S.cat==='email') note=T('이메일 상담은 시간을 정하지 않고, 정하신 날까지 분석서를 보내 드립니다.','Email consultations have no set time; your written analysis is sent by the date you choose.');
+    else if(S.cat==='visit') note=T('본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.','In-center consultations open from March 1, 2027, on weekdays 16:00–18:00.');
+    prodNote.textContent=note;
+    prodNote.hidden = !note;
+    syncPriceBar();
+  }
+
+  prodGrid.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.prod') : null;
+    if(!btn) return;
+    var id=btn.getAttribute('data-prod');
+    var next = (S.prod===id) ? null : id;
+    if(next!==S.prod){ resetTerms(); }
+    S.prod = next;
+    var all=prodGrid.querySelectorAll('.prod');
+    for(var i=0;i<all.length;i++){
+      var on = all[i].getAttribute('data-prod')===S.prod;
+      all[i].classList.toggle('on', on);
+      all[i].setAttribute('aria-checked', on?'true':'false');
+    }
+    syncPriceBar();
+    syncQGuide();
+    syncBirth();
+    syncTermsGate();
+    updateLoc();
+    err1.hidden=true;
+  });
+
+  /* ---------- 2단계 : 달력 두 개 ---------- */
+  /* A = 일반 상담(전화·이메일·본원·휴휴재), B = 수강 · 강의 방문 상담 */
+  var CAL = {
+    A:{view:{y:0,m:0}},
+    B:{view:{y:0,m:0}}
+  };
+
+  var calHead=$('calHead'), calSub=$('calSub');
+  var err2=$('err2');
+
+  function baseMin(){
+    return addDays(today(),14);   /* 오늘(한국시간) + 14일 */
+  }
+  /* 수강 · 강의 달력 열림 구간 — 시작 max(2026-12-28, 오늘+10), 끝 max(2027-01-31, 시작+34) */
+  function classRange(){
+    var s=addDays(today(),10);
+    if(s<CLASS_START) s=new Date(CLASS_START.getTime());
+    var e=addDays(s,34);
+    if(e<CLASS_END) e=new Date(CLASS_END.getTime());
+    return {min:s, max:e};
+  }
+  function minDateFor(which){
+    if(which==='B') return classRange().min;
+    if(S.cat==='visit') return new Date(VISIT_START.getTime());
+    if(S.cat==='hyu')   return new Date(HYU_START.getTime());
+    return baseMin();
+  }
+  function isActive(which){
+    if(!S.cat) return false;
+    return which==='B' ? (S.cat==='class') : (S.cat!=='class');
+  }
+  function disabledFor(which, d){
+    if(!S.cat) return true;
+    if(!isActive(which)) return true;
+    if(d<today()) return true;
+    if(isClosedDate(d)) return true;                 /* 2027년 2월 1일~12일 문진강원 휴무 (한국어·영문 동일) */
+    if(d<minDateFor(which) || d>maxDateFor(which)) return true;
+    var w=d.getDay();
+    if(which==='B') return false;                    /* 수강·강의는 일주일 내내 */
+    if(S.cat==='hyu')   return !(w===0 || w===6);     /* 휴휴재는 토·일만 */
+    if(S.cat==='visit') return (w===0 || w===6);      /* 본원 방문은 평일만 */
+    return false;
+  }
+  function slotsFor(which, dateStr){
+    var w=parseYmd(dateStr).getDay();
+    var weekend=(w===0 || w===6);
+    if(which==='B') return weekend ? ['16:00','17:00','18:00','19:00'] : ['16:00','17:00','18:00'];
+    return weekend ? ['15:00','16:00','17:00','18:00','19:00'] : ['16:00','17:00','18:00'];
+  }
+
+  function prepCalendar(){
+    ['A','B'].forEach(function(which){
+      var md=minDateFor(which);
+      var v=CAL[which].view;
+      var reset = (!v.y);
+      if(!reset && new Date(v.y, v.m, 1) < new Date(md.getFullYear(), md.getMonth(), 1)) reset=true;
+      if(reset) CAL[which].view={y:md.getFullYear(), m:md.getMonth()};
+    });
+    setCalTexts();
+    renderCal('A'); renderCal('B');
+    renderTimes('A'); renderTimes('B');
+  }
+
+  function setCalTexts(){
+    var cat=S.cat;
+
+    if(cat==='email'){
+      calHead.textContent=T('언제 분석서를 받으시겠습니까','When would you like to receive your report?');
+      calSub.textContent=T('365일 연중 가능합니다. 접수 후 1주 이상 2주 안에 분석서를 발송해 드립니다.','Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.');
+    } else if(cat==='visit'){
+      calHead.textContent=T('방문하실 날짜와 시간을 고르십시오','Choose the date and time for your visit');
+      calSub.textContent=T('본원 방문 상담은 평일 16~18시에 엽니다.','In-center consultations are held on weekdays, 16:00–18:00.');
+    } else if(cat==='hyu'){
+      calHead.textContent=T('토요일·일요일과 시간을 고르십시오','Choose a Saturday or Sunday and a time');
+      calSub.textContent=T('','I Ching Tarot is held at Hyuhyujae, Jeonju Hanok Village — Saturdays and Sundays, 15:00–19:00.');
+    } else if(cat==='class'){
+      calHead.textContent=T('수강 · 강의 방문 상담 날짜와 시간을 고르십시오','Choose a date and time for your class consultation');
+      calSub.textContent=T('12월 28일부터 1월 31일까지, 평일 16~18시, 주말 16~19시에 상담합니다.','From December 28 to January 31 — weekdays 16:00–18:00, weekends 16:00–19:00.');
+    } else {
+      calHead.textContent=T('날짜와 시간을 고르십시오','Choose a date and time');
+      calSub.textContent=T('평일은 16~18시, 주말은 15~19시에 상담합니다.','We are available weekdays 16:00–18:00 and weekends 15:00–19:00.');
+    }
+
+    var subB=$('calSubB');
+    if(subB){
+      var bm=classRange().min, bx=classRange().max;
+      var range=(bm.getMonth()+1)+'/'+bm.getDate()+'~'+(bx.getMonth()+1)+'/'+bx.getDate();
+      subB.textContent = isEn()
+        ? range+' · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00'
+        : range+' · 월~일 · 평일 16~18시, 주말 16~19시';
+    }
+  }
+
+  function renderCal(which){
+    if(which==='B'){ renderCalB(); return; }
+    var box=$('calGridA');
+    if(!box) return;
+    var active=isActive('A');
+    var card=$('calCardA');
+    card.hidden = !active;
+
+    var v=CAL.A.view, y=v.y, m=v.m;
+    $('calTitleA').textContent = isEn() ? (MON_EN[m]+' '+y) : (y+'년 '+(m+1)+'월');
+
+    var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
+    var tStr=ymd(today());
+    var html='';
+    for(var i=0;i<startPad;i++) html+='<span class="pad" aria-hidden="true"></span>';
+    for(var d=1; d<=dim; d++){
+      var dt=new Date(y,m,d), ds=ymd(dt);
+      var dis=disabledFor('A', dt);
+      var cls='cal-day';
+      if(dt.getDay()===0) cls+=' sun';
+      if(dt.getDay()===6) cls+=' sat';
+      if(ds===tStr) cls+=' today';
+      if(active && S.date===ds) cls+=' on';
+      html+='<button type="button" class="'+cls+'" data-cal="A" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+    }
+    box.innerHTML=html;
+
+    var closeEl=$('calClosureA');
+    if(closeEl){
+      var showClose = (y===2027 && m===1);
+      closeEl.hidden = !showClose;
+      if(showClose) closeEl.textContent = T('문진강원 휴무 — 2027년 2월 1일(월)~12일(금)은 선택할 수 없습니다. 2월 13일(토)부터 예약할 수 있습니다.','Munjin Gangwon is closed February 1–12, 2027. Bookings are open from Saturday, February 13.');
+    }
+
+    var mn=minDateFor('A'), mx=maxDateFor('A');
+    $('calPrevA').disabled = !active || (y<mn.getFullYear()) || (y===mn.getFullYear() && m<=mn.getMonth());
+    $('calNextA').disabled = !active || (y>mx.getFullYear()) || (y===mx.getFullYear() && m>=mx.getMonth());
+  }
+
+  /* 수강 · 강의 달력 — 열림 구간의 두 달(12월·1월)을 한 화면에 위아래로 펼친다 */
+  function renderCalB(){
+    var card=$('calCardB'), wrap=$('calMonthsB');
+    if(!card || !wrap) return;
+    var active=isActive('B');
+    card.hidden = !active;
+
+    var r=classRange();
+    var tStr=ymd(today());
+    var y=r.min.getFullYear(), m=r.min.getMonth();
+    var eY=r.max.getFullYear(), eM=r.max.getMonth();
+    var html='', guard=0;
+    while((y<eY || (y===eY && m<=eM)) && guard<4){
+      html += calMonthHtml('B', y, m, active, tStr);
+      if(++m>11){ m=0; y++; }
+      guard++;
+    }
+    if(!html) html='<p class="cal-empty">지금은 열려 있는 수강 상담 날짜가 없습니다. 카카오톡 채널로 문의해 주십시오.</p>';
+    wrap.innerHTML=html;
+  }
+
+  function calMonthHtml(which, y, m, active, tStr){
+    var first=new Date(y,m,1), startPad=first.getDay(), dim=new Date(y,m+1,0).getDate();
+    var h='<div class="cal-month">';
+    h+='<p class="cal-month-ttl">'+(isEn() ? (MON_EN[m]+' '+y) : (y+'년 '+(m+1)+'월'))+'</p>';
+    if(isEn()){
+      h+='<div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>';
+    } else {
+      h+='<div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+    }
+    h+='<div class="cal-grid">';
+    for(var i=0;i<startPad;i++) h+='<span class="pad" aria-hidden="true"></span>';
+    for(var d=1; d<=dim; d++){
+      var dt=new Date(y,m,d), ds=ymd(dt);
+      var dis=disabledFor(which, dt);
+      var cls='cal-day';
+      if(dt.getDay()===0) cls+=' sun';
+      if(dt.getDay()===6) cls+=' sat';
+      if(ds===tStr) cls+=' today';
+      if(active && S.date===ds) cls+=' on';
+      h+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+    }
+    h+='</div></div>';
+    return h;
+  }
+
+  function pickDay(e){
+    var b = e.target.closest ? e.target.closest('.cal-day') : null;
+    if(!b || b.disabled) return;
+    var ds=b.getAttribute('data-date');
+    S.date = (S.date===ds) ? null : ds;
+    S.time = null;
+    renderCal('A'); renderCal('B');
+    renderTimes('A'); renderTimes('B');
+    err2.hidden=true;
+  }
+
+  $('calPrevA').addEventListener('click', function(){
+    var v=CAL.A.view; v.m--; if(v.m<0){v.m=11;v.y--;}
+    renderCal('A');
+  });
+  $('calNextA').addEventListener('click', function(){
+    var v=CAL.A.view; v.m++; if(v.m>11){v.m=0;v.y++;}
+    renderCal('A');
+  });
+  $('calGridA').addEventListener('click', pickDay);
+  $('calMonthsB').addEventListener('click', pickDay);
+
+  function renderTimes(which){
+    var gridEl=$('timeGrid'+which), tipEl=$('timeTip'+which), hintEl=$('timeHint'+which);
+    var wrap=$('timeWrap'+which);
+    var emailNote=which==='A' ? $('emailNoteA') : null;
+    if(emailNote) emailNote.hidden=true;
+
+    if(!isActive(which)){ wrap.hidden=true; return; }
+    if(!S.date){ wrap.hidden=true; return; }
+    if(which==='A' && S.cat==='email'){
+      wrap.hidden=true;
+      if(emailNote) emailNote.hidden=false;
+      return;
+    }
+    wrap.hidden=false;
+    var list=slotsFor(which, S.date);
+    var w=parseYmd(S.date).getDay();
+    var weekend=(w===0||w===6);
+    if(which==='B'){ hintEl.textContent = weekend ? T('주말 16~19시','Weekends 16:00–19:00') : T('평일 16~18시','Weekdays 16:00–18:00'); }
+    else { hintEl.textContent = weekend ? T('토·일 15~19시','Sat–Sun 15:00–19:00') : T('평일 16~18시','Weekdays 16:00–18:00'); }
+    tipEl.textContent = weekend ? T('주말 상담 시간은 15시부터 19시까지입니다.','Weekend consultation hours are 15:00–19:00.') : T('평일 상담 시간은 16시부터 18시까지입니다.','Weekday consultation hours are 16:00–18:00.');
+    if(which==='B') tipEl.textContent = weekend ? T('주말 수강 상담 시간은 16시부터 19시까지입니다.','Weekend class consultations are 16:00–19:00.') : T('평일 수강 상담 시간은 16시부터 18시까지입니다.','Weekday class consultations are 16:00–18:00.');
+
+    var html='';
+    for(var i=0;i<list.length;i++){
+      var on = (S.time===list[i]);
+      html+='<button type="button" class="time'+(on?' on':'')+'" data-time="'+list[i]+'" role="radio" aria-checked="'+(on?'true':'false')+'">'+list[i]+'</button>';
+    }
+    gridEl.innerHTML=html;
+  }
+
+  ['A','B'].forEach(function(which){
+    $('timeGrid'+which).addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.time') : null;
+      if(!b) return;
+      var t=b.getAttribute('data-time');
+      S.time = (S.time===t) ? null : t;
+      renderTimes('A'); renderTimes('B');
+      err2.hidden=true;
+    });
+  });
+
+  /* ---------- 3단계 : 신청자 정보 ---------- */
+  var birthBox=$('birthBox'), birthLb=$('birthLb'), ageBox=$('ageBox'), emailBox=$('emailBox');
+  var emailReq=$('emailReq'), emailOpt=$('emailOpt');
+  var qReq=$('qReq');
+  var err3=$('err3');
+  var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
+  var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
+  var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.';
+  var Q_S_ONEPICK='원컷주역점은 구체적인 질문과 함께 자신의 상황을 자세히 설명해 주시면 더 명확한 답변을 해드릴 수 있습니다.';
+  var Q_S_TAROT='주역타로는 구체적인 질문과 현재 처한 상황을 자세히 설명해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
+  var Q_S_GAMMYEONG='감명은 감명하시려는 이유를 구체적으로 말씀해 주세요.';
+  var Q_PH_DEFAULT_EN='Please describe your current situation and background in detail.';
+  var Q_PH_CLASS_EN='Please tell us what you would like to study and how much you have studied so far.';
+  var Q_S_SAJU_EN='For a Saju consultation, please share your specific questions, current situation, wishes, and future plans in detail — this helps us give you a more accurate reading.';
+  var Q_S_ONEPICK_EN='For a One-Cut I Ching reading, please ask a specific question and describe your situation in detail for a clearer answer.';
+  var Q_S_TAROT_EN='For I Ching Tarot, please describe your specific question and current situation in detail for a more accurate reading.';
+  var Q_S_GAMMYEONG_EN='For name analysis (Gammyeong), please explain in detail why you would like your name analyzed.';
+  var Q_SAJU_BASED={saju:1, career:1, gunghap:1, taegil1:1, taegil2:1, jakmyeong:1, chulsan:1};
+  function qGuideFor(prodId){
+    if(!prodId) return '';
+    if(prodId==='onepick') return T(Q_S_ONEPICK,Q_S_ONEPICK_EN);
+    if(prodId==='gammyeong') return T(Q_S_GAMMYEONG,Q_S_GAMMYEONG_EN);
+    if(prodId.indexOf('tarot-')===0) return T(Q_S_TAROT,Q_S_TAROT_EN);
+    if(Q_SAJU_BASED[prodId]) return T(Q_S_SAJU,Q_S_SAJU_EN);
+    return '';
+  }
+  function syncQGuide(){
+    var g=$('qGuide'), fQ=$('fQ');
+    if(!fQ) return;
+    var txt = (S.cat==='class') ? '' : qGuideFor(S.prod);
+    if(g){ g.textContent=txt; g.hidden=!txt; }
+    fQ.placeholder = (S.cat==='class') ? T(Q_PH_CLASS,Q_PH_CLASS_EN) : T(Q_PH_DEFAULT,Q_PH_DEFAULT_EN);
+  }
+  var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_DEFAULT_EN='Collected: name, phone, date of birth, birth time, gender, email, question; phone number for a cash receipt if requested / Purpose: booking and conducting consultations, sending reports, issuing cash receipts / Retention: destroyed after the consultation ends (or as long as required by law)';
+  var AGREE_SUB_TAROT='받는 항목 — 성함·연락처·나이·성별·질문 내용 / 쓰는 목적 — 상담 예약 접수와 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_TAROT_EN='Collected: name, phone, age, gender, question / Purpose: booking and conducting your consultation / Retention: destroyed after the consultation ends (or as long as required by law)';
+  var AGREE_SUB_CLASS='받는 항목 — 성함·연락처·이메일·질문 내용 / 쓰는 목적 — 수강 상담 접수와 방문 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_CLASS_EN='Collected: name, phone, email, question / Purpose: class consultation booking and visit / Retention: destroyed after the consultation ends (or as long as required by law)';
+
+  /* 3단계 — 주역 타로(내국인·외국인 모두)는 이름·전화번호·나이·성별·질문만 받는다 */
+  function syncBirth(){
+    var isClass = (S.cat==='class');
+    var tarot = isTarot() && !isClass;
+    birthBox.hidden = isClass;
+    birthBox.classList.toggle('hide-bd', tarot);
+    birthBox.classList.toggle('wide', !tarot);
+    if(birthLb){
+      birthLb.innerHTML = tarot
+        ? T('성별 <span class="req">*</span>','Gender <span class="req">*</span>')
+        : T('생년월일 · 태어난 시간 · 성별 <span class="req">*</span>','Date of birth · Birth time · Gender <span class="req">*</span>');
+    }
+    if(ageBox) ageBox.hidden = !tarot;
+    if(emailBox) emailBox.hidden = tarot;
+    qReq.style.display = isClass ? 'none' : '';
+    syncClassFlow();
+  }
+
+  /* 5번 수강 상담일 때는 무료 상담 흐름으로 3·4단계 문구와 칸을 바꿔 둔다 */
+  function syncClassFlow(){
+    var isClass = (S.cat==='class');
+    var tarot = isTarot() && !isClass;
+    syncQGuide();
+    var rb=$('receiptBox');
+    if(rb) rb.hidden = isClass || tarot;
+    var n3=$('step3Next');
+    if(n3) n3.textContent = isClass ? T('신청서 접수로','Submit Application') : T('결제 · 접수로','Proceed to Payment');
+    var tab=$('step4Tab');
+    if(tab) tab.textContent = isClass ? T('접수','Submit') : T('결제 · 접수','Payment · Submit');
+    var h4=$('step4Head');
+    if(h4) h4.textContent = isClass ? T('신청 내용을 확인해 주십시오','Review your details') : T('신청 내용을 확인하고 결제해 주십시오','Review your booking and complete payment');
+    var fn=$('classFreeNote');
+    if(fn) fn.hidden = !isClass;
+    var pb=$('payBlk');
+    if(pb) pb.hidden = isClass;
+    syncTermsGate();
+    var ok=$('okMsg');
+    if(ok) ok.innerHTML = isClass
+      ? T('<b>예약 신청서가 정상 접수되었습니다!</b> 내용을 확인한 뒤 이메일, 문자 또는 카카오톡으로 방문 일정을 확정해 드립니다.','<b>Your request has been received!</b> We will check the details and confirm your visit by email, SMS, or KakaoTalk.')
+      : T('<b>예약 신청서가 정상 접수되었습니다!</b> 입금이 확인되면 이메일, 문자 또는 카카오톡으로 예약 확정 안내를 드립니다.','<b>Your reservation request has been received!</b> Once your payment is confirmed, we will send your booking confirmation by email, SMS, or KakaoTalk.');
+    var ag=$('agreeSub');
+    if(ag) ag.textContent = isClass ? T(AGREE_SUB_CLASS, AGREE_SUB_CLASS_EN) : tarot ? T(AGREE_SUB_TAROT, AGREE_SUB_TAROT_EN) : T(AGREE_SUB_DEFAULT, AGREE_SUB_DEFAULT_EN);
+  }
+  var receiptTelBox=$('receiptTelBox'), fReceiptTel=$('fReceiptTel');
+  function receiptOn(){
+    var r=document.querySelector('input[name="receipt"]:checked');
+    return !!(r && r.value==='예');
+  }
+  function syncReceipt(){
+    var on=receiptOn();
+    receiptTelBox.hidden=!on;
+    var tel=($('fTel').value||'').trim();
+    if(on && fReceiptTel){
+      var cur=(fReceiptTel.value||'').trim();
+      if(cur==='' || cur===S.lastReceiptAuto){ fReceiptTel.value=tel; S.lastReceiptAuto=tel; }
+    }
+  }
+  var receiptRadios=document.querySelectorAll('input[name="receipt"]');
+  for(var ri=0; ri<receiptRadios.length; ri++){
+    receiptRadios[ri].addEventListener('change', function(){ syncReceipt(); err3.hidden=true; });
+  }
+  $('fTel').addEventListener('input', function(){ if(receiptOn()) syncReceipt(); });
+
+  function syncEmailReq(){
+    var isEmail=(S.cat==='email');
+    emailReq.hidden = !isEmail;
+    emailOpt.hidden = false;
+    emailOpt.textContent = isEmail ? T('이메일 상담은 필수','Required for email consultation') : T('선택','Optional');
+  }
+
+  function readForm(){
+    var tarot = isTarot() && S.cat!=='class';
+    S.name = ($('fName').value||'').trim();
+    S.tel  = ($('fTel').value||'').trim();
+    S.cal  = tarot ? '' : $('fCal').value;
+    S.bd   = tarot ? '' : $('fBd').value;
+    S.btime = tarot ? '' : ($('fBtime').value||'').trim();
+    S.age  = ($('fAge').value||'').trim();
+    var sexEl=document.querySelector('input[name="sex"]:checked');
+    S.sex = sexEl ? sexEl.value : '';
+    if(tarot){
+      S.receipt='아니오'; S.receiptTel=''; S.email='';
+    } else {
+      S.receipt = (S.cat==='class' || !receiptOn()) ? (S.cat==='class' ? '' : '아니오') : '예';
+      S.receiptTel = (S.cat==='class') ? '' : (($('fReceiptTel').value||'').trim());
+      S.email= ($('fEmail').value||'').trim();
+    }
+    S.q    = ($('fQ').value||'').trim();
+    S.agree= $('fAgree').checked;
+  }
+
+  function digits(s){ return String(s).replace(/[^0-9]/g,''); }
+
+  function valid3(){
+    readForm();
+    var msg=''; var tarot = isTarot() && S.cat!=='class';
+    if(!S.name) msg=T('성함을 적어 주십시오.','Please enter your name.');
+    else if(digits(S.tel).length<9) msg=T('연락처를 정확히 적어 주십시오. (예: 010-3707-2331)','Please enter a valid phone number. (e.g. 010-3707-2331)');
+    else if(tarot && (digits(S.age).length<1 || digits(S.age).length>3)) msg=T('나이를 숫자로 적어 주십시오. (예: 35)','Please enter your age in numbers. (e.g. 35)');
+    else if(S.cat!=='class' && !tarot && !S.bd) msg=T('생년월일을 골라 주십시오. (모르시는 항목은 비워 두셔도 됩니다)','Please choose your date of birth.');
+    else if(S.cat!=='class' && !S.sex) msg=T('성별을 골라 주십시오.','Please select your gender.');
+    else if(S.cat==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) msg=T('이메일 상담은 회신 이메일 주소를 정확히 적어 주십시오.','For an email consultation, please enter a valid reply email address.');
+    else if(S.receipt==='예' && digits(S.receiptTel).length<9) msg=T('현금영수증 발급용 휴대폰 번호를 적어 주십시오. (연락처와 같으면 그대로 두셔도 됩니다)','Please enter the phone number for the cash receipt. (If it is the same as above, leave it as is.)');
+    else if(S.cat!=='class' && S.q.length<5) msg=T('질문사항을 조금 더 적어 주십시오. 현재 상황과 배경이 있으면 상담이 정확해집니다.','Please write a little more about your question. Your situation and background help make the consultation more accurate.');
+    else if(!S.agree) msg=T('개인정보 수집·이용에 동의해 주십시오.','Please agree to the collection and use of your personal information.');
+    return msg;
+  }
+
+  /* ---------- 4단계 : 이용약관 · 환불 규정 동의 게이트 ---------- */
+  var termsGate=$('termsGate'), termsIntro=$('termsIntro'), termsRules=$('termsRules');
+  var termsAgreeRow=$('termsAgreeRow'), termsAgreeEl=$('termsAgree'), termsDone=$('termsDone'), termsToggle=$('termsToggle');
+  var payGateContent=$('payGateContent');
+
+  function resetTerms(){
+    S.termsAgree=false; S.termsReview=false;
+    if(termsAgreeEl) termsAgreeEl.checked=false;
+  }
+
+  function syncTermsGate(){
+    if(!termsGate || !payGateContent) return;
+    var isClass = (S.cat==='class');
+    termsGate.hidden = isClass;
+    if(isClass){
+      payGateContent.hidden = false;
+      return;
+    }
+    if(!S.termsAgree) S.termsReview=false;
+    var agreed=!!S.termsAgree;
+    var review=agreed && !!S.termsReview;
+    if(termsAgreeEl) termsAgreeEl.checked = agreed;
+    termsGate.classList.toggle('agreed', agreed);
+    termsGate.classList.toggle('reviewing', review);
+    if(termsIntro) termsIntro.hidden = agreed;
+    if(termsRules) termsRules.hidden = !(!agreed || review);
+    if(termsAgreeRow) termsAgreeRow.hidden = agreed;
+    if(termsDone) termsDone.hidden = !agreed;
+    if(termsToggle){
+      termsToggle.textContent = review ? T('접기','Close') : T('다시 보기','View again');
+      termsToggle.setAttribute('aria-expanded', review ? 'true' : 'false');
+    }
+    payGateContent.hidden = !agreed;
+  }
+
+  if(termsAgreeEl){
+    termsAgreeEl.addEventListener('change', function(){
+      S.termsAgree = this.checked;
+      if(!S.termsAgree) S.termsReview=false;
+      syncTermsGate();
+      if(S.termsAgree && termsDone){
+        try{ termsDone.focus({preventScroll:true}); }catch(e){ try{ termsDone.focus(); }catch(e2){} }
+      }
+      var e4=$('err4'); if(e4) e4.hidden=true;
+    });
+  }
+  if(termsToggle){
+    termsToggle.addEventListener('click', function(){
+      S.termsReview = !S.termsReview;
+      syncTermsGate();
+    });
+  }
+
+  /* ---------- 4단계 : 요약 ---------- */
+  var sumList=$('sumList');
+
+  function renderSummary(){
+    readForm();
+    var p=productById(S.prod);
+    var tarot = isTarot() && S.cat!=='class';
+    var rows=[];
+    rows.push([T('상품','Service'), CATS[S.cat].no+'. '+catNm(S.cat) + ' — ' + prodTitle(p)]);
+    rows.push([T('금액','Price'), '<span class="amt">'+won(p?p.price:0)+'</span>']);
+    rows.push([S.cat==='email'?T('희망 수령일','Report date'):T('상담 날짜','Date'), dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
+    rows.push([T('신청자','Applicant'), escapeHtml(S.name) + (S.tel ? ' · ' + escapeHtml(S.tel) : '')]);
+    if(tarot){
+      rows.push([T('나이','Age'), escapeHtml(S.age)]);
+      rows.push([T('성별','Gender'), S.sex==='남'?T('남','Male'):T('여','Female')]);
+    } else if(S.cat!=='class'){
+      var b=[];
+      b.push((S.cal==='양력'&&isEn()?'Solar':S.cal)+' '+(S.bd||''));
+      b.push(S.btime ? (isEn() ? 'born '+S.btime : S.btime+' 출생') : T('시간 모름','time unknown'));
+      if(S.sex) b.push(S.sex==='남'?T('남','Male'):T('여','Female'));
+      rows.push([T('생년월일','Birth'), b.join(' · ')]);
+    }
+    if(S.email) rows.push([T('회신 이메일','Reply email'), escapeHtml(S.email)]);
+    if(S.cat!=='class' && !tarot) rows.push([T('현금영수증','Cash receipt'), S.receipt==='예' ? T('예 <span class="pre">· 발급 번호 ','Yes <span class="pre">· no. ')+escapeHtml(S.receiptTel)+'</span>' : T('아니오','No')]);
+    if(S.q) rows.push([T('질문사항','Question'), '<span class="pre">'+escapeHtml(S.q)+'</span>']);
+    var html='';
+    for(var i=0;i<rows.length;i++){
+      html+='<div><dt>'+rows[i][0]+'</dt><dd>'+rows[i][1]+'</dd></div>';
+    }
+    sumList.innerHTML=html;
+    var amtEl=$('payAmt');
+    if(amtEl) amtEl.textContent = won(p?p.price:0);
+    buildMail();
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function buildText(){
+    var p=productById(S.prod);
+    var tarot = isTarot() && S.cat!=='class';
+    var L=[];
+    if(isEn()){
+      L.push('[Munjin Gangwon Reservation Request]');
+      L.push('');
+      L.push('· Service: '+CATS[S.cat].no+'. '+catNm(S.cat)+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
+      L.push('· '+(S.cat==='email'?'Report date':'Date')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
+      L.push('· Name: '+S.name);
+      L.push('· Phone: '+S.tel);
+      if(tarot){
+        L.push('· Age: '+S.age);
+        L.push('· Gender: '+(S.sex==='남'?'Male':'Female'));
+      } else if(S.cat!=='class'){
+        var be=(S.cal==='양력'?'Solar':S.cal==='음력'?'Lunar':S.cal==='음력(윤달)'?'Lunar (leap month)':S.cal)+' '+S.bd+' · '+(S.btime ? 'born '+S.btime : 'time unknown');
+        if(S.sex) be+=' · '+(S.sex==='남'?'Male':'Female');
+        L.push('· Birth: '+be);
+      }
+      if(S.email) L.push('· Reply email: '+S.email);
+      if(S.cat!=='class' && !tarot) L.push('· Cash receipt: '+(S.receipt==='예' ? 'Yes (no. '+S.receiptTel+')' : 'No'));
+      if(S.cat!=='class') L.push('· Terms & Cancellation/Refund Policy: reviewed and agreed');
+      L.push('');
+      if(S.q){ L.push('· Question'); L.push(S.q); L.push(''); }
+      if(S.cat==='class'){
+        L.push('· Payment: free visit consultation (no payment)');
+        L.push('');
+        L.push('I would like to request a class consultation with the details above. Please let me know the visit date and time.');
+        return L.join('\n');
+      }
+      L.push('· Payment: Bank transfer NH 352-2351-5222-93 (Account holder: Moon Jong-nam) / ZeroPay QR');
+      L.push('');
+      L.push('I would like to reserve a consultation with the details above. Please confirm my payment.');
+      return L.join('\n');
+    }
+    L.push('[문진강원 예약 신청]');
+    L.push('');
+    L.push('· 상품: '+CATS[S.cat].no+'. '+CATS[S.cat].nm+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
+    L.push('· '+(S.cat==='email'?'희망 분석서 수령일':'상담 날짜')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
+    L.push('· 신청자: '+S.name);
+    L.push('· 연락처: '+S.tel);
+    if(tarot){
+      L.push('· 나이: '+S.age);
+      L.push('· 성별: '+(S.sex==='남'?'남':'여'));
+    } else if(S.cat!=='class'){
+      var b=S.cal+' '+S.bd+' · '+(S.btime ? S.btime+' 출생' : '시간 모름');
+      if(S.sex) b+=' · '+S.sex;
+      L.push('· 생년월일: '+b);
+    }
+    if(S.email) L.push('· 회신 이메일: '+S.email);
+    if(S.cat!=='class' && !tarot) L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
+    if(S.cat!=='class') L.push('· 이용약관 · 취소 · 환불 규정: 확인 및 동의함');
+    L.push('');
+    if(S.q){ L.push('· 질문사항'); L.push(S.q); L.push(''); }
+    if(S.cat==='class'){
+      L.push('· 결제: 무료 방문 상담 (결제 없음)');
+      L.push('');
+      L.push('위 내용으로 수강 상담을 신청합니다. 방문 상담 날짜와 시간을 정해 주십시오.');
+      return L.join('\n');
+    }
+    L.push('· 결제: 계좌이체 농협 352-2351-5222-93 (예금주 문종남) / 제로페이 QR');
+    L.push('');
+    L.push('위 내용으로 예약을 신청합니다. 입금 확인 부탁드립니다.');
+    return L.join('\n');
+  }
+
+  function buildMail(){
+    var p=productById(S.prod);
+    if(!p) return;
+    var subject=(isEn()?'[Munjin Gangwon] ':'[문진강원 예약] ')+prodTitle(p)+' · '+dateLabel(S.date)+(S.time?' '+S.time:'');
+    var href='mailto:menes9237827@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildText());
+    $('mailBtn').setAttribute('href', href);
+  }
+
+  /* ---------- 결제 · 복사 ---------- */
+  $('copyAcct').addEventListener('click', function(){
+    copyText('352-2351-5222-93', T('계좌번호를 복사했습니다. 농협 352-2351-5222-93','Account number copied. NH 352-2351-5222-93'));
+  });
+
+  $('copyAll').addEventListener('click', function(){
+    readForm();
+    if(!S.prod || !S.date){ toast(T('먼저 상품과 날짜를 골라 주십시오.','Please choose a service and a date first.')); return; }
+    copyText(buildText(), T('예약 내용을 복사했습니다. 카카오톡 채널이나 문자에 붙여 넣어 주십시오.','Reservation details copied. Please paste them into KakaoTalk Channel or an SMS.'));
+  });
+
+  $('mailBtn').addEventListener('click', function(){
+    readForm();
+    buildMail();
+  });
+
+  /* ---------- 신청서 자동 전송 (Web3Forms) ---------- */
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_KEY = 'e4d596c0-106f-4738-a8cb-cc8ca1ab30dc';
+  var sendPrimary=$('sendPrimary'), sendBtn=$('sendBtn'), sendOk=$('sendOk'), sendFail=$('sendFail'), err4=$('err4');
+  var sending=false, sentKey='', lastFailKey='';
+
+  function buildPayload(){
+    var p=productById(S.prod);
+    var tarot = isTarot() && S.cat!=='class';
+    var catName = CATS[S.cat].no+'. '+catNm(S.cat);
+    var when = dateLabel(S.date) + (S.time ? ' '+S.time : '');
+    var birth = '';
+    if(S.cat!=='class' && !tarot){
+      var calEn=(S.cal==='양력'?'Solar':S.cal==='음력'?'Lunar':S.cal==='음력(윤달)'?'Lunar (leap month)':S.cal);
+      birth = calEn+' '+S.bd+' · '+(S.btime ? 'born '+S.btime : 'time unknown');
+      if(S.sex) birth += ' · '+(S.sex==='남'?'Male':'Female');
+    }
+    var sexVal = S.sex ? (S.sex==='남' ? 'Male' : 'Female') : '—';
+    var payload = {
+      'access_key': WEB3FORMS_KEY,
+      'subject': (isEn()?'[Munjin Gangwon Reservation] ':'[문진강원 예약 신청] ')+S.name+' · '+catNm(S.cat)+' ('+prodTitle(p)+') · '+when,
+      'from_name': isEn() ? 'Munjin Gangwon Reserve Page' : '문진강원 예약 페이지',
+      '상담_종류': catName,
+      '세부_품목': prodTitle(p),
+      '금액': won(p?p.price:0),
+      '예약_날짜': dateLabel(S.date),
+      '예약_시간': S.time || (S.cat==='email' ? T('시간 미정 (이메일 상담)','Time TBD (email consultation)') : '—'),
+      '성함': S.name,
+      '연락처': S.tel,
+      '나이': tarot ? S.age : '—',
+      '성별': sexVal,
+      '생년월일_시간_성별': tarot ? 'N/A (I Ching Tarot)' : (birth || 'N/A (class consultation)'),
+      '이메일': S.email || '—',
+      '현금영수증_발급': S.cat==='class' ? 'N/A (free class consultation)' : (tarot ? 'N/A (I Ching Tarot)' : (S.receipt==='예' ? 'Yes' : 'No')),
+      '현금영수증_번호': (S.cat==='class' || tarot) ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
+      '이용약관_환불규정_동의': S.cat==='class' ? 'N/A (free class consultation)' : (S.termsAgree ? 'Agreed' : 'Not agreed'),
+      '질문사항': S.q || '—',
+      '상담_메모': S.q || '—',
+      '접수_경로': 'en/reserve.html (English page)'
+    };
+    if(S.email) payload['replyto'] = S.email;
+    return payload;
+  }
+
+  function validateForSend(){
+    readForm();
+    if(!S.cat || !productById(S.prod)) return {step:1, msg:T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.')};
+    if(!S.date) return {step:2, msg:T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.')};
+    if(S.cat!=='email' && !S.time) return {step:2, msg:T('시간을 골라 주십시오.','Please choose a time.')};
+    var m=valid3();
+    if(m) return {step:3, msg:m};
+    if(S.cat!=='class' && !S.termsAgree) return {step:4, msg:T('이용약관 및 취소 · 환불 규정에 동의해 주십시오.','Please agree to the Terms of Service and Cancellation & Refund Policy.')};
+    return null;
+  }
+
+  function setSending(on){
+    sending=on;
+    sendBtn.disabled=on;
+    sendBtn.setAttribute('aria-busy', on?'true':'false');
+    sendBtn.textContent = on ? T('전송 중...','Sending...') : T('예약 신청하기','Submit Reservation');
+  }
+
+  function showSendOk(key){
+    sentKey=key;
+    sendFail.hidden=true;
+    sendPrimary.hidden=true;
+    sendOk.hidden=false;
+    err4.hidden=true;
+  }
+
+  function showSendFail(key){
+    lastFailKey=key;
+    sendOk.hidden=true;
+    sendPrimary.hidden=false;
+    sendFail.hidden=false;
+  }
+
+  function syncSendState(){
+    if(sending) return;
+    var key=JSON.stringify(buildPayload());
+    if(sentKey && key!==sentKey){
+      sentKey='';
+      sendOk.hidden=true;
+      sendFail.hidden=true;
+      sendPrimary.hidden=false;
+    }
+    if(!sendFail.hidden && key!==lastFailKey){ sendFail.hidden=true; }
+  }
+
+  function submitApplication(){
+    if(sending) return;
+    var bad=validateForSend();
+    if(bad){
+      err4.hidden=true;
+      if(bad.step===1){ err1.textContent=bad.msg; err1.hidden=false; goStep(1); }
+      else if(bad.step===2){ err2.textContent=bad.msg; err2.hidden=false; goStep(2); }
+      else if(bad.step===3){ err3.textContent=bad.msg; err3.hidden=false; goStep(3); }
+      else { err4.textContent=bad.msg; err4.hidden=false; goStep(4); }
+      return;
+    }
+    err4.hidden=true;
+    renderSummary();
+    var data=buildPayload();
+    var key=JSON.stringify(data);
+    if(sentKey===key && !sendOk.hidden) return;
+
+    setSending(true);
+    var ctrl=null, timer=null;
+    if(window.AbortController){
+      ctrl=new AbortController();
+      timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 25000);
+    }
+    var opts={
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    };
+    if(ctrl) opts.signal=ctrl.signal;
+
+    fetch(WEB3FORMS_URL, opts).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(j){ return {ok:res.ok, json:j}; });
+    }).then(function(r){
+      var j=r.json;
+      if(r.ok && j && (j.success===true || String(j.success)==='true')){
+        setSending(false);
+        showSendOk(key);
+        toast(T('예약 신청서를 보냈습니다.','Your reservation request has been sent.'));
+      } else {
+        setSending(false);
+        showSendFail(key);
+      }
+    }).catch(function(){
+      setSending(false);
+      showSendFail(key);
+    }).then(function(){
+      if(timer) clearTimeout(timer);
+    });
+  }
+
+  sendBtn.addEventListener('click', submitApplication);
+
+  /* ---------- 이동 ---------- */
+  document.addEventListener('click', function(e){
+    var nx = e.target.closest ? e.target.closest('[data-next]') : null;
+    if(nx){
+      var n=+nx.getAttribute('data-next');
+      if(n===1){
+        if(!S.cat || !S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; }
+        err1.hidden=true; goStep(2); return;
+      }
+      if(n===2){
+        if(!S.date){ err2.textContent=T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.'); err2.hidden=false; return; }
+        if(S.cat!=='email' && !S.time){ err2.textContent=T('시간을 골라 주십시오.','Please choose a time.'); err2.hidden=false; return; }
+        err2.hidden=true; goStep(3); return;
+      }
+      if(n===3){
+        var m=valid3();
+        if(m){ err3.textContent=m; err3.hidden=false; return; }
+        err3.hidden=true; goStep(4); return;
+      }
+    }
+    var pv = e.target.closest ? e.target.closest('[data-prev]') : null;
+    if(pv){ goStep(+pv.getAttribute('data-prev')-1); return; }
+
+    var st = e.target.closest ? e.target.closest('[data-go]') : null;
+    if(st){
+      var target=+st.getAttribute('data-go');
+      if(target<=1){ goStep(1); return; }
+      if(target===2){ if(!S.cat||!S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; } goStep(2); return; }
+      if(target===3){ if(!S.cat||!S.prod){ goStep(1); return; } if(!S.date || (S.cat!=='email' && !S.time)){ goStep(2); return; } goStep(3); return; }
+      if(target===4){ var mm=valid3(); if(mm){ goStep(3); err3.textContent=mm; err3.hidden=false; return; } goStep(4); return; }
+    }
+  });
+
+  /* 시작 — 영문 예약 페이지: I Ching Tarot(휴휴재)를 기본 선택으로 열어 둔다 */
+  (function(){
+    var defCat=document.querySelector('input[name="cat"][value="hyu"]');
+    if(defCat){ defCat.checked=true; defCat.dispatchEvent(new Event('change')); }
+  })();
+  syncReceipt();
+  markStep(1); updateLoc();
+})();
+</script>
+</body>
+</html>
