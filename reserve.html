@@ -254,6 +254,7 @@
   .cal-day.sun:not(:disabled){color:#B4574B}
   .cal-day.sat:not(:disabled){color:var(--brand-deep)}
   .cal-day:disabled{color:var(--ink-4);opacity:.4;cursor:default;background:transparent}
+  .cal-day.closed:disabled{background:rgba(180,87,75,.10);border-color:rgba(180,87,75,.30);color:#B4574B;opacity:.72;text-decoration:line-through}
   .cal-day.today{border-color:rgba(31,29,26,.28)}
   .cal-day.on,.cal-day.on:hover,
   .cal-day.on:not(:disabled),
@@ -773,7 +774,7 @@
                 <div class="cal-card-head">
                   <p class="cal-ttl">수강 · 강의 방문 상담</p>
                 </div>
-                <p class="cal-sub" id="calSubB">12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시</p>
+                <p class="cal-sub" id="calSubB">월~일 · 평일 16~18시, 주말 16~19시</p>
                 <div class="cal-months" id="calMonthsB"></div>
                 <div class="slot-box" id="timeWrapB" hidden>
                   <div class="slot-head">
@@ -789,6 +790,7 @@
             <p class="cal-legend">
               <span><i style="background:#00687E"></i>고르신 날</span>
               <span><i style="background:#EAE1D1"></i>고를 수 없는 날</span>
+              <span><i style="background:#B4574B"></i>휴무</span>
             </p>
 
             <p class="err" id="err2" hidden></p>
@@ -1109,12 +1111,14 @@
   var HYU_START  = new Date(2026,11,20); /* 4번 휴휴재 — 2026년 12월 20일(일) 이후 토·일 */
   var VISIT_START= new Date(2027,2,1);   /* 3번 본원 — 2027년 3월 1일 이후 */
   var CLASS_START= new Date(2026,11,28); /* 수강 · 강의 방문 상담 — 2026년 12월 28일(월)부터 */
-  var CLASS_END  = new Date(2027,0,31);  /* 수강 · 강의 방문 상담 — 2027년 1월 31일(일)까지 */
+  var CLASS_END  = new Date(2027,1,28);  /* 수강 · 강의 방문 상담 — 2027년 2월 28일(일)까지 (2월 1~12일 휴무) */
 
   /* 2027년 2월 문진강원 휴무 — 2월 1일(월) ~ 12일(금) 선택 불가, 2월 13일(토)부터 오픈 */
   var CLOSED_FROM = new Date(2027,1,1);
   var CLOSED_TO   = new Date(2027,1,12);
   function isClosedDate(d){ return d >= CLOSED_FROM && d <= CLOSED_TO; }
+  function isClosedMonth(y,m){ return y===CLOSED_FROM.getFullYear() && m===CLOSED_FROM.getMonth(); }
+  function closureNotice(){ return T('2월 1일(월)~12일(금) 문진강원 휴무 · 2월 13일(토)부터 상담 가능','Munjin Gangwon closed Feb 1 (Mon)–12 (Fri) · Consultations available from Sat, Feb 13'); }
 
   /* ---------- 상태 ---------- */
   var S = {
@@ -1357,7 +1361,7 @@
   function baseMin(){
     return addDays(today(),14);   /* 오늘(한국시간) + 14일 */
   }
-  /* 수강 · 강의 달력 열림 구간 — 시작 max(2026-12-28, 오늘+10), 끝 max(2027-01-31, 시작+34) */
+  /* 수강 · 강의 달력 열림 구간 — 시작 max(2026-12-28, 오늘+10), 끝 max(2027-02-28, 시작+34) */
   function classRange(){
     var s=addDays(today(),10);
     if(s<CLASS_START) s=new Date(CLASS_START.getTime());
@@ -1421,7 +1425,7 @@
       calSub.textContent=T('휴휴재는 토·일 15~19시에만 엽니다.','Hyuhyujae is open Saturdays and Sundays, 15:00–19:00.');
     } else if(cat==='class'){
       calHead.textContent=T('수강 · 강의 방문 상담 날짜와 시간을 고르십시오','Choose a date and time for your class consultation');
-      calSub.textContent=T('12월 28일부터 1월 31일까지, 평일 16~18시, 주말 16~19시에 상담합니다.','From December 28 to January 31 — weekdays 16:00–18:00, weekends 16:00–19:00.');
+      calSub.textContent=T('평일 16~18시, 주말 16~19시에 상담합니다.','Weekdays 16:00–18:00, weekends 16:00–19:00.');
     } else {
       calHead.textContent=T('날짜와 시간을 고르십시오','Choose a date and time');
       calSub.textContent=T('평일은 16~18시, 주말은 15~19시에 상담합니다.','We are available weekdays 16:00–18:00 and weekends 15:00–19:00.');
@@ -1455,20 +1459,22 @@
     for(var d=1; d<=dim; d++){
       var dt=new Date(y,m,d), ds=ymd(dt);
       var dis=disabledFor('A', dt);
+      var closed=isClosedDate(dt);
       var cls='cal-day';
       if(dt.getDay()===0) cls+=' sun';
       if(dt.getDay()===6) cls+=' sat';
       if(ds===tStr) cls+=' today';
+      if(closed) cls+=' closed';
       if(active && S.date===ds) cls+=' on';
-      html+='<button type="button" class="'+cls+'" data-cal="A" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+      html+='<button type="button" class="'+cls+'" data-cal="A" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+(closed?' '+T('휴무','Closed'):'')+'">'+d+'</button>';
     }
     box.innerHTML=html;
 
     var closeEl=$('calClosureA');
     if(closeEl){
-      var showClose = (y===2027 && m===1);
+      var showClose = isClosedMonth(y,m);
       closeEl.hidden = !showClose;
-      if(showClose) closeEl.textContent = T('문진강원 휴무 — 2027년 2월 1일(월)~12일(금)은 선택할 수 없습니다. 2월 13일(토)부터 예약할 수 있습니다.','Munjin Gangwon is closed February 1–12, 2027. Bookings are open from Saturday, February 13.');
+      if(showClose) closeEl.textContent = closureNotice();
     }
 
     var mn=minDateFor('A'), mx=maxDateFor('A');
@@ -1511,14 +1517,18 @@
     for(var d=1; d<=dim; d++){
       var dt=new Date(y,m,d), ds=ymd(dt);
       var dis=disabledFor(which, dt);
+      var closed=isClosedDate(dt);
       var cls='cal-day';
       if(dt.getDay()===0) cls+=' sun';
       if(dt.getDay()===6) cls+=' sat';
       if(ds===tStr) cls+=' today';
+      if(closed) cls+=' closed';
       if(active && S.date===ds) cls+=' on';
-      h+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+'">'+d+'</button>';
+      h+='<button type="button" class="'+cls+'" data-cal="'+which+'" data-date="'+ds+'"'+(dis?' disabled aria-disabled="true"':'')+' aria-label="'+dateLabel(ds)+(closed?' '+T('휴무','Closed'):'')+'">'+d+'</button>';
     }
-    h+='</div></div>';
+    h+='</div>';
+    if(isClosedMonth(y,m)) h+='<p class="cal-closure">'+closureNotice()+'</p>';
+    h+='</div>';
     return h;
   }
 
@@ -2144,7 +2154,7 @@
     '365일 연중 가능합니다. 신청 후 1주 후 2주 안에 분석서를 발송해 드립니다.':'Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.',
     '시간':'Time',
     '수강 · 강의 방문 상담':'Class Visit Consultation',
-    '12/28~1/31 · 월~일 · 평일 16~18시, 주말 16~19시':'Dec 28–Jan 31 · Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00',
+    '월~일 · 평일 16~18시, 주말 16~19시':'Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00',
     '고르신 날':'Selected day',
     '고를 수 없는 날':'Unavailable',
     '이전':'Back',
