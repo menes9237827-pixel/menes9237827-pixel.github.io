@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명리학 독학, 왜 천간·지지 다음에서 막힐까 (사주 공부 순서) — 問津講院 문진강원 미래사주</title>
+<meta name="description" content="음양오행과 천간·지지 다음에서 막히는 독학, 다섯 단계로 공부 순서를 다시 잡아 봅니다.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="canonical" href="https://menes9237827-pixel.github.io/articles/sugang-1-myeongri-dokhak.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="문진강원 · 미래사주">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="問津講院 · 문진강원 미래사주">
+<meta property="og:title" content="명리학 독학, 왜 천간·지지 다음에서 막힐까 (사주 공부 순서) — 問津講院 문진강원 미래사주">
+<meta property="og:description" content="음양오행과 천간·지지 다음에서 막히는 독학, 다섯 단계로 공부 순서를 다시 잡아 봅니다.">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/articles/sugang-1-myeongri-dokhak.html">
+<meta property="og:image" content="https://menes9237827-pixel.github.io/assets/hanok-yard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/detail.css">
+<link rel="stylesheet" href="../assets/archive.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="문진강원 홈으로">
+      <img class="flag brand-flag" src="../assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="술수 · 학문 · 영성 여덟 편">
+      <a href="../saju.html">사주·궁합</a>
+      <a href="../juyeok.html">주역점</a>
+      <a href="../myeongri.html">명리학 강의</a>
+      <a href="../juyeok-class.html">주역점 강의</a>
+      <a href="../taegil-class.html">택일법 등 강의</a>
+      <a href="../juyeok-classics.html">주역 강독</a>
+      <a href="../hanmun.html">한문 강독</a>
+      <a href="../meditation.html">정좌 독공</a>
+    </nav>
+    <a class="header-tel" href="tel:01037072331">
+      <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
+    </a>
+  </div>
+</header>
+<main id="main">
+
+  <section class="phero art-hero">
+    <div class="wrap narrow">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">문진강원</a>
+        <span aria-hidden="true">·</span>
+        <a class="here" href="../archive.html">글 모음</a>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="now">학문 · 수강글</span>
+      </nav>
+      <div class="art-badges">
+        <span class="badge" data-cat="학문">학문</span>
+        <span class="art-branch">수강글</span>
+        <time class="art-date" datetime="2026-11-20">2026. 11. 20.</time>
+      </div>
+      <h1>명리학 독학, 왜 천간·지지 다음에서 막힐까 (사주 공부 순서)</h1>
+        <p class="art-sub">독학이 자꾸 제자리걸음일 때 — 다섯 단계 공부 순서</p>
+      <p class="ph-lead">음양오행과 천간·지지 다음에서 막히는 독학, 다섯 단계로 공부 순서를 다시 잡아 봅니다.</p>
+    </div>
+  </section>
+
+  <section class="sec art-main">
+    <div class="wrap narrow">
+
+      <div class="art-prose">
+<p>사주 명리학에 관심이 생겨 책이나 영상을 찾아 독학을 시작해 보면, 처음 음양오행과 천간·지지 까지는 그럭저럭 따라갑니다. 그런데 막상 만세력을 열어 여덟 글자를 앞에 두면, 한 글자도 제대로 설명 못하고 막히는 분들이 많습니다.</p>
+<p>명리학은 단어 몇 개를 외운다고 풀리는 것이 아니라, 앞 단계 위에 다음 단계를 차곡차곡 쌓아야 하는 학문입니다. 독학이 자꾸 제자리걸음일 때는 공부 순서를 아래 다섯 단계로 다시 잡아 보시는 것이 좋습니다.</p>
+<h3 class="art-h3">1. 음양오행과 천간·지지 한자의 뜻 익히기</h3>
+<p>단순히 글자 이름만 외우기보다, 그 글자가 계절과 기운 속에서 어떤 성질을 품고 있는지 먼저 이해해야 뒤에서 해석이 살아납니다.</p>
+<h3 class="art-h3">2. 만세력 세우기</h3>
+<p>생년월일시로 연·월·일·시 네 기둥과 대운·세운을 세우는 법을 익힙니다. 앱은 오류가 많고 앱에 맡기기만 하면 원리를 놓치기 쉬우니, 손으로 한 번씩 짚어 보며 구조를 눈에 익히는 것이 좋습니다.</p>
+<h3 class="art-h3">3. 오행의 생극제화와 십신 잡기</h3>
+<p>일간 을 중심으로 나머지 일곱 글자가 어떤 관계로 돕고 부딪치는지 읽는 단계입니다. 여기까지 흔들리지 않아야 비로소 사주의 뼈대가 보입니다.</p>
+<h3 class="art-h3">4. 격국·용신과 세력 살피기</h3>
+<p>사주 전체의 한난조습과 강약을 살펴, 이 명식에 무엇이 필요하고 무엇을 조심해야 하는지 중심을 잡는 핵심 과정입니다.</p>
+<h3 class="art-h3">5. 실제 사주에 대입해 보기</h3>
+<p>이론을 내 사주와 주변 사람들의 실제 삶에 대조해 보면서 판단 기준을 다듬어야 진짜 실력이 붙습니다.</p>
+<p>문진강원은 25년 동안 동양의 자연철학과 도학을 공부하며 사주명리와 주역·한문 강의를 이어 오고 있습니다. 신살 암기식 풀이가 아니라 천지만물의 본질인 무극ㆍ태극ㆍ음양ㆍ오행ㆍ천간ㆍ지지ㆍ십성으로 이어지는 근본 원리부터 차근차근 짚어 드리므로 혼자서도 흔들리지 않고 공부할 수 있는 바탕을 세워 드립니다.</p>
+<p>전주 완산구 대면 강의와 함께 거리가 먼 분들을 위한 비대면 ·전화·이메일 문의도 열어 두고 있습니다.</p>
+<p>수강 문의<br>카카오톡 menes011 · 문자 010-3707-2331</p>
+      </div>
+
+      <hr class="art-sign-rule">
+      <p class="art-sign">문진강원 · 미래사주</p>
+
+      <div class="art-actions">
+        <a class="art-back" href="../archive.html">← 글 모음으로 돌아가기</a>
+      </div>
+    <nav class="art-nav" aria-label="이전 · 다음 글">
+      <a class="art-nav-link an-prev" href="sangdam-1-jeonju-saju.html"><span class="an-lb">← 이전 글</span><span class="an-t">전주 사주 상담 받기 전에 꼭 확인하고 가면 좋을 3가지</span></a>
+      <a class="art-nav-link an-next" href="juyeok-64-01-jungcheongeon.html"><span class="an-lb">다음 글 →</span><span class="an-t">제1괘 중천건 — 천행건 군자이자강불식</span></a>
+    </nav>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="../assets/flag-sm.png" alt="문진강원 강원기" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../index.html#services">상담 · 강의</a>
+        <a href="../index.html#about">강원 소개</a>
+        <a href="../archive.html">글 모음</a>
+        <a href="../index.html#channels">공식 채널</a>
+        <a href="../index.html#visit">오시는 길</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>상호</b>문진강원</p>
+      <p><b>사업자등록번호</b>528-09-03342</p>
+      <p><b>주소</b>전북특별자치도 전주시 완산구 곤지산3길 7-30</p>
+      <p><b>연락처</b><a href="tel:01037072331">010-3707-2331</a></p>
+      <p><b>이메일</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>카톡</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p class="biz-ch"><b>채널</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">카카오톡</a> · <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener">유튜브</a> · <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener">당근</a></p>
+    </div>
+
+    <nav class="footer-legal" aria-label="약관 및 사업자 정보">
+      <a href="../terms.html">이용약관</a>
+      <a class="privacy" href="../privacy.html">개인정보처리방침</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">사업자정보확인</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · 문진강원. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="guide-lb" id="guide-lb" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+  <img alt="">
+  <span class="hint">눌러서 닫기</span>
+</div>
+<script src="../assets/guide-zoom.js"></script>
+</body>
+</html>

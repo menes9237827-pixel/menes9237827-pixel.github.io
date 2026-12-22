@@ -141,8 +141,8 @@
     white-space:nowrap;
   }
   /* 로고와 첫 메뉴 사이는 최소 40px를 언제나 비운다. 자리가 모자라면 메뉴가 다음 줄로 내려간다
-     (2026-12-14 '공지' 추가, 2026-12-20 '예약 · 선결제' 추가로 8개 — 데스크톱 한 줄 유지) */
-  .nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;padding-left:40px;min-width:0}
+     (2026-12-14 '공지' 추가, 2026-12-20 '예약 · 선결제' 추가로 8개, 2026-12-22 '글 모음' 추가로 9개 — 데스크톱 한 줄 유지) */
+  .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;padding-left:40px;min-width:0}
   .nav a{
     font-size:12.5px;color:var(--ink-2);letter-spacing:.06em;position:relative;padding:4px 0;
     white-space:nowrap;transition:color .25s ease;
@@ -782,7 +782,7 @@
   @media (max-width:1180px){
     .header-tel .label{display:none}
     .header-right{margin-left:20px}
-    .nav{gap:20px}
+    .nav{gap:16px}
     .nav a{font-size:12.5px}
     .brand .romaji{display:none}
   }
@@ -820,11 +820,19 @@
     /* 두 줄 헤더 높이만큼 앵커 자리도 내려 제목이 가리지 않게 */
     section[id]{scroll-margin-top:112px}
   }
+  /* 760px 이하에서도 메뉴 9개(글 모음 포함)를 헤더 둘째 줄에 가로 스크롤로 둔다 (2026-12-22) */
   @media (max-width:760px){
-    .site-header .wrap{grid-template-columns:auto auto;grid-template-areas:"brand tel";row-gap:0}
-    .nav{display:none}
-    .header-right{margin-left:auto}
-    section[id]{scroll-margin-top:84px}
+    .site-header .wrap{grid-template-columns:auto auto;grid-template-areas:"brand tel" "nav nav";row-gap:2px;padding-bottom:6px}
+    .nav{
+      grid-area:nav;display:flex;flex-wrap:nowrap;justify-content:flex-start;
+      width:100%;margin-left:0;padding-left:0;padding-top:2px;
+      gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{font-size:12px;letter-spacing:.04em}
+    .nav a::after{display:none}
+    .header-right{margin-left:auto;grid-area:tel}
+    section[id]{scroll-margin-top:118px}
   }
   @media (max-width:620px){
     .wrap{padding:0 20px}
@@ -882,6 +890,7 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">강원 소개</a>
       <a href="#services">술수 · 학문 · 영성</a>
+      <a href="archive.html">글 모음</a>
       <a href="reserve.html">예약 · 선결제</a>
       <a href="#fees">비용 안내</a>
       <a href="#reviews">상담 후기</a>
@@ -1701,6 +1710,7 @@
         <a href="#services">술수 · 학문 · 영성</a>
         <a href="#fees">비용 안내</a>
         <a href="reviews.html">상담 후기</a>
+        <a href="archive.html">글 모음</a>
         <a href="reserve.html">예약 · 선결제</a>
         <a href="simple-reserve.html">간편 예약 · 선결제</a>
         <a href="cancel.html">예약 취소 · 환불</a>

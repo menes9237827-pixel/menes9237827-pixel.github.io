@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글 모음 — 술수 · 학문 · 영성 | 問津講院 문진강원 미래사주</title>
+<meta name="description" content="문진강원 · 미래사주가 써 온 글을 술수 · 학문 · 영성 세 갈래로 모았습니다. 상담글과 수강글, 주역 64괘, 聖經話音(성경화음)과 中正話音(중정화음)의 글을 차례로 읽으실 수 있습니다.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="canonical" href="https://menes9237827-pixel.github.io/archive.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="문진강원 · 미래사주">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="問津講院 · 문진강원 미래사주">
+<meta property="og:title" content="글 모음 — 술수 · 학문 · 영성 | 問津講院 문진강원 미래사주">
+<meta property="og:description" content="문진강원 · 미래사주가 써 온 글을 술수 · 학문 · 영성 세 갈래로 모았습니다. 상담글과 수강글, 주역 64괘, 聖經話音(성경화음)과 中正話音(중정화음)의 글을 차례로 읽으실 수 있습니다.">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/archive.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/detail.css">
+<link rel="stylesheet" href="assets/archive.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="문진강원 홈으로">
+      <img class="flag brand-flag" src="assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="술수 · 학문 · 영성 여덟 편">
+      <a href="saju.html">사주·궁합</a>
+      <a href="juyeok.html">주역점</a>
+      <a href="myeongri.html">명리학 강의</a>
+      <a href="juyeok-class.html">주역점 강의</a>
+      <a href="taegil-class.html">택일법 등 강의</a>
+      <a href="juyeok-classics.html">주역 강독</a>
+      <a href="hanmun.html">한문 강독</a>
+      <a href="meditation.html">정좌 독공</a>
+    </nav>
+    <a class="header-tel" href="tel:01037072331">
+      <span class="dot" aria-hidden="true"></span><span class="label">상담 문의</span> 010-3707-2331
+    </a>
+  </div>
+</header>
+<main id="main">
+
+  <section class="phero ac-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="위치">
+        <a href="index.html">문진강원</a>
+        <span aria-hidden="true">·</span>
+        <span class="now">글 모음</span>
+      </nav>
+      <div class="ac-head">
+        <h1>글 모음</h1>
+        <p class="hanja-sub">術數 · 學問 · 靈性</p>
+        <p class="ph-lead">문진강원 · 미래사주가 써 온 글을 술수 · 학문 · 영성 세 갈래로 모았습니다.<br>상담글과 수강글, 주역 64괘, 聖經話音(성경화음)과 中正話音(중정화음)의 글을 차례로 읽으실 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ac-list">
+    <div class="wrap">
+      <div class="ac-tabs" role="tablist" aria-label="글 갈래">
+        <button type="button" class="ac-tab" role="tab" data-cat="전체" aria-selected="true">전체 <span class="n">14</span></button><button type="button" class="ac-tab" role="tab" data-cat="술수" aria-selected="false">술수 <span class="n">6</span></button><button type="button" class="ac-tab" role="tab" data-cat="학문" aria-selected="false">학문 <span class="n">3</span></button><button type="button" class="ac-tab" role="tab" data-cat="영성" aria-selected="false">영성 <span class="n">5</span></button>
+      </div>
+      <div class="ac-grid" id="acGrid">
+      <article class="ac-card" data-cat="영성">
+        <a class="ac-link" href="articles/seonggyeong-hwaeum-3-pungtaek-jungbu.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="영성">영성</span>
+            <span class="ac-branch">성경화음</span>
+            <time class="ac-date" datetime="2026-12-21">2026. 12. 21.</time>
+          </span>
+          <h2 class="ac-title">聖經話音 제3편 · 주역 풍택중부(風澤中孚)</h2>
+          <p class="ac-preview">繫辭 云 善則 千里之外 應之 — 마음이 진실함에 있으니 어찌 말과 행동을 삼가하지 않으랴.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="영성">
+        <a class="ac-link" href="articles/jungjeong-hwaeum-2-hado-nakseo.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="영성">영성</span>
+            <span class="ac-branch">중정화음</span>
+            <time class="ac-date" datetime="2026-12-19">2026. 12. 19.</time>
+          </span>
+          <h2 class="ac-title">하늘의 언어, 하도와 낙서</h2>
+          <p class="ac-preview">하도(河圖)와 낙서(洛書)의 비교로 살피는, 하늘의 언어와 사람의 도리.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="학문">
+        <a class="ac-link" href="articles/sugang-3-yongsin-gyeokguk.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="학문">학문</span>
+            <span class="ac-branch">수강글</span>
+            <time class="ac-date" datetime="2026-12-15">2026. 12. 15.</time>
+          </span>
+          <h2 class="ac-title">왜 용신과 격국에 가면 멍해지는가</h2>
+          <p class="ac-preview">용신과 격국에 들어서면 갑자기 막막해지는 까닭은 어디에 있을까요.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="영성">
+        <a class="ac-link" href="articles/jungjeong-hwaeum-1-ai-saju.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="영성">영성</span>
+            <span class="ac-branch">중정화음</span>
+            <time class="ac-date" datetime="2026-12-13">2026. 12. 13.</time>
+          </span>
+          <h2 class="ac-title">AI 사주 시대, 명리학을 배워야 하는 이유</h2>
+          <p class="ac-preview">AI가 뱉어내는 풀이 중 무엇이 맞고 틀린지 구별하려면, 이제는 명리학의 근본을 배워야 합니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="영성">
+        <a class="ac-link" href="articles/seonggyeong-hwaeum-2-hwataek-gyu.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="영성">영성</span>
+            <span class="ac-branch">성경화음</span>
+            <time class="ac-date" datetime="2026-12-11">2026. 12. 11.</time>
+          </span>
+          <h2 class="ac-title">聖經話音 제2편 · 주역 화택규(火澤睽)</h2>
+          <p class="ac-preview">不能大同者 亂常拂理之人也 — 같잖다는 말의 본래 뜻과 함께 오늘의 자리를 돌아봅니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/sangdam-3-sinnyeon-unse.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">상담글</span>
+            <time class="ac-date" datetime="2026-12-01">2026. 12. 1.</time>
+          </span>
+          <h2 class="ac-title">2027년 신년운세는 언제 보는 것이 좋을까?</h2>
+          <p class="ac-preview">2027년 정미년, 입춘과 설날은 언제이며 신년운세는 어느 때 보는 것이 좋을까요.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/juyeok-64-02-jungjigon.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">주역 64 괘</span>
+            <time class="ac-date" datetime="2026-12-01">2026. 12. 1.</time>
+          </span>
+          <h2 class="ac-title">제2괘 중지곤 — 만물을 품는 땅의 도리</h2>
+          <p class="ac-preview">地勢坤 君子以厚德載物 — 땅의 형세는 고요히 넓어, 만물을 받아들여 기릅니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/hugi-jeonhwa-saju-3.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">상담 후기</span>
+            <time class="ac-date" datetime="2026-11-28">2026. 11. 28.</time>
+          </span>
+          <h2 class="ac-title">전화 사주 상담 후기 세 편</h2>
+          <p class="ac-preview">전화로 사주를 보신 세 분의 기록을 그대로 옮겼습니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="학문">
+        <a class="ac-link" href="articles/sugang-2-juyeok-translation.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="학문">학문</span>
+            <span class="ac-branch">수강글</span>
+            <time class="ac-date" datetime="2026-11-27">2026. 11. 27.</time>
+          </span>
+          <h2 class="ac-title">주역 공부 . 번역서만 읽어서는 길이 멉니다</h2>
+          <p class="ac-preview">번역서만으로는 괘의 상도, 효의 자리도, 대상전과 계사전의 원리도 보이지 않습니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="영성">
+        <a class="ac-link" href="articles/seonggyeong-hwaeum-1-punghwa-gain.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="영성">영성</span>
+            <span class="ac-branch">성경화음</span>
+            <time class="ac-date" datetime="2026-11-27">2026. 11. 27.</time>
+          </span>
+          <h2 class="ac-title">聖經話音 제1편 · 주역 풍화가인(風火家人)</h2>
+          <p class="ac-preview">人之處家 在骨肉父子之間 — 사랑이 지나치면 예의를 잃고, 은혜가 지나치면 올바름을 잃게 됩니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/sangdam-2-saju-juyeok.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">상담글</span>
+            <time class="ac-date" datetime="2026-11-24">2026. 11. 24.</time>
+          </span>
+          <h2 class="ac-title">사주와 주역점, 언제 무엇을 보아야 할까요</h2>
+          <p class="ac-preview">사주는 타고난 흐름을, 주역점은 눈앞의 결정을 살핍니다. 언제 무엇을 보아야 할지 정리했습니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/sangdam-1-jeonju-saju.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">상담글</span>
+            <time class="ac-date" datetime="2026-11-20">2026. 11. 20.</time>
+          </span>
+          <h2 class="ac-title">전주 사주 상담 받기 전에 꼭 확인하고 가면 좋을 3가지</h2>
+          <p class="ac-preview">전주에서 사주 상담을 찾기 전에 미리 챙겨 오면 좋은 세 가지.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="학문">
+        <a class="ac-link" href="articles/sugang-1-myeongri-dokhak.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="학문">학문</span>
+            <span class="ac-branch">수강글</span>
+            <time class="ac-date" datetime="2026-11-20">2026. 11. 20.</time>
+          </span>
+          <h2 class="ac-title">명리학 독학, 왜 천간·지지 다음에서 막힐까 (사주 공부 순서)</h2>
+          <p class="ac-preview">음양오행과 천간·지지 다음에서 막히는 독학, 다섯 단계로 공부 순서를 다시 잡아 봅니다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      <article class="ac-card" data-cat="술수">
+        <a class="ac-link" href="articles/juyeok-64-01-jungcheongeon.html">
+          <span class="ac-top">
+            <span class="badge" data-cat="술수">술수</span>
+            <span class="ac-branch">주역 64 괘</span>
+            <time class="ac-date" datetime="2026-11-17">2026. 11. 17.</time>
+          </span>
+          <h2 class="ac-title">제1괘 중천건 — 천행건 군자이자강불식</h2>
+          <p class="ac-preview">天行健 君子以自強不息 — 하늘의 운행이 굳세어 쉼이 없으니, 군자는 스스로 힘써 멈추지 않는다.</p>
+          <span class="ac-more"><span>글 읽기</span><span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      </div>
+      <p class="ac-empty" id="acEmpty" hidden>이 갈래에 올라온 글이 아직 없습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="assets/flag-sm.png" alt="문진강원 강원기" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="index.html#services">상담 · 강의</a>
+        <a href="index.html#about">강원 소개</a>
+        <a href="archive.html">글 모음</a>
+        <a href="index.html#channels">공식 채널</a>
+        <a href="index.html#visit">오시는 길</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>상호</b>문진강원</p>
+      <p><b>사업자등록번호</b>528-09-03342</p>
+      <p><b>주소</b>전북특별자치도 전주시 완산구 곤지산3길 7-30</p>
+      <p><b>연락처</b><a href="tel:01037072331">010-3707-2331</a></p>
+      <p><b>이메일</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>카톡</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p class="biz-ch"><b>채널</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">카카오톡</a> · <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener">유튜브</a> · <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener">당근</a></p>
+    </div>
+
+    <nav class="footer-legal" aria-label="약관 및 사업자 정보">
+      <a href="terms.html">이용약관</a>
+      <a class="privacy" href="privacy.html">개인정보처리방침</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">사업자정보확인</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · 문진강원. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ac-tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ac-card'));
+  var empty = document.getElementById('acEmpty');
+  var VALID = { '전체': 1, '술수': 1, '학문': 1, '영성': 1 };
+
+  function apply(cat, updateHash) {
+    if (!VALID[cat]) cat = '전체';
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    var shown = 0;
+    cards.forEach(function (c) {
+      var on = (cat === '전체' || c.getAttribute('data-cat') === cat);
+      if (on) { c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden', ''); }
+    });
+    if (empty) empty.hidden = (shown !== 0);
+    if (updateHash) {
+      var target = (cat === '전체') ? location.pathname + location.search : '#' + encodeURIComponent(cat);
+      try { history.replaceState(null, '', target); } catch (e) { location.hash = (cat === '전체') ? '' : cat; }
+    }
+  }
+
+  function fromHash() {
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) { h = ''; }
+    return VALID[h] ? h : '전체';
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { apply(t.getAttribute('data-cat'), true); });
+  });
+  window.addEventListener('hashchange', function () { apply(fromHash(), false); });
+  apply(fromHash(), false);
+})();
+</script>
+</body>
+</html>
