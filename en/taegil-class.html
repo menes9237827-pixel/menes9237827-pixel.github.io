@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<script>
+(function () {
+  var GA_ID = 'G-S07FKNRQMW';
+  var ME_KEY = 'mg_exclude_ga';
+  var excluded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  try {
+    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    if (m) {
+      if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
+      else { localStorage.removeItem(ME_KEY); }
+    }
+    excluded = (localStorage.getItem(ME_KEY) === '1');
+  } catch (e) { excluded = false; }
+
+  if (excluded) {
+    window['ga-disable-' + GA_ID] = true;
+    return;
+  }
+
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Selection · Compatibility · Naming Class — Munjin Gangwon, Jeonju</title>
+<meta name="description" content="The class in date selection, compatibility and naming at Munjin Gangwon in Jeonju. The principles of saju myeongni put to actual use — choosing an auspicious day, weighing the harmony of two people, and setting meaning and sound into a name.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="alternate" hreflang="ko" href="https://menes9237827-pixel.github.io/taegil-class.html">
+<link rel="alternate" hreflang="en" href="https://menes9237827-pixel.github.io/en/taegil-class.html">
+<link rel="alternate" hreflang="x-default" href="https://menes9237827-pixel.github.io/taegil-class.html">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Munjin Gangwon">
+<meta property="og:title" content="Date Selection · Compatibility · Naming Class — Munjin Gangwon, Jeonju">
+<meta property="og:description" content="Choosing an auspicious day, weighing the harmony of two people, and setting meaning and sound into a name — the applied class in three fields.">
+<meta property="og:url" content="https://menes9237827-pixel.github.io/en/taegil-class.html">
+<meta property="og:image" content="https://menes9237827-pixel.github.io/assets/hanok-yard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/detail.css">
+<style>
+  /* 이 쪽(en/juyeok-class.html)만의 영문 조판 — detail.css는 한국어 본문에 맞춰져 있어 글자 폭만 조금 넓힌다 */
+  body{
+    font-family:"Noto Sans","Noto Sans KR","Noto Sans CJK KR",-apple-system,"Segoe UI",sans-serif;
+    word-break:normal;letter-spacing:.004em;
+  }
+  .ph-card dl>div{grid-template-columns:92px 1fr;gap:14px}
+  .ph-card dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+  .quote .en{margin-top:10px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+  .quote .src{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+  .prose p.pt{padding-left:1.1em}
+  .prepare .lb{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;min-width:110px}
+  .two-track h3 span{letter-spacing:.1em;text-transform:uppercase;margin-left:10px}
+  .cta-list li{grid-template-columns:94px 1fr}
+  .cta-list .lb{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .fee-head .han{letter-spacing:.14em}
+  .cta-list .map-lnk{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--ink-2);
+    border-bottom:1px solid rgba(31,29,26,.3);padding-bottom:1px}
+  .cta-list .map-lnk:hover{color:var(--brand-deep);border-color:var(--brand-deep)}
+  .kr-addr{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-3);letter-spacing:.01em}
+  @media (max-width:620px){
+    .ph-card dl>div{grid-template-columns:80px 1fr;gap:10px}
+    .cta-list li{grid-template-columns:80px 1fr}
+    .prepare .lb{min-width:0}
+    /* 좁은 화면에서 빵부스러기가 두 줄로 갈라질 때 끝에 대시만 남지 않게 */
+    .crumb .dash{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Munjin Gangwon — home">
+      <img class="flag brand-flag" src="../assets/flag-sm.png" alt="" width="47" height="26">
+      <span class="hanja">問津講院</span>
+      <span class="romaji">Munjin Gangwon</span>
+    </a>
+    <nav class="partnav" aria-label="Page menu">
+      <a href="#top" aria-current="page">Dates &amp; naming</a>
+      <a href="#fees">Fees</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-tel" href="tel:+821037072331">
+        <span class="dot" aria-hidden="true"></span><span class="label">Call</span> +82 10-3707-2331
+      </a>
+      <a class="lang-top" href="../taegil-class.html" hreflang="ko" lang="ko">한국어</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phero" id="top">
+    <div class="wrap">
+      <nav class="crumb" aria-label="You are here">
+        <a href="./">Munjin Gangwon</a>
+        <span aria-hidden="true">·</span>
+        <a class="here" href="./#readings">Study</a>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="now">Date Selection · Compatibility · Naming Class</span>
+      </nav>
+
+      <div class="phero-grid">
+        <div>
+          <p class="num">五<span>Dates · Compatibility · Naming</span></p>
+          <h1>Date Selection · Compatibility · Naming Class</h1>
+          <p class="hanja-sub" lang="zh-Hant">擇日 · 宮合 · 作名</p>
+          <p class="ph-lead">How the principles of saju myeongni are put to actual use. Three fields learned together: choosing the auspicious day, weighing the harmony of two people, and setting meaning and sound into a name.</p>
+          <div class="ph-actions">
+            <a class="btn btn-brand" href="reserve.html">Reserve · Prepay</a>
+            <a class="btn btn-solid" href="tel:+821037072331">Call or message</a>
+            <a class="btn btn-ghost" href="mailto:menes9237827@gmail.com">Email us</a>
+          </div>
+        </div>
+
+        <aside class="ph-card" aria-label="At a glance">
+          <span class="sym-wm card-wm" aria-hidden="true"></span>
+          <p class="cap">AT A GLANCE</p>
+          <dl>
+            <div><dt>Field</dt><dd>Date selection · Compatibility · Naming class</dd></div>
+            <div><dt>Format</dt><dd>One to one, in person or by video · group and institutional lectures</dd></div>
+            <div><dt>Process</dt><dd>After an enquiry we hear which field you wish to learn, and set the course and the pace</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+821037072331">+82 10-3707-2331</a></dd></div>
+            <div><dt>Channels</dt><dd class="ch-cell"><div class="chips">
+              <a href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#FEE500"/><g transform="translate(5.6 4.9) scale(0.867)"><path fill="#FFFFFF" d="M12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875z"/><path fill="#3C1E1E" d="M8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"/></g></svg></span><span>KakaoTalk</span></a>
+              <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></span><span>Naver Blog</span></a>
+              <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="igCard2" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".52" stop-color="#D62976"/><stop offset=".74" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igCard2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>Instagram</span></a>
+              <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span>YouTube</span></a>
+              <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="8.5" height="14" viewBox="10.4 3.8 19.7 32.4" xmlns="http://www.w3.org/2000/svg"><path fill="#FF6F0F" d="M20.269 15.922c-5.093 0-9.221 4.002-9.221 9.046 0 6.973 9.246 10.674 9.22 10.664-.025.01 9.222-3.69 9.222-10.664 0-5.044-4.129-9.046-9.221-9.046Zm0 12.707c-.69 0-1.365-.203-1.94-.583a3.468 3.468 0 0 1-1.285-1.551 3.426 3.426 0 0 1 .757-3.767 3.52 3.52 0 0 1 3.804-.75 3.482 3.482 0 0 1 1.567 1.274 3.432 3.432 0 0 1-.434 4.365 3.52 3.52 0 0 1-2.469 1.012Z"/><path fill="#00A05B" d="M22.345 4.399c-2.152 0-3.65 1.489-3.886 3.242-2.87-.785-5.118 1.368-5.118 3.751 0 1.818 1.258 3.286 2.943 3.763 1.357.384 3.799.098 3.799.098-.012-.587.534-1.232 1.376-1.82 2.396-1.669 4.271-2.455 4.56-4.732.304-2.376-1.482-4.302-3.674-4.302Z"/></svg></span><span>Daangn</span></a>
+              </div></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">意</span>What this class is</h2>
+      <p class="h2lead">What this course takes up</p>
+      <div class="prose">
+          <p>Once the power to read a saju is in place, there remains the place where that power is put to actual use. Date selection, compatibility and naming are those three fields. They are not three separate subjects: they are three ways of applying the same principles of myeongni to different places in life.</p>
+          <p class="pt"><strong>Date selection</strong> is the method of choosing the best time for a thing already decided upon. Setting the candidate days side by side, one analyses the combinations (合) and clashes (沖) of the stems and branches, avoiding the inauspicious days and picking out the auspicious one. It is used where the timing decides the outcome — a marriage, a move, the opening of a business, a contract.</p>
+          <p class="pt"><strong>Compatibility</strong> sets two people's saju side by side and analyses the bonds of combination and clash, of generating (生) and overcoming (剋).</p>
+          <p class="pt"><strong>Naming</strong> is the method of setting into one name the meaning of the characters (字義), their sound (音), and the five phases the saju has need of. All three fields have their root in the fundamental principle of yin and yang.</p>
+          <blockquote class="quote">
+            <img class="quote-sym" src="../assets/symbol-ink.png" alt="" width="16" height="16">
+            <p class="cn" lang="zh-Hant">時止則止 時行則行 動靜不失其時 其道光明</p>
+            <p class="en">When it is time to stop, it stops; when it is time to go forward, it goes forward. If movement and stillness do not miss their time, its way is bright.</p>
+            <p class="src">The I Ching · Tuan commentary on the Gen hexagram (艮卦 彖傳)</p>
+          </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">勸</span>Who this is for</h2>
+      <p class="h2lead">If even one of these fits, you may begin there</p>
+      <ul class="who">
+            <li>
+              <span class="n" aria-hidden="true">01</span>
+              <div><h3>You often have a day to choose</h3><p>Moves, openings, marriages, sales, lawsuits, contracts — matters of timing come up often, and you have always asked someone else.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">02</span>
+              <div><h3>You wish to look at the bond between two people</h3><p>You want to know compatibility not by feel but from the root principle of the bond.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">03</span>
+              <div><h3>You wish to name a child yourself</h3><p>You wish not to leave your child's name to another, but to choose it with meaning and sound together.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">04</span>
+              <div><h3>You wish to widen your consultations</h3><p>You read saju for others and wish to take on date selection, compatibility and naming as well.</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">05</span>
+              <div><h3>You wish to learn it systematically, as an interest or in your work</h3><p>You are looking for the laws by which the art of change works.</p></div>
+            </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">式</span>How it works</h2>
+      <p class="h2lead">One to one — in person or by video</p>
+      <ol class="steps">
+          <li class="step">
+            <p class="k">一</p>
+            <h3>We choose which field to begin with</h3>
+            <p>Among date selection, compatibility and naming, you choose what to learn first. Each can be taken on its own as well.</p>
+          </li>
+          <li class="step">
+            <p class="k">二</p>
+            <h3>We go back over the root of myeongni-hak</h3>
+            <p>All three fields start from myeongni-hak, so its foundations are taken up first.</p>
+          </li>
+          <li class="step">
+            <p class="k">三</p>
+            <h3>The rules are set up</h3>
+            <p>In date selection one learns to avoid the inauspicious and seek the auspicious (避凶趨吉) through the auspicious and inauspicious days and what is fitting (宜) and what is not (不宜); in compatibility, the relation between two saju; in naming, the five phases of the characters, their sound and their numbers.</p>
+          </li>
+          <li class="step">
+            <p class="k">四</p>
+            <h3>Learned on real cases</h3>
+            <p>Real days, real pairs of people, and how to apply it in practice are studied.</p>
+          </li>
+      </ol>
+      <div class="two-track">
+          <div class="track">
+            <h3>In person<span>Face to face</span></h3>
+            <p>Held sitting across from each other at Munjin Gangwon.</p>
+          </div>
+          <div class="track">
+            <h3>By video<span>Online</span></h3>
+            <p>Held in the same way over a video call.</p>
+          </div>
+      </div>
+      <div class="prepare">
+          <span class="lb">Textbook</span><span>Chosen together at the first consultation</span>
+          <span class="lb">What to bring</span><span>A notebook and a manse-ryeok (萬歲曆 — the ten-thousand-year calendar)</span>
+          <span class="lb">Cases</span><span>Real cases are worked through</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">深</span>The depth of this work</h2>
+      <p class="h2lead">The classics are the ground; the guidance is fitted to where you stand now</p>
+      <ul class="depths">
+          <li>
+            <p class="k" aria-hidden="true">用</p>
+            <h3>Putting the principle to use</h3>
+            <p>We look for the way a principle is applied to actual matters.</p>
+          </li>
+          <li>
+            <p class="k" aria-hidden="true">三</p>
+            <h3>Three fields as one</h3>
+            <p>Date selection, compatibility and naming share one root in yin, yang and the five phases.</p>
+          </li>
+          <li>
+            <p class="k" aria-hidden="true">例</p>
+            <h3>By real cases</h3>
+            <p>How the rules are applied in practice is studied.</p>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="fees">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">費</span>Fees</h2>
+      <p class="h2lead">The fee of the class in date selection, compatibility and naming differs with the field and its length</p>
+
+      <div class="fee-block">
+        <div class="fee-head"><h3>Class</h3><span class="han">擇 · 合 · 名</span></div>
+        <ul class="fee-list">
+          <li><span class="nm">Date selection · Compatibility · Naming class</span><span class="pr q">On request</span></li>
+          <li><span class="nm">Date selection<em>marriage · move · opening · contract · lawsuit · sale</em></span><span class="pr q">On request</span></li>
+          <li><span class="nm">Compatibility · Naming<em>the bond between two saju · the making of a name</em></span><span class="pr q">On request</span></li>
+          <li><span class="nm">Group · outside lectures<em>institutions · gatherings</em></span><span class="pr q">On request</span></li>
+        </ul>
+      </div>
+
+      <div class="hours">
+        <span class="lb">HOURS</span>
+        <span class="v">Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00</span>
+        <span class="sub">Open year-round · consultations are arranged by phone, text or email</span>
+      </div>
+
+      <p class="fee-foot">The class fee is quoted separately according to <b>the field, its length and the number of students.</b> For the exact fee and the schedule, please enquire by phone, text or email.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap narrow">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">問</span>Questions asked often</h2>
+      <div class="faq">
+          <details open>
+            <summary><span class="q" aria-hidden="true">Q</span><span>Do I have to take all three subjects?</span></summary>
+            <div class="a">No. You may begin with the field you need, one at a time. But since all three rest on yin, yang and the five phases, taking all three makes the study markedly more practical.</div>
+          </details>
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span><span>If I learn date selection, can I choose my own days at home?</span></summary>
+            <div class="a">Yes. You go as far as being able to set the candidate days side by side and choose among them for yourself. For a great matter, though, it is better to take a consultation alongside.</div>
+          </details>
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span><span>Does the naming class include name reading (鑑名)?</span></summary>
+            <div class="a">Along with the method of making a name, the class also takes up the reading of a name already given.</div>
+          </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <span class="sym-wm cta-wm" aria-hidden="true"></span>
+        <div>
+          <h2 class="h2"><span class="hanja" aria-hidden="true">緣</span>Enquiries</h2>
+          <p class="h2lead">Tell us the field you wish to learn (date selection, compatibility or naming) and how far you have studied myeongni, and we will set the place to begin together. The fee is as above; the schedule and the final fee are given on enquiry.</p>
+          <p class="cta-note">If the phone is not answered, leave a text or an email and it will be returned as soon as it is seen.</p>
+        </div>
+        <ul class="cta-list">
+          <li><span class="lb">Phone</span><a class="big" href="tel:+821037072331">+82 10-3707-2331</a></li>
+          <li><span class="lb">Email</span><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></li>
+          <li class="ch-row"><span class="lb">Channels</span><div class="chips">
+              
+              <a href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#FEE500"/><g transform="translate(5.6 4.9) scale(0.867)"><path fill="#FFFFFF" d="M12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875z"/><path fill="#3C1E1E" d="M8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"/></g></svg></span><span>KakaoTalk channel</span></a>
+              <a href="https://blog.naver.com/menes01" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></span><span>Naver Blog</span></a>
+              <a href="https://www.instagram.com/futura.saju/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="igCta2" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".52" stop-color="#D62976"/><stop offset=".74" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igCta2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>Instagram</span></a>
+              <a href="https://www.youtube.com/@미래사주" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span>YouTube</span></a>
+              <a href="https://www.daangn.com/kr/local-profile/%EB%AC%B8%EC%A7%84%EA%B0%95%EC%9B%90-46cbgq1tn4zh/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="9.7" height="16" viewBox="10.4 3.8 19.7 32.4" xmlns="http://www.w3.org/2000/svg"><path fill="#FF6F0F" d="M20.269 15.922c-5.093 0-9.221 4.002-9.221 9.046 0 6.973 9.246 10.674 9.22 10.664-.025.01 9.222-3.69 9.222-10.664 0-5.044-4.129-9.046-9.221-9.046Zm0 12.707c-.69 0-1.365-.203-1.94-.583a3.468 3.468 0 0 1-1.285-1.551 3.426 3.426 0 0 1 .757-3.767 3.52 3.52 0 0 1 3.804-.75 3.482 3.482 0 0 1 1.567 1.274 3.432 3.432 0 0 1-.434 4.365 3.52 3.52 0 0 1-2.469 1.012Z"/><path fill="#00A05B" d="M22.345 4.399c-2.152 0-3.65 1.489-3.886 3.242-2.87-.785-5.118 1.368-5.118 3.751 0 1.818 1.258 3.286 2.943 3.763 1.357.384 3.799.098 3.799.098-.012-.587.534-1.232 1.376-1.82 2.396-1.669 4.271-2.455 4.56-4.732.304-2.376-1.482-4.302-3.674-4.302Z"/></svg></span><span>Daangn</span></a>
+              </div></li>
+          <li><span class="lb">Visits</span><span>Only for class and course enquiries, by prior appointment</span></li>
+          <li><span class="lb">Address</span><span>7-30 Gonjisan 3-gil, Wansan-gu, Jeonju, Republic of Korea<span class="kr-addr" lang="ko">전북특별자치도 전주시 완산구 곤지산3길 7-30</span><a class="map-lnk" href="https://www.google.com/maps/search/?api=1&amp;query=7-30+Gonjisan+3-gil,+Wansan-gu,+Jeonju,+Jeollabuk-do,+South+Korea" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2"><span class="hanja" aria-hidden="true">他</span>Other pages</h2>
+      <div class="pager five">
+          <a class="pg" href="./">
+            <span>
+              <span class="pn">01 · HOME</span>
+              <h3>The house at the ford</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="saju.html">
+            <span>
+              <span class="pn">02 · SAJU</span>
+              <h3>Saju · Compatibility · Date Selection · Naming</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="myeongri.html">
+            <span>
+              <span class="pn">03 · SAJU CLASS</span>
+              <h3>Myeongni-hak — Saju Class</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="juyeok-class.html">
+            <span>
+              <span class="pn">04 · I CHING CLASS</span>
+              <h3>I Ching Divination Class</h3>
+            </span>
+            <span class="go"><span>Open</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="pg" href="../taegil-class.html" hreflang="ko" lang="ko">
+            <span>
+              <span class="pn">KO · 한국어</span>
+              <h3>이 편의 한국어 원문</h3>
+            </span>
+            <span class="go"><span>열기</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span class="footer-brand"><img class="footer-flag" src="../assets/flag-sm.png" alt="Munjin Gangwon flag" width="40" height="22">問津講院</span>
+      <nav class="footer-nav" aria-label="Footer menu">
+        <a href="./">Home</a>
+        <a href="./#readings">Readings</a>
+        <a href="./#travellers">Korean Tarot</a>
+        <a href="#fees">Fees</a>
+        <a href="#faq">Questions</a>
+        <a href="reserve.html">Reserve · Prepay</a>
+        <a href="#contact">Contact</a>
+        <a href="../taegil-class.html" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+    </div>
+
+    <div class="biz">
+      <p><b>Business</b>Munjin Gangwon</p>
+      <p><b>Registration</b>528-09-03342</p>
+      <p><b>Address</b>7-30 Gonjisan 3-gil, Wansan-gu, Jeonju, Jeollabuk-do, Republic of Korea</p>
+      <p><b>Phone</b><a href="tel:+821037072331">+82 10-3707-2331</a></p>
+      <p><b>Email</b><a href="mailto:menes9237827@gmail.com">menes9237827@gmail.com</a></p>
+      <p><b>KakaoTalk</b><a href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">pf.kakao.com/_pguvX</a></p>
+      <p class="biz-ch"><b>Hours</b>Phone: weekdays 16:00–18:00, Sat–Sun 15:00–19:00, Korea time (open year-round)</p>
+    </div>
+
+    <nav class="footer-legal" aria-label="Terms and business information">
+      <a href="../terms.html" hreflang="ko" lang="ko">Terms of Service (Korean)</a>
+      <a class="privacy" href="../privacy.html" hreflang="ko" lang="ko">Privacy Policy (Korean)</a>
+      <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5280903342" target="_blank" rel="noopener noreferrer">Business information (FTC)</a>
+    </nav>
+
+    <div class="copyright">
+      <span>© 2026 問津講院 · Munjin Gangwon. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
