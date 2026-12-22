@@ -1,16 +1,12 @@
 /* 문진강원 — 글 모음(archive.html) · 개별 글(articles/*.html)
    detail.css의 한지(#F7F2EA) · 먹색(#1F1D1A) · 인주(#A93226) · 강원기(#009DBC) 체계를 그대로 씁니다. */
 
-/* ---------- 갈래 배지 — 술수 적갈 · 학문 청록 · 영성 먹빛 ---------- */
-.badge{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:3px 10px 4px;border-radius:2px;
-  font-size:11.5px;font-weight:700;letter-spacing:.14em;line-height:1.3;
-  color:#fff;background:var(--seal);white-space:nowrap;
-}
-.badge[data-cat="술수"]{background:var(--seal)}
-.badge[data-cat="학문"]{background:var(--brand-deep)}
-.badge[data-cat="영성"]{background:#6A5D4B}
+/* ---------- 갈래 빛 — 술수 적갈 · 학문 청록 · 영성 먹빛 · 단상록 황토 · 공지 회색 ---------- */
+[data-cat="sulsu"]{--cat:var(--seal)}
+[data-cat="hangmun"]{--cat:var(--brand-deep)}
+[data-cat="yeongseong"]{--cat:#6A5D4B}
+[data-cat="dansangnok"]{--cat:#7A5C2E}
+[data-cat="gongji"]{--cat:#5B5750}
 
 /* ---------- 글 모음 : 머리 ---------- */
 .ac-hero{padding-bottom:0}
@@ -25,69 +21,103 @@
   font-size:clamp(15px,1.75vw,17px);line-height:1.95;color:var(--ink);max-width:44em;
 }
 
-/* ---------- 갈래 탭 ---------- */
+/* ---------- 글 모음 : 카테고리 트리(왼쪽) + 글 목록(오른쪽) — 네이버 블로그형 ---------- */
 .ac-list{padding-top:clamp(22px,3.2vw,34px)}
-.ac-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.ac-tab{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 20px;border:1px solid var(--line);border-radius:2px;
-  background:rgba(255,253,248,.55);
-  font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:.12em;
-  color:var(--ink-2);cursor:pointer;
-  transition:background .25s ease,color .25s ease,border-color .25s ease;
-}
-.ac-tab .n{font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--ink-4)}
-.ac-tab:hover{border-color:var(--ink);color:var(--ink)}
-.ac-tab:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
-.ac-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--hanji)}
-.ac-tab[aria-selected="true"] .n{color:rgba(247,242,234,.72)}
-.ac-tab[data-cat="술수"][aria-selected="true"]{background:var(--seal);border-color:var(--seal)}
-.ac-tab[data-cat="학문"][aria-selected="true"]{background:var(--brand-deep);border-color:var(--brand-deep)}
-.ac-tab[data-cat="영성"][aria-selected="true"]{background:#6A5D4B;border-color:#6A5D4B}
+.ac-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,4vw,58px);align-items:start}
+.ac-side{min-width:0}
 
-/* ---------- 글 카드 ---------- */
-.ac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(22px,3vw,30px)}
-.ac-card{
-  --cat:var(--seal);
-  position:relative;display:flex;flex-direction:column;
-  background:linear-gradient(to bottom,var(--paper),rgba(252,249,243,.55));
-  border:1px solid var(--line);
-  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
-}
-.ac-card[data-cat="술수"]{--cat:var(--seal)}
-.ac-card[data-cat="학문"]{--cat:var(--brand-deep)}
-.ac-card[data-cat="영성"]{--cat:#6A5D4B}
-.ac-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cat);opacity:.9}
-.ac-card:hover{transform:translateY(-3px);box-shadow:0 22px 42px -34px rgba(31,29,26,.55);border-color:rgba(31,29,26,.22)}
-.ac-card[hidden]{display:none}
-.ac-link{display:flex;flex-direction:column;flex:1;padding:24px 22px 18px;min-height:196px}
-.ac-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.ac-branch{font-size:11.5px;letter-spacing:.12em;color:var(--ink-3)}
-.ac-date{margin-left:auto;font-size:11px;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap}
-.ac-title{margin-top:15px;font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.55;letter-spacing:0;color:var(--ink)}
-.ac-preview{margin-top:10px;font-size:13.5px;line-height:1.85;color:var(--ink-3)}
-.ac-more{
-  margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;letter-spacing:.18em;color:var(--ink-4);transition:color .3s ease;
-}
-.ac-more .arrow{font-size:15px;transition:transform .3s ease}
-.ac-card:hover .ac-more{color:var(--cat)}
-.ac-card:hover .ac-more .arrow{transform:translateX(3px)}
-.ac-empty{margin-top:26px;font-size:14px;color:var(--ink-3)}
+/* 모바일 펼침 막대 (PC에서는 보이지 않음) */
+.ac-catbox-sum{display:none}
+.ac-catbox-lb{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink);flex:none}
+.ac-catbox-cur{margin-left:auto;min-width:0;font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);text-align:right}
+.ac-catbox-caret{flex:none;width:8px;height:8px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.ac-catbox[open] .ac-catbox-caret{transform:rotate(-135deg) translateY(-1px)}
 
-@media (max-width:1024px){
-  .ac-grid{grid-template-columns:repeat(2,1fr)}
+.ac-side-h{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.ac-side-title{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--ink)}
+.ac-side-en{font-size:10px;letter-spacing:.2em;color:var(--ink-4)}
+
+.ac-tree{padding-top:4px}
+.ac-tree a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:6px 8px;border-left:2px solid transparent;
+  font-size:13px;line-height:1.55;letter-spacing:.02em;color:var(--ink-2);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
 }
-@media (max-width:660px){
-  .ac-grid{grid-template-columns:1fr;gap:14px}
-  .ac-link{min-height:0;padding:20px 18px 16px}
-  .ac-title{font-size:16px}
+.ac-tree a:hover{color:var(--ink);background:rgba(255,253,248,.7)}
+.ac-tree a .n{flex:none;font-size:11px;font-weight:400;letter-spacing:.02em;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.ac-tree a .n.is-zero{opacity:.62}
+.ac-tree a[aria-current="true"]{color:var(--ink);font-weight:700;background:rgba(31,29,26,.05);border-left-color:var(--cat,var(--ink))}
+.ac-tree a[aria-current="true"] .n{color:var(--ink-2);opacity:1}
+
+.ac-all{font-weight:600;color:var(--ink);margin-bottom:4px}
+.ac-group{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.ac-group-h{font-weight:600;letter-spacing:.06em}
+.ac-sq{display:inline-block;flex:none;width:6px;height:6px;margin-right:7px;background:var(--cat,var(--ink));transform:translateY(-1px)}
+.ac-gname{flex:1;min-width:0}
+.ac-sub{margin-left:14px;border-left:1px solid var(--line-2)}
+.ac-sub a{padding-left:12px;font-size:12.5px}
+
+/* ---------- 글 목록 (제목 한 줄 + 오른쪽 작성일) ---------- */
+.ac-main{min-width:0}
+.ac-list-head{padding-bottom:13px;border-bottom:1.5px solid var(--ink);scroll-margin-top:96px}
+.ac-list-path{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:7px;font-size:12px;letter-spacing:.12em;color:var(--ink-3)}
+.ac-list-path .ac-sep{letter-spacing:0;color:var(--ink-4)}
+.ac-path-cat{font-weight:700;color:var(--cat,var(--ink-2))}
+.ac-list-path[hidden]{display:none}
+.ac-list-title{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;
+  font-family:var(--sans);font-weight:700;font-size:clamp(20px,2.3vw,25px);
+  line-height:1.35;letter-spacing:.02em;color:var(--ink);
+}
+.ac-list-title .n{font-weight:400;font-size:13.5px;letter-spacing:.04em;color:var(--ink-3)}
+
+.ac-rows{margin-top:2px}
+.ac-row{border-bottom:1px solid var(--line-2)}
+.ac-row[hidden]{display:none}
+.ac-row-link{display:flex;align-items:baseline;gap:18px;padding:14px 6px 13px;color:var(--ink);transition:background .2s ease}
+.ac-row-link:hover{background:rgba(255,253,248,.72)}
+.ac-row-title{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:var(--ink);transition:color .2s ease}
+.ac-row-link:hover .ac-row-title{color:var(--seal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ac-row-cat{flex:none;font-size:11px;line-height:1.5;letter-spacing:.04em;color:var(--ink-4);white-space:nowrap}
+.ac-row-cat::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;vertical-align:1px;background:var(--cat,var(--ink-4))}
+.ac-row-date{flex:none;font-size:11.5px;line-height:1.5;letter-spacing:.05em;color:var(--ink-4);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-ac-view="board"] .ac-row-cat{display:none}
+
+.ac-empty{padding:46px 0 10px;text-align:center}
+.ac-empty[hidden]{display:none}
+.ac-empty-msg{font-size:14.5px;letter-spacing:.02em;color:var(--ink-3)}
+.ac-empty-all{display:inline-block;margin-top:14px;padding-bottom:2px;border-bottom:1px solid rgba(0,104,126,.35);font-size:12.5px;letter-spacing:.08em;color:var(--brand-deep)}
+.ac-empty-all:hover{border-bottom-color:var(--brand-deep)}
+
+@media (max-width:900px){
+  .ac-layout{grid-template-columns:1fr;gap:22px}
+  .ac-catbox{border:1px solid var(--line);background:rgba(255,253,248,.55)}
+  .ac-catbox-sum{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none}
+  .ac-catbox-sum::-webkit-details-marker{display:none}
+  .ac-catbox-body{padding:2px 16px 14px;border-top:1px solid var(--line-2)}
+  .ac-side-h{display:none}
+  .ac-tree{padding-top:2px}
+  .ac-tree a{padding:9px 8px;font-size:13.5px}
+  .ac-sub a{padding:8px 8px 8px 12px;font-size:13px}
+}
+@media (max-width:620px){
+  .ac-row-link{gap:10px;padding:12px 2px 11px}
+  .ac-row-title{font-size:14.5px;line-height:1.55}
+  .ac-row-cat{display:none}
+  .ac-row-date{font-size:10.5px;padding-top:3px}
+  .ac-list-head{padding-bottom:11px}
 }
 
 /* ---------- 개별 글 : 머리 ---------- */
 .art-hero{padding-bottom:clamp(26px,3.4vw,38px)}
-.art-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,28px)}
-.art-branch{font-size:12px;letter-spacing:.14em;color:var(--ink-3)}
+.art-badges{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,28px)}
+.art-path{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;letter-spacing:.1em;color:var(--ink-3)}
+.art-path a{transition:color .2s ease}
+.art-path a:hover{text-decoration:underline;text-underline-offset:3px}
+.art-cat{font-weight:700;color:var(--cat,var(--ink-2))}
+.art-sep{letter-spacing:0;color:var(--ink-4)}
+.art-board{color:var(--ink-2)}
 .art-date{margin-left:auto;font-size:11.5px;letter-spacing:.08em;color:var(--ink-4);white-space:nowrap}
 .art-hero h1{
   font-family:var(--sans);font-weight:700;
