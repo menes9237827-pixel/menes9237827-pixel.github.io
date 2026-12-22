@@ -1081,7 +1081,6 @@
     {id:'gunghap',   nm:'심층 궁합',        ds:'4단계 심층 분석',            en:'In-Depth Compatibility', enDs:'Four-stage in-depth analysis', price:200000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
     {id:'taegil1',   nm:'택일',             ds:'흉일은 피하고 길일 선택',    en:'Auspicious Date Selection', enDs:'Avoid inauspicious days and choose a fortunate date', price:200000, cats:['phone','email'], unit:'1인', unitEn:'1 person'},
     {id:'taegil2',   nm:'택일',             ds:'두 사람의 관계의 작용을 분석 후 택일', en:'Auspicious Date Selection', enDs:'Analyze how the two relate, then choose an auspicious date', price:300000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
-    {id:'onepick',   nm:'원컷 주역점',      ds:'카톡, 문자 카드 발송',      en:'One-Cut I Ching Reading', enDs:'Card sent via KakaoTalk or SMS', price:15000,  cats:['phone','email']},
     {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      en:'I Ching Divination', enDs:'Asking the will of Heaven', price:100000, cats:['phone','email','visit']},
     {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        en:'Child’s Career & Aptitude', enDs:'Your child’s temperament and strengths', price:100000, cats:['phone','email','visit']},
     {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['phone','email']},
@@ -1630,19 +1629,16 @@
   var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
   var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
   var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.';
-  var Q_S_ONEPICK='원컷주역점은 구체적인 질문과 함께 자신의 상황을 자세히 설명해 주시면 더 명확한 답변을 해드릴 수 있습니다.';
   var Q_S_TAROT='주역타로는 구체적인 질문과 현재 처한 상황을 자세히 설명해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
   var Q_S_GAMMYEONG='감명은 감명하시려는 이유를 구체적으로 말씀해 주세요.';
   var Q_PH_DEFAULT_EN='Please describe your current situation and background in detail.';
   var Q_PH_CLASS_EN='Please tell us what you would like to study and how much you have studied so far.';
   var Q_S_SAJU_EN='For a Saju consultation, please share your specific questions, current situation, wishes, and future plans in detail — this helps us give you a more accurate reading.';
-  var Q_S_ONEPICK_EN='For a One-Cut I Ching reading, please ask a specific question and describe your situation in detail for a clearer answer.';
   var Q_S_TAROT_EN='For I Ching Tarot, please describe your specific question and current situation in detail for a more accurate reading.';
   var Q_S_GAMMYEONG_EN='For name analysis (Gammyeong), please explain in detail why you would like your name analyzed.';
   var Q_SAJU_BASED={saju:1, career:1, gunghap:1, taegil1:1, taegil2:1, jakmyeong:1, chulsan:1};
   function qGuideFor(prodId){
     if(!prodId) return '';
-    if(prodId==='onepick') return T(Q_S_ONEPICK,Q_S_ONEPICK_EN);
     if(prodId==='gammyeong') return T(Q_S_GAMMYEONG,Q_S_GAMMYEONG_EN);
     if(prodId.indexOf('tarot-')===0) return T(Q_S_TAROT,Q_S_TAROT_EN);
     if(Q_SAJU_BASED[prodId]) return T(Q_S_SAJU,Q_S_SAJU_EN);
