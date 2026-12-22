@@ -9,9 +9,9 @@
 <iframe id="f"></iframe>
 <script>
 var q=new URLSearchParams(location.search);
-var w=+(q.get('w')||390), h=+(q.get('h')||900), src=q.get('src')||'en/juyeok-tarot.html';
+var w=+(q.get('w')||390), h=+(q.get('h')||900), z=+(q.get('z')||1), src=q.get('src')||'en/juyeok-tarot.html';
 var f=document.getElementById('f');
-f.style.width=w+'px'; f.style.height=h+'px'; f.src=src;
+f.style.width=w+'px'; f.style.height=h+'px'; f.src=src; if(z!==1) f.style.zoom=z;
 window.M=function(){
   var doc=f.contentDocument, d=doc.documentElement, win=f.contentWindow;
   var vw=d.clientWidth, over=[];
