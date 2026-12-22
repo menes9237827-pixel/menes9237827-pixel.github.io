@@ -1148,6 +1148,29 @@
     return p.nm + (p.unit ? ' ('+p.unit+')' : '');
   }
   function catNm(c){ return isEn() ? CATS[c].en : CATS[c].nm; }
+
+  /* ---------- GA4 관심도 측정 (화면에 표시되지 않음) ----------
+     select_service_category: 1단계에서 상담·수강·수행 분야나 세부 항목을 고를 때
+     reservation_submit: 신청서(Web3Forms) 전송이 실제로 성공했을 때
+     측정 코드가 실패해도 예약 동작에 영향이 없도록 gtag 확인·try/catch로 감싼다. */
+  var GA_PAGE_LANG = 'ko';   /* en/reserve.html 은 'en' */
+  function gaCategoryOf(cat, prod){
+    var key = String(cat || '') + ' ' + (prod ? ((prod.id || '') + ' ' + (prod.nm || '') + ' ' + (prod.en || '')) : '');
+    if(/정좌|독공|수행|명상|medit/i.test(key)) return '수행';
+    if(cat === 'class') return '수강';
+    if(cat === 'phone' || cat === 'email' || cat === 'visit' || cat === 'hyu') return '상담';
+    return '기타';
+  }
+  function gaTrack(name, cat, prod){
+    try {
+      if (typeof gtag !== 'function') return;
+      gtag('event', name, {
+        service_category: gaCategoryOf(cat, prod),
+        service_name: prod ? prodTitle(prod) : (cat ? catNm(cat) : ''),
+        page_lang: GA_PAGE_LANG
+      });
+    } catch (e) {}
+  }
   function isTarotId(id){ return !!id && id.indexOf('tarot-') === 0; }
   function isForeignTarotId(id){ return id === 'tarot-ex30' || id === 'tarot-ex60'; }
   function isTarot(){ return isTarotId(S.prod); }
@@ -1265,7 +1288,7 @@
 
   var catInputs = document.querySelectorAll('input[name="cat"]');
   for(var ci=0; ci<catInputs.length; ci++){
-    catInputs[ci].addEventListener('change', function(){
+    catInputs[ci].addEventListener('change', function(ev){
       S.cat = this.value;
       S.prod=null; S.date=null; S.time=null;
       CAL.A.view={y:0,m:0}; CAL.B.view={y:0,m:0};
@@ -1279,6 +1302,7 @@
       resetTerms(); syncTermsGate();
       err1.hidden=true;
       updateLoc();
+      if(ev && ev.isTrusted) gaTrack('select_service_category', S.cat, null);
     });
   }
 
@@ -1346,6 +1370,7 @@
     syncTermsGate();
     updateLoc();
     err1.hidden=true;
+    if(S.prod) gaTrack('select_service_category', S.cat, productById(S.prod));
   });
 
   /* ---------- 2단계 : 달력 두 개 ---------- */
@@ -2051,6 +2076,7 @@
       if(r.ok && j && (j.success===true || String(j.success)==='true')){
         setSending(false);
         showSendOk(key);
+        gaTrack('reservation_submit', S.cat, productById(S.prod));
         toast(T('예약 신청서를 보냈습니다.','Your reservation request has been sent.'));
       } else {
         setSending(false);
