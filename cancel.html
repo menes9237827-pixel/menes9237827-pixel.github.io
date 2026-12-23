@@ -281,8 +281,8 @@
             </label>
 
             <label class="fm wide">
-              <span class="lb">예약하신 날짜 · 시간 <span class="req">*</span></span>
-              <input type="text" id="fWhen" maxlength="80" placeholder="예) 2027년 1월 10일 오후 2시" enterkeyhint="next">
+              <span class="lb">예약하신 날짜 · 시간 <span class="req">*</span><span class="opt">이메일 상담은 접수하신 날</span></span>
+              <input type="text" id="fWhen" maxlength="80" placeholder="예) 2027년 1월 10일 오후 2시 · 이메일 상담은 2026년 12월 24일 접수" enterkeyhint="next">
             </label>
 
             <label class="fm wide">
@@ -290,7 +290,7 @@
               <input type="text" id="fCat" list="catList" maxlength="60" placeholder="예) 전화 상담 · 사주 상담" enterkeyhint="next">
               <datalist id="catList">
                 <option value="전화 상담">
-                <option value="이메일 상담">
+                <option value="이메일 상담 (문서 발송)">
                 <option value="방문 상담 (본원)">
                 <option value="휴휴재 주말 방문 상담">
                 <option value="강의 수강 상담">
@@ -469,7 +469,7 @@
     readForm();
     if(!S.name) return '신청자 성함을 적어 주십시오.';
     if(digits(S.tel).length<9) return '연락처를 정확히 적어 주십시오. (예: 010-3707-2331)';
-    if(!S.when) return '예약하신 날짜와 시간을 적어 주십시오. (예: 2027년 1월 10일 오후 2시)';
+    if(!S.when) return '예약하신 날짜와 시간을 적어 주십시오. (이메일 상담은 접수하신 날을 적어 주십시오. 예: 2027년 1월 10일 오후 2시)';
     if(!S.bank) return '환불받으실 은행명을 적어 주십시오.';
     if(digits(S.acct).length<8) return '계좌번호를 정확히 적어 주십시오.';
     if(!S.holder) return '예금주 성함을 적어 주십시오.';

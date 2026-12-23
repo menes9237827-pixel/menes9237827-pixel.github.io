@@ -139,6 +139,7 @@
   /* 진행바 */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(20px,3vw,30px);padding:0;list-style:none}
   .steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px}
+  .steps li[hidden]{display:none}
   .steps li::before{
     content:"";position:absolute;top:13px;left:calc(50% + 17px);right:calc(-50% + 17px);
     height:1px;background:var(--line);
@@ -564,6 +565,29 @@
     .time-grid{grid-template-columns:repeat(3,1fr)}
     .rsv-nav .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:13.5px}
   }
+
+  /* ===== 2026-12-24: 항목별 안내 · 추가 인원 · 파일 첨부 ===== */
+  .cat-guide{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--brand);background:rgba(241,234,222,.55);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .cat-guide p{margin:0}
+  .cat-guide p+p{margin-top:5px}
+  .cat-guide b{color:var(--ink);font-weight:600}
+  .prod-guide{margin-top:12px;padding:13px 15px;border:1px solid var(--line);background:rgba(252,249,243,.85);font-size:13px;line-height:1.78;color:var(--ink-2)}
+  .prod-guide p{margin:0}
+  .prod-guide p+p{margin-top:7px}
+  .prod-guide .pg-sub{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .people-box>.lb{display:block;margin-bottom:4px}
+  .person{margin-top:12px;padding:12px 14px;border:1px solid var(--line);background:rgba(252,249,243,.55)}
+  .person-ttl{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+  .person-ttl .req{color:var(--seal);margin-left:2px}
+  .person-ttl .opt{color:var(--ink-4);font-size:11.5px;font-weight:500;margin-left:4px}
+  .person .fm+.fm{margin-top:10px}
+  #birthPlanBox .bd-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)}
+  .fm input[type="month"],.fm input[type="file"]{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:2px;font:inherit;font-size:14.5px;color:var(--ink)}
+  .fm input[type="file"]{padding:9px 10px;font-size:13px}
+  .q-guide{white-space:pre-line}
+  @media (max-width:640px){
+    #birthPlanBox .bd-row{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -628,12 +652,13 @@
           <span class="sb-go">바로 가기 →</span>
         </a>
         <p class="ph-lead">
-          다섯 가지 상담 가운데 하나를 고르시고, 달력에서 날짜와 시간을 정하신 뒤 신청자 정보를 적어 주십시오.
+          다섯 가지 상담 가운데 하나를 고르시고 세부 품목을 고르신 뒤 신청자 정보를 적어 주십시오.
+          전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 달력 없이 바로 신청서를 보내시면 됩니다.
           결제하시고 신청서를 보내시면 예약이 확정됩니다.
         </p>
         <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.</small></p>
         <ul class="rsv-notes">
-          <li><b data-en-solo="4 steps">4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.</span></li>
+          <li><b data-en-solo="4 steps">4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 달력 없이 신청자 정보로 바로 이어집니다.</span></li>
           <li><b>선결제</b><span>입금과 동시에 예약이 확정됩니다.</span></li>
           <li><b>환불</b><span>접수 24시간 이내 취소는 전액 환불합니다.</span></li>
         </ul>
@@ -685,13 +710,13 @@
                 <input type="radio" name="cat" value="phone">
                 <span class="no">1</span>
                 <span class="nm">전화 상담</span>
-                <span class="ds">전화로 1:1 상담 · 평일 16~18시 · 토·일 15~19시</span>
+                <span class="ds">사주 · 자녀진로 · 심층 궁합 · 주역점 · 평일 16~18시 · 토·일 15~19시</span>
               </label>
               <label class="cat" data-cat="email">
                 <input type="radio" name="cat" value="email">
                 <span class="no">2</span>
-                <span class="nm">이메일 상담</span>
-                <span class="ds">365일 연중 가능 · 분석서 발송</span>
+                <span class="nm">이메일 상담 (문서 발송)</span>
+                <span class="ds">365일 연중 가능 · 달력 없이 바로 접수 · 분석서 발송</span>
               </label>
               <label class="cat" data-cat="visit">
                 <input type="radio" name="cat" value="visit">
@@ -719,7 +744,9 @@
               <p class="k">세부 품목</p>
             </div>
             <p class="hint" id="prodHint">하나만 골라 주십시오. 고르시면 금액이 바로 보입니다.</p>
+            <div class="cat-guide" id="catGuide" hidden></div>
             <div class="prod-grid" id="prodGrid" role="radiogroup" aria-label="세부 품목"></div>
+            <div class="prod-guide" id="prodGuide" hidden></div>
             <p class="prod-note" id="prodNote" hidden></p>
           </div>
 
@@ -759,7 +786,7 @@
                 </div>
                 <div class="cal-grid" id="calGridA"></div>
                 <p class="cal-closure" id="calClosureA" hidden></p>
-                <p class="cal-email" id="emailNoteA" hidden>365일 연중 가능합니다. 신청 후 1주 후 2주 안에 분석서를 발송해 드립니다.</p>
+                <p class="cal-email" id="emailNoteA" hidden>365일 연중 가능합니다. 접수 후 1~2주 이내에 분석서를 발송해 드립니다(주역점 1~3일, 출산택일 3~4주).</p>
                 <div class="slot-box" id="timeWrapA" hidden>
                   <div class="slot-head">
                     <p class="k">시간</p>
@@ -790,7 +817,6 @@
             <p class="cal-legend">
               <span><i style="background:#00687E"></i>고르신 날</span>
               <span><i style="background:#EAE1D1"></i>고를 수 없는 날</span>
-              <span><i style="background:#B4574B"></i>휴무</span>
             </p>
 
             <p class="err" id="err2" hidden></p>
@@ -840,7 +866,28 @@
                   <label class="sex"><input type="radio" name="sex" value="남"><span>남</span></label>
                   <label class="sex"><input type="radio" name="sex" value="여"><span>여</span></label>
                 </div>
-                <p class="hint bd-hint" style="margin-top:8px">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.</p>
+                <p class="hint bd-hint" style="margin-top:8px" id="bdHint">태어난 시간을 모르시면 비워 두십시오. 시(時) 없이도 사주 분석은 가능하지만 다소 분석이 미비할 수 있습니다.</p>
+              </div>
+
+              <div class="fm wide hide-box people-box" id="peopleBox" hidden>
+                <span class="lb" id="peopleLb">함께 보실 분 정보</span>
+                <div id="peopleList"></div>
+              </div>
+
+              <div class="fm wide hide-box" id="birthPlanBox" hidden>
+                <span class="lb">출산 예정 정보 <span class="req">*</span></span>
+                <div class="bd-row">
+                  <input type="month" id="fBirthMonth" aria-label="출산 예정 달" min="2026-12" max="2028-12">
+                  <input type="text" id="fBirthWeek" placeholder="예) 36주차" aria-label="출산 예상 주" enterkeyhint="next">
+                  <input type="date" id="fBirthDue" aria-label="출산 예정일">
+                </div>
+                <p class="hint" style="margin-top:8px">출산 예정 달 · 예상 주 · 예상일을 아시는 대로 적어 주십시오. 병원이 허용한 기간과 주치의의 판단이 먼저입니다.</p>
+              </div>
+
+              <div class="fm wide hide-box" id="fileBox" hidden>
+                <span class="lb">기존 작명서 첨부 <span class="opt">선택</span></span>
+                <input type="file" id="fFile" accept="image/*,application/pdf">
+                <p class="hint" style="margin-top:8px">기존 작명서가 있으시면 함께 보내 주십시오. 파일 첨부가 전송되지 않을 경우 기존 작명서는 menes9237827@gmail.com 또는 카카오톡 채널로 보내 주시기 바랍니다.</p>
               </div>
 
               <label class="fm wide" id="emailBox">
@@ -873,7 +920,7 @@
                 <input type="checkbox" id="fAgree">
                 <span>개인정보 수집·이용에 동의합니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span>
               </label>
-              <p class="sub" id="agreeSub">받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)</p>
+              <p class="sub" id="agreeSub">받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 궁합·택일·출산택일을 고르신 경우 함께 보는 분의 정보(성명·생년월일·태어난 시간·성별)와 출산 예정 정보 / 감명을 고르신 경우 첨부하신 작명서 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)</p>
             </div>
 
             <p class="err" id="err3" hidden></p>
@@ -1078,14 +1125,16 @@
   /* ---------- 상품 ---------- */
   var PRODUCTS = [
     {id:'saju',      nm:'사주 상담',        ds:'사주팔자로 나의 기질과 처해진 상황', en:'Saju Consultation', enDs:'Your temperament and current situation through your Four Pillars', price:100000, cats:['phone','email','visit','hyu']},
-    {id:'gunghap',   nm:'심층 궁합',        ds:'4단계 심층 분석',            en:'In-Depth Compatibility', enDs:'Four-stage in-depth analysis', price:200000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
-    {id:'taegil1',   nm:'택일',             ds:'흉일은 피하고 길일 선택',    en:'Auspicious Date Selection', enDs:'Avoid inauspicious days and choose a fortunate date', price:200000, cats:['phone','email'], unit:'1인', unitEn:'1 person'},
-    {id:'taegil2',   nm:'택일',             ds:'두 사람의 관계의 작용을 분석 후 택일', en:'Auspicious Date Selection', enDs:'Analyze how the two relate, then choose an auspicious date', price:300000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
-    {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      en:'I Ching Divination', enDs:'Asking the will of Heaven', price:100000, cats:['phone','email','visit']},
     {id:'career',    nm:'자녀진로·적성',    ds:'아이의 기질과 적성',        en:'Child’s Career & Aptitude', enDs:'Your child’s temperament and strengths', price:100000, cats:['phone','email','visit']},
-    {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['phone','email']},
-    {id:'jakmyeong', nm:'작명 · 개명',      ds:'큰 사람은 큰 이름으로',      en:'Naming · Name Change', enDs:'A great person deserves a great name', price:500000, cats:['phone','email']},
-    {id:'chulsan',   nm:'출산택일',         ds:'천구대통하는 길한 팔자로',  en:'Birth Date Selection', enDs:'A fortunate chart in harmony with Heaven', price:1000000,cats:['phone','email']},
+    {id:'gunghap',   nm:'심층 궁합',        ds:'4단계 심층 분석',            en:'In-Depth Compatibility', enDs:'Four-stage in-depth analysis', price:200000, cats:['phone','email'], unit:'2인', unitEn:'2 people'},
+    {id:'juyeok',    nm:'주역점',           ds:'하늘의 뜻을 묻습니다',      en:'I Ching Divination', enDs:'Asking the will of Heaven', price:100000, cats:['phone','email','visit']},
+    {id:'taegil1',   nm:'택일',             ds:'흉일은 피하고 길일 선택',    en:'Auspicious Date Selection', enDs:'Avoid inauspicious days and choose a fortunate date', price:200000, cats:['email'], unit:'1인', unitEn:'1 person'},
+    {id:'taegil2',   nm:'택일',             ds:'두 사람의 관계의 작용을 분석 후 택일', en:'Auspicious Date Selection', enDs:'Analyze how the two relate, then choose an auspicious date', price:300000, cats:['email'], unit:'2인', unitEn:'2 people'},
+    {id:'gammyeong', nm:'감명',             ds:'이름의 균형과 조화',        en:'Name Analysis (Gammyeong)', enDs:'Balance and harmony of a name', price:100000, cats:['email']},
+    {id:'jakmyeong', nm:'작명 · 개명',      ds:'큰 사람은 큰 이름으로',      en:'Naming · Name Change', enDs:'A great person deserves a great name', price:500000, cats:['email']},
+    {id:'aho',       nm:'아호',             ds:'한 사람을 부르는 또 다른 이름', en:'Pen Name (Aho)', enDs:'Another name by which a person is known', price:300000, cats:['email']},
+    {id:'sangho',    nm:'상호',             ds:'사업의 얼굴이 되는 이름',    en:'Company Name (Sangho)', enDs:'The name that becomes the face of a business', price:500000, cats:['email']},
+    {id:'chulsan',   nm:'출산택일',         ds:'천구대통하는 길한 팔자로',  en:'Birth Date Selection', enDs:'A fortunate chart in harmony with Heaven', price:1000000,cats:['email']},
     {id:'tarot-in30',nm:'주역 타로 (내국인)', ds:'30분', en:'I Ching Tarot (Korean)', enDs:'30 min', price:30000, cats:['hyu']},
     {id:'tarot-in60',nm:'주역 타로 (내국인)', ds:'60분', en:'I Ching Tarot (Korean)', enDs:'60 min', price:60000, cats:['hyu']},
     {id:'tarot-ex30',nm:'주역 타로 (외국인)', ds:'30분', en:'I Ching Tarot (International)', enDs:'30 min', price:40000, cats:['hyu']},
@@ -1100,11 +1149,123 @@
 
   var CATS = {
     phone:{no:1, nm:'전화 상담', en:'Phone Consultation'},
-    email:{no:2, nm:'이메일 상담', en:'Email Consultation'},
+    email:{no:2, nm:'이메일 상담 (문서 발송)', en:'Email Consultation (Written Report)'},
     visit:{no:3, nm:'방문 상담 (본원)', en:'In-Center Consultation'},
     hyu:  {no:4, nm:'휴휴재 주말 방문 상담', en:'Hyuhyujae Weekend Visit'},
     'class':{no:5, nm:'강의 수강 상담', en:'Class Enrollment Consultation'}
   };
+
+  /* ---------- 항목별 안내 문구 (2026-12-24) ---------- */
+  var CAT_GUIDE = {
+    phone: [
+      '모든 상품은 원하시면 통화·문서 모두 가능하며, 문서 발송이 기본인 항목(택일·감명·작명·개명·아호·상호·출산택일)은 <b>2. 이메일 상담 (문서 발송)</b>에서 접수하시면 됩니다.',
+      '<b>전화 상담 후 별도 분석서(문서)까지 함께 요청하시면</b> 작업 시간과 품이 더 들어가므로 추가 비용이 발생합니다(별도 문의).',
+      '<b>궁합은 통화보다 분석서(이메일)로 받으시면</b> 더 자세하고 편합니다.'
+    ],
+    email: [
+      '모든 상품은 원하시면 통화·문서 모두 가능하며, 문서 발송이 기본인 항목(택일·감명·작명·개명·아호·상호·출산택일)은 <b>2. 이메일 상담 (문서 발송)</b>에서 접수하시면 됩니다.',
+      '<b>전화 상담 후 별도 분석서(문서)까지 함께 요청하시면</b> 작업 시간과 품이 더 들어가므로 추가 비용이 발생합니다(별도 문의).',
+      '<b>궁합은 통화보다 분석서(이메일)로 받으시면</b> 더 자세하고 편합니다.'
+    ]
+  };
+  var CAT_GUIDE_EN = {
+    phone: [
+      'Every service can be taken by phone or as a written report if you wish. Items that are normally delivered as a written report (date selection, name review, naming or renaming, pen name, company name, birth date selection) are booked under <b>2. Email Consultation (Written Report)</b>.',
+      '<b>If you ask for a separate written report after a phone consultation</b>, it takes more time and work, so an additional fee applies (enquire separately).',
+      '<b>For compatibility, a written report by email is more detailed and easier</b> than a phone call.'
+    ],
+    email: [
+      'Every service can be taken by phone or as a written report if you wish. Items that are normally delivered as a written report (date selection, name review, naming or renaming, pen name, company name, birth date selection) are booked under <b>2. Email Consultation (Written Report)</b>.',
+      '<b>If you ask for a separate written report after a phone consultation</b>, it takes more time and work, so an additional fee applies (enquire separately).',
+      '<b>For compatibility, a written report by email is more detailed and easier</b> than a phone call.'
+    ]
+  };
+  var G_COMMON = '미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.';
+  var G_COMMON_EN = 'I will ask again about anything still unclear, but the more fully you write your story and the points you most want answered, the more accurate your analysis will be.';
+  var PROD_GUIDE = {
+    saju: ['사주 상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.'],
+    career: ['자녀진로·적성 상담은 자녀의 미래 희망, 현재 보이는 적성, 부모님의 희망, 자녀의 특기와 장단점 등을 자세히 말씀해 주시면 더 정확한 분석을 얻을 수 있습니다.'],
+    gunghap: ['궁합 상담은 연인이나 상대분·동업자 등의 인연 관계를 함께 보시려면 당사자 모두의 생년월일·시, 양·음력, 궁합을 보는 구체적인 사연을 자세히 말씀해 주셔야 합니다. (통화보다 이메일 분석서로 받으시는 편이 더 자세하고 편합니다.)'],
+    juyeok: [
+      '주역점은 하늘의 뜻을 묻는 것입니다. 사업·학업·진로·소송·매매·결혼·연애·유학·진퇴 등 인생 대소사에 닥쳐 길흉사의 갈림길에서 방향을 찾아 드립니다. 자세하고 구체적인 사연을 말씀해 주시면 더 명쾌한 답을 얻을 수 있습니다.',
+      '주역점은 분석에 기본 3시간이 소요되며, 하늘의 뜻은 질문 즉시 얻고 분석서 작성 시간으로 인해 접수 후 1~3일 이내에 분석서를 발송해 드립니다.'
+    ],
+    taegil: [
+      '택일은 한 분이실 때뿐만 아니라 당사자 외에 상대분이 있으시면 모두의 정보를 입력해 주셔야 합니다. 또한 택일하려는 구체적인 사유를 자세히 말씀해 주셔야 합니다.',
+      '예를 들어 행사를 앞두고 한 달 전에 날을 잡을 수도 있으나, 결혼 같은 대사는 최소 6개월~1년 전부터 챙기셔야 원하시는 길일을 잡을 수 있습니다. 택일은 하늘이 점지해 주시는 것으로 원하는 날 · 원하는 달 · 원하는 해에 길일이 없을 수도 있습니다.'
+    ],
+    gammyeong: ['감명하시려는 구체적인 이유와 사연 등을 자세히 말씀해 주시고, 기존 작명서가 있으시면 함께 첨부해 주세요. 정밀한 분석에 도움이 됩니다.'],
+    jakmyeong: [
+      '작명(신생아) — 기본 정보와 함께 선호하는 글자, 기피하는 글자, 돌림자, 친인척·지인 이름 중 피하고 싶은 이름 등을 자세히 설명해 주시면 도움이 됩니다.',
+      '개명 — 사주 기본 정보 외에 개명하시려는 이유, 기피 글자, 선호 글자, 친인척·지인 이름 중 피하고 싶은 이름 등 자세한 사연을 말씀해 주시면 도움이 됩니다.'
+    ],
+    aho: ['아호(雅號)는 한 사람을 부르는 또 다른 이름입니다. 아호에 담고 싶은 뜻이나 글자, 피하고 싶은 글자, 평소의 성격과 바라는 삶의 결을 함께 적어 주시면 도움이 됩니다.'],
+    sangho: ['상호(商號)는 사업의 얼굴이 되는 이름입니다. 하고자 하시는 사업의 분야와 지역, 피하고 싶은 글자나 이름, 꼭 담고 싶은 뜻을 적어 주시면 도움이 됩니다.'],
+    chulsan: [
+      '출산택일은 출산 달·예상 주·예상일 등 기본 정보 외에 부·모의 기본 정보 및 출산택일을 희망하시는 사연을 자세히 말씀해 주시면 도움이 됩니다.',
+      '출산택일은 기본 3주 이상 4주 이내에 택일서를 발송하며, 시일 촉박 등 특별 사유가 있으실 경우 택일 확정·발송 일정 조정이 가능합니다.'
+    ]
+  };
+  var PROD_GUIDE_EN = {
+    saju: ['For a Saju consultation, please share your specific questions, current situation, wishes and future plans in detail — this helps us give you a more accurate reading.'],
+    career: ['For a child’s career and aptitude consultation, please describe in detail the child’s hopes for the future, the aptitudes you see now, the parents’ hopes, and the child’s strengths and weaknesses.'],
+    gunghap: ['For a compatibility consultation — a partner, a spouse-to-be, a business partner — the birth date and hour, solar or lunar, and this specific story must be given for everyone involved. (Receiving it as a written report by email is more detailed and easier than by phone.)'],
+    juyeok: [
+      'I Ching divination asks the will of Heaven. At the crossroads of fortune and misfortune in business, study, career, litigation, sale or purchase, marriage, love, study abroad, or whether to advance or withdraw, it helps find the direction. A detailed and concrete account of your situation brings a clearer answer.',
+      'A reading takes about three hours of analysis. The will of Heaven is obtained the moment the question is put; because of the time needed to write the report, the written reading is sent within 1–3 days of your request.'
+    ],
+    taegil: [
+      'For date selection, if there is anyone besides yourself concerned, please provide the details for everyone involved. It also helps to explain in detail the exact reason the date is needed.',
+      'For example, an event a month ahead can have its date chosen a month before, but for a major occasion such as a marriage you should begin at least six months to a year ahead to find the day you hope for. Date selection asks what Heaven grants: there may be no auspicious day in the week, month or year you wish for.'
+    ],
+    gammyeong: ['Please explain in detail why you wish to have the name analyzed, and attach any existing naming report if you have one. It helps a close reading.'],
+    jakmyeong: [
+      'Naming (newborn) — With the basic details, tell us any characters you prefer or wish to avoid, a generational character, and names of relatives or acquaintances you would rather avoid.',
+      'Renaming — Besides the basic birth details, please describe the reason for the change, characters to avoid or prefer, and names of relatives or acquaintances to avoid.'
+    ],
+    aho: ['A pen name (aho) is another name by which a person is known. Please share the meaning or characters you would like, any characters to avoid, and the character and direction of your life.'],
+    sangho: ['A company name is the face of a business. Please tell us the field and area of the business, any characters or names to avoid, and the meaning you wish to carry.'],
+    chulsan: [
+      'For birth date selection, besides the basic details such as the birth month, expected week and due date, please explain the basic details of both parents and the reason you seek the selection.',
+      'Birth date selection is normally sent within 3 to 4 weeks; where the time is urgent or there are special circumstances, the confirmation and delivery schedule can be adjusted.'
+    ]
+  };
+  function guideFor(prodId, cat){
+    if(!prodId) return [];
+    var key = (prodId==='taegil1' || prodId==='taegil2') ? 'taegil' : prodId;
+    var arr = (isEn() ? PROD_GUIDE_EN[key] : PROD_GUIDE[key]);
+    if(!arr) arr = [];
+    else arr = arr.slice();
+    if(cat==='email') arr.push(isEn() ? G_COMMON_EN : G_COMMON);
+    return arr;
+  }
+  function emailTurnaround(prodId){
+    if(prodId==='juyeok') return T('접수 후 1~3일 이내 발송','sent within 1–3 days of your request');
+    if(prodId==='chulsan') return T('기본 3~4주 이내 발송 (시일 촉박 시 일정 조정 가능)','normally within 3–4 weeks (schedule adjustable if urgent)');
+    return T('접수 후 1~2주 이내 발송','sent within 1–2 weeks of your request');
+  }
+  function whenText(){
+    if(S.cat==='email') return T('365일 연중 접수 · ','Year-round, 365 days · ') + emailTurnaround(S.prod);
+    return dateLabel(S.date) + (S.time ? ' '+S.time : '');
+  }
+  function renderCatGuide(){
+    var box=$('catGuide');
+    if(!box) return;
+    var arr = (S.cat==='phone'||S.cat==='email') ? (isEn() ? CAT_GUIDE_EN[S.cat] : CAT_GUIDE[S.cat]) : [];
+    if(!arr || !arr.length){ box.hidden=true; box.innerHTML=''; return; }
+    var html='';
+    for(var i=0;i<arr.length;i++) html+='<p>'+arr[i]+'</p>';
+    box.innerHTML=html; box.hidden=false;
+  }
+  function renderProdGuide(){
+    var box=$('prodGuide');
+    if(!box) return;
+    var arr = (S.cat && S.prod && S.cat!=='class' && S.cat!=='hyu') ? guideFor(S.prod, S.cat) : [];
+    if(!arr.length){ box.hidden=true; box.innerHTML=''; return; }
+    var html='';
+    for(var i=0;i<arr.length;i++) html+='<p>'+arr[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>';
+    box.innerHTML=html; box.hidden=false;
+  }
 
   /* 1·2번 일반 상담(전화·이메일)은 고정 하한선 없이 오늘(한국시간) + 14일부터 열린다 */
   var HYU_START  = new Date(2026,11,20); /* 4번 휴휴재 — 2026년 12월 20일(일) 이후 토·일 */
@@ -1124,6 +1285,7 @@
     cat:null, prod:null, date:null, time:null,
     name:'', tel:'', cal:'양력', bd:'', btime:'', age:'', sex:'', email:'', q:'', agree:false,
     receipt:'아니오', receiptTel:'', lastReceiptAuto:'',
+    people:[], birthPlan:{month:'',week:'',due:''}, fileName:'',
     termsAgree:false, termsReview:false,
     view:{y:0,m:0}
   };
@@ -1234,8 +1396,12 @@
   /* ---------- 진행바 ---------- */
   var stepLis = document.querySelectorAll('#steps li');
   function markStep(n){
+    var isEmailCat = (S.cat==='email');
     for(var i=0;i<stepLis.length;i++){
       var s=+stepLis[i].getAttribute('data-s');
+      /* 이메일 상담은 달력 단계(2단계)를 쓰지 않으므로 단계 표시에서 감춘다 */
+      if(s===2 && isEmailCat){ stepLis[i].hidden = true; }
+      else { stepLis[i].hidden = false; }
       stepLis[i].classList.toggle('on', s===n);
       stepLis[i].classList.toggle('done', s<n);
       var b=stepLis[i].querySelector('button');
@@ -1268,6 +1434,8 @@
     path.innerHTML = T('예약 · 선결제','Reservation · Prepayment') + '<span class="loc-sep" aria-hidden="true">›</span>' + html;
   }
   function goStep(n){
+    /* 이메일 상담은 2단계(달력 · 시간)를 건너뛴다 */
+    if(S.cat==='email' && n===2){ n = (currentStep <= 1) ? 3 : 1; }
     for(var i=0;i<panels.length;i++){
       panels[i].hidden = (+panels[i].getAttribute('data-step') !== n);
     }
@@ -1300,6 +1468,7 @@
       syncBirth(); syncEmailReq();
       resetTerms(); syncTermsGate();
       err1.hidden=true;
+      markStep(currentStep);
       updateLoc();
       if(ev && ev.isTrusted) gaTrack('select_service_category', S.cat, null);
     });
@@ -1342,10 +1511,12 @@
     var note='';
     if(S.cat==='hyu') note=T('휴휴재에서는 주역 타로도 함께 봅니다. 내국인과 외국인의 요금이 다르니 알맞은 것을 골라 주십시오.','At Hyuhyujae we also offer I Ching Tarot. Rates differ for Korean and international guests — please choose the one that fits you.');
     else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다.','Classes begin after an enrollment consultation, where we decide on the course and schedule.');
-    else if(S.cat==='email') note=T('이메일 상담은 시간을 정하지 않고, 정하신 날까지 분석서를 보내 드립니다.','Email consultations have no set time; your written analysis is sent by the date you choose.');
+    else if(S.cat==='email') note=T('이메일 상담은 달력과 시간을 정하지 않고 365일 언제든 접수하실 수 있으며, 접수하신 뒤 분석서를 이메일로 보내 드립니다.','Email consultations have no calendar or time; apply any day of the year and your written report is sent by email.');
     else if(S.cat==='visit') note=T('본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.','In-center consultations open from March 1, 2027, on weekdays 16:00–18:00.');
     prodNote.textContent=note;
     prodNote.hidden = !note;
+    renderCatGuide();
+    renderProdGuide();
     syncPriceBar();
   }
 
@@ -1364,6 +1535,7 @@
       all[i].setAttribute('aria-checked', on?'true':'false');
     }
     syncPriceBar();
+    renderProdGuide();
     syncQGuide();
     syncBirth();
     syncTermsGate();
@@ -1440,7 +1612,7 @@
 
     if(cat==='email'){
       calHead.textContent=T('언제 분석서를 받으시겠습니까','When would you like to receive your report?');
-      calSub.textContent=T('365일 연중 가능합니다. 접수 후 1주 이상 2주 안에 분석서를 발송해 드립니다.','Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.');
+      calSub.textContent=T('365일 연중 가능합니다. 접수 후 1~2주 이내에 분석서를 발송해 드립니다(주역점 1~3일, 출산택일 3~4주).','Available year-round, 365 days. Your report is sent within 1–2 weeks of your request (I Ching divination 1–3 days, birth date selection 3–4 weeks).');
     } else if(cat==='visit'){
       calHead.textContent=T('방문하실 날짜와 시간을 고르십시오','Choose the date and time for your visit');
       calSub.textContent=T('본원 방문 상담은 평일 16~18시에 엽니다.','In-center consultations are held on weekdays, 16:00–18:00.');
@@ -1628,48 +1800,109 @@
   var err3=$('err3');
   var Q_PH_DEFAULT='현재 처해진 상황과 배경을 포함해 구체적이고 자세히 적어 주세요.';
   var Q_PH_CLASS='배우고 싶으신 과목과 지금까지 공부하신 정도를 적어 주십시오.';
-  var Q_S_SAJU='사주상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.';
   var Q_S_TAROT='주역타로는 구체적인 질문과 현재 처한 상황을 자세히 설명해 주시면 더 정확한 분석을 해드릴 수 있습니다.';
-  var Q_S_GAMMYEONG='감명은 감명하시려는 이유를 구체적으로 말씀해 주세요.';
   var Q_PH_DEFAULT_EN='Please describe your current situation and background in detail.';
   var Q_PH_CLASS_EN='Please tell us what you would like to study and how much you have studied so far.';
-  var Q_S_SAJU_EN='For a Saju consultation, please share your specific questions, current situation, wishes, and future plans in detail — this helps us give you a more accurate reading.';
   var Q_S_TAROT_EN='For I Ching Tarot, please describe your specific question and current situation in detail for a more accurate reading.';
-  var Q_S_GAMMYEONG_EN='For name analysis (Gammyeong), please explain in detail why you would like your name analyzed.';
-  var Q_SAJU_BASED={saju:1, career:1, gunghap:1, taegil1:1, taegil2:1, jakmyeong:1, chulsan:1};
-  function qGuideFor(prodId){
-    if(!prodId) return '';
-    if(prodId==='gammyeong') return T(Q_S_GAMMYEONG,Q_S_GAMMYEONG_EN);
-    if(prodId.indexOf('tarot-')===0) return T(Q_S_TAROT,Q_S_TAROT_EN);
-    if(Q_SAJU_BASED[prodId]) return T(Q_S_SAJU,Q_S_SAJU_EN);
-    return '';
-  }
   function syncQGuide(){
     var g=$('qGuide'), fQ=$('fQ');
     if(!fQ) return;
-    var txt = (S.cat==='class') ? '' : qGuideFor(S.prod);
+    var txt = '';
+    if(S.cat && S.cat!=='class'){
+      if(S.prod && isTarot()) txt = T(Q_S_TAROT, Q_S_TAROT_EN);
+      else if(S.prod && S.cat!=='hyu') txt = guideFor(S.prod, S.cat).join('\n');
+    }
     if(g){ g.textContent=txt; g.hidden=!txt; }
     fQ.placeholder = (S.cat==='class') ? T(Q_PH_CLASS,Q_PH_CLASS_EN) : T(Q_PH_DEFAULT,Q_PH_DEFAULT_EN);
   }
-  var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
-  var AGREE_SUB_DEFAULT_EN='Collected: name, phone, date of birth, birth time, gender, email, question; phone number for a cash receipt if requested / Purpose: booking and conducting consultations, sending reports, issuing cash receipts / Retention: destroyed after the consultation ends (or as long as required by law)';
+  var AGREE_SUB_DEFAULT='받는 항목 — 성함·연락처·생년월일·태어난 시간·성별·이메일·질문 내용 / 궁합·택일·출산택일을 고르신 경우 함께 보는 분의 정보(성명·생년월일·태어난 시간·성별)와 출산 예정 정보 / 감명을 고르신 경우 첨부하신 작명서 / 현금영수증 발급을 고르신 경우 발급용 휴대폰 번호 / 쓰는 목적 — 상담 예약 접수와 상담 진행, 분석서 발송, 현금영수증 발급 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
+  var AGREE_SUB_DEFAULT_EN='Collected: name, phone, date of birth, birth time, gender, email, question; for compatibility, date selection or birth date selection, details of the others included (name, date of birth, birth time, gender) and expected birth details; for name review, any attached naming report; phone number for a cash receipt if requested / Purpose: booking and conducting consultations, sending reports, issuing cash receipts / Retention: destroyed after the consultation ends (or as long as required by law)';
   var AGREE_SUB_TAROT='받는 항목 — 성함·연락처·나이·성별·질문 내용 / 쓰는 목적 — 상담 예약 접수와 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
   var AGREE_SUB_TAROT_EN='Collected: name, phone, age, gender, question / Purpose: booking and conducting your consultation / Retention: destroyed after the consultation ends (or as long as required by law)';
   var AGREE_SUB_CLASS='받는 항목 — 성함·연락처·이메일·질문 내용 / 쓰는 목적 — 수강 상담 접수와 방문 상담 진행 / 보관 기간 — 상담 완료 후 파기(관련 법령에 보관 의무가 있는 경우 그 기간)';
   var AGREE_SUB_CLASS_EN='Collected: name, phone, email, question / Purpose: class consultation booking and visit / Retention: destroyed after the consultation ends (or as long as required by law)';
 
+  /* 추가로 함께 보실 분 입력칸 설정 (2026-12-24)
+     심층 궁합 — 상대방(필수) + 세 번째 분(선택) / 택일(2인) — 상대방(필수) + 세 번째 분(선택) / 출산택일 — 모(母) 정보(필수) */
+  var PEOPLE_CFG = {
+    gunghap: {
+      mainLb:'신청자(본인) — 생년월일 · 태어난 시간 · 성별', mainLbEn:'Applicant (you) — Date of birth · Birth time · Gender',
+      extras:[
+        {p:2, req:true,  ttl:'상대방 정보', ttlEn:'Partner details'},
+        {p:3, req:false, ttl:'세 번째 분 정보', ttlEn:'Third person (optional)'}
+      ]
+    },
+    taegil2: {
+      mainLb:'신청자(본인) — 생년월일 · 태어난 시간 · 성별', mainLbEn:'Applicant (you) — Date of birth · Birth time · Gender',
+      extras:[
+        {p:2, req:true,  ttl:'상대방 정보', ttlEn:'Second person details'},
+        {p:3, req:false, ttl:'세 번째 분 정보', ttlEn:'Third person (optional)'}
+      ]
+    },
+    chulsan: {
+      mainLb:'부(父) 정보 — 생년월일 · 태어난 시간 · 성별', mainLbEn:'Father’s details — Date of birth · Birth time · Gender',
+      extras:[
+        {p:2, req:true,  ttl:'모(母) 정보', ttlEn:'Mother’s details'}
+      ]
+    }
+  };
+  var peopleKey='';
+  function renderPeople(cfg){
+    var box=$('peopleBox'), list=$('peopleList'), lb=$('peopleLb');
+    if(!box || !list) return;
+    var key = cfg ? (S.prod + '|' + cfg.extras.map(function(e){ return e.p+(e.req?'r':'o'); }).join(',')) : '';
+    if(key===peopleKey) return;
+    peopleKey = key;
+    if(!cfg){ box.hidden=true; list.innerHTML=''; return; }
+    box.hidden=false;
+    if(lb) lb.textContent = cfg.extras.length>1 ? T('함께 보실 분 정보','Details of others to be included') : T('함께 보실 분 정보','Details of the other person');
+    var html='';
+    for(var i=0;i<cfg.extras.length;i++){
+      var ex=cfg.extras[i], p=ex.p;
+      html += '<div class="person" data-p="'+p+'">'+
+        '<p class="person-ttl">'+(isEn()?ex.ttlEn:ex.ttl)+(ex.req?' <span class="req">*</span>':' <span class="opt">'+T('선택','Optional')+'</span>')+'</p>'+
+        '<label class="fm"><span class="lb">'+T('성함','Name')+' <span class="opt">'+T('예명도 좋습니다','Pen name is fine')+'</span></span>'+
+          '<input type="text" id="p'+p+'Name" autocomplete="off" placeholder="'+T('예) 홍길동','e.g. Hong Gil-dong')+'" enterkeyhint="next"></label>'+
+        '<div class="fm wide"><span class="lb">'+T('생년월일 · 태어난 시간 · 성별','Date of birth · Birth time · Gender')+' <span class="req">*</span></span>'+
+          '<div class="bd-row">'+
+            '<select id="p'+p+'Cal" aria-label="'+T('양력 또는 음력','Solar or lunar calendar')+'"><option value="양력">'+T('양력','Solar')+'</option><option value="음력">'+T('음력','Lunar')+'</option><option value="음력(윤달)">'+T('음력(윤달)','Lunar (leap month)')+'</option></select>'+
+            '<input type="date" id="p'+p+'Bd" aria-label="'+T('생년월일','Date of birth')+'" min="1900-01-01" max="2026-12-31">'+
+            '<input type="text" id="p'+p+'Btime" class="btime-input" placeholder="'+T('예) 14시 25분 · 모르면 비워 두세요','e.g. 14:25 · leave blank if unknown')+'" aria-label="'+T('태어난 시간','Birth time')+'" enterkeyhint="next">'+
+          '</div>'+
+          '<div class="sex-row" role="radiogroup" aria-label="'+T('성별','Gender')+'">'+
+            '<label class="sex"><input type="radio" name="p'+p+'Sex" value="남"><span>'+T('남','Male')+'</span></label>'+
+            '<label class="sex"><input type="radio" name="p'+p+'Sex" value="여"><span>'+T('여','Female')+'</span></label>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    }
+    list.innerHTML=html;
+  }
+  function peopleCfgFor(){
+    var isClass = (S.cat==='class');
+    var tarot = isTarot() && !isClass;
+    if(isClass || tarot) return null;
+    return PEOPLE_CFG[S.prod] || null;
+  }
+
   /* 3단계 — 주역 타로(내국인·외국인 모두)는 이름·전화번호·나이·성별·질문만 받는다 */
   function syncBirth(){
     var isClass = (S.cat==='class');
     var tarot = isTarot() && !isClass;
+    var cfg = peopleCfgFor();
     birthBox.hidden = isClass;
     birthBox.classList.toggle('hide-bd', tarot);
     birthBox.classList.toggle('wide', !tarot);
     if(birthLb){
-      birthLb.innerHTML = tarot
-        ? T('성별 <span class="req">*</span>','Gender <span class="req">*</span>')
-        : T('생년월일 · 태어난 시간 · 성별 <span class="req">*</span>','Date of birth · Birth time · Gender <span class="req">*</span>');
+      if(tarot) birthLb.innerHTML = T('성별 <span class="req">*</span>','Gender <span class="req">*</span>');
+      else if(cfg) birthLb.innerHTML = T(cfg.mainLb,cfg.mainLbEn) + ' <span class="req">*</span>';
+      else birthLb.innerHTML = T('생년월일 · 태어난 시간 · 성별 <span class="req">*</span>','Date of birth · Birth time · Gender <span class="req">*</span>');
     }
+    renderPeople(cfg);
+    var bp=$('birthPlanBox');
+    if(bp) bp.hidden = !(S.cat==='email' && S.prod==='chulsan');
+    var fb=$('fileBox');
+    if(fb) fb.hidden = !(!isClass && S.prod==='gammyeong');
     if(ageBox) ageBox.hidden = !tarot;
     if(emailBox) emailBox.hidden = tarot;
     qReq.style.display = isClass ? 'none' : '';
@@ -1747,9 +1980,48 @@
     }
     S.q    = ($('fQ').value||'').trim();
     S.agree= $('fAgree').checked;
+    /* 추가 인원 (궁합 · 택일 2인 · 출산택일) */
+    S.people = [];
+    var cfg = peopleCfgFor();
+    if(cfg){
+      for(var pi=0; pi<cfg.extras.length; pi++){
+        var ex=cfg.extras[pi], ep=ex.p;
+        var sexP=document.querySelector('input[name="p'+ep+'Sex"]:checked');
+        S.people.push({
+          p:ep, req:!!ex.req,
+          name:($('p'+ep+'Name') ? ($('p'+ep+'Name').value||'').trim() : ''),
+          cal:($('p'+ep+'Cal') ? $('p'+ep+'Cal').value : '양력'),
+          bd:($('p'+ep+'Bd') ? $('p'+ep+'Bd').value : ''),
+          btime:($('p'+ep+'Btime') ? ($('p'+ep+'Btime').value||'').trim() : ''),
+          sex:(sexP ? sexP.value : '')
+        });
+      }
+    }
+    S.birthPlan = {
+      month: ($('fBirthMonth') ? $('fBirthMonth').value : ''),
+      week: ($('fBirthWeek') ? ($('fBirthWeek').value||'').trim() : ''),
+      due: ($('fBirthDue') ? $('fBirthDue').value : '')
+    };
+    var fileEl=$('fFile');
+    S.fileName = (fileEl && fileEl.files && fileEl.files.length) ? fileEl.files[0].name : '';
   }
 
   function digits(s){ return String(s).replace(/[^0-9]/g,''); }
+  function personText(pp){
+    var a=[];
+    if(pp.name) a.push(pp.name);
+    a.push((pp.cal==='양력'&&isEn()?'Solar':pp.cal)+' '+pp.bd);
+    a.push(pp.btime ? (isEn()?'born '+pp.btime:pp.btime+' 출생') : T('시간 모름','time unknown'));
+    if(pp.sex) a.push(isEn() ? (pp.sex==='남'?'Male':'Female') : pp.sex);
+    return a.join(' · ');
+  }
+  function birthPlanText(){
+    var a=[];
+    if(S.birthPlan.month) a.push(S.birthPlan.month);
+    if(S.birthPlan.week) a.push(S.birthPlan.week);
+    if(S.birthPlan.due) a.push(S.birthPlan.due);
+    return a.join(' · ');
+  }
 
   function valid3(){
     readForm();
@@ -1763,6 +2035,19 @@
     else if(S.receipt==='예' && digits(S.receiptTel).length<9) msg=T('현금영수증 발급용 휴대폰 번호를 적어 주십시오. (연락처와 같으면 그대로 두셔도 됩니다)','Please enter the phone number for the cash receipt. (If it is the same as above, leave it as is.)');
     else if(S.cat!=='class' && S.q.length<5) msg=T('질문사항을 조금 더 적어 주십시오. 현재 상황과 배경이 있으면 상담이 정확해집니다.','Please write a little more about your question. Your situation and background help make the consultation more accurate.');
     else if(!S.agree) msg=T('개인정보 수집·이용에 동의해 주십시오.','Please agree to the collection and use of your personal information.');
+    if(!msg && !tarot && S.cat!=='class' && S.people && S.people.length){
+      for(var pi=0; pi<S.people.length; pi++){
+        var pp=S.people[pi];
+        var touched = !!(pp.name || pp.bd || pp.btime || pp.sex);
+        if(pp.req || touched){
+          var who = (pp.p===2) ? T('상대방(두 번째 분)','the second person') : T('세 번째 분','the third person');
+          if(!pp.bd) msg=T(who+'의 생년월일을 골라 주십시오.','Please choose the date of birth for '+who+'.');
+          else if(!pp.sex) msg=T(who+'의 성별을 골라 주십시오.','Please select the gender for '+who+'.');
+          if(msg) break;
+        }
+      }
+    }
+    if(!msg && S.cat==='email' && S.prod==='chulsan' && !S.birthPlan.month) msg=T('출산 예정 달을 골라 주십시오.','Please choose the expected birth month.');
     return msg;
   }
 
@@ -1829,7 +2114,11 @@
     var rows=[];
     rows.push([T('상품','Service'), CATS[S.cat].no+'. '+catNm(S.cat) + ' — ' + prodTitle(p)]);
     rows.push([T('금액','Price'), '<span class="amt">'+won(p?p.price:0)+'</span>']);
-    rows.push([S.cat==='email'?T('희망 수령일','Report date'):T('상담 날짜','Date'), dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
+    if(S.cat==='email'){
+      rows.push([T('발송 안내','Delivery'), '365일 연중 접수 (달력 없음) · ' + escapeHtml(emailTurnaround(S.prod))]);
+    } else {
+      rows.push([T('상담 날짜','Date'), dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
+    }
     rows.push([T('신청자','Applicant'), escapeHtml(S.name) + (S.tel ? ' · ' + escapeHtml(S.tel) : '')]);
     if(tarot){
       rows.push([T('나이','Age'), escapeHtml(S.age)]);
@@ -1841,6 +2130,18 @@
       if(S.sex) b.push(S.sex==='남'?T('남','Male'):T('여','Female'));
       rows.push([T('생년월일','Birth'), b.join(' · ')]);
     }
+    if(S.people && S.people.length){
+      for(var pi=0; pi<S.people.length; pi++){
+        var pp=S.people[pi];
+        if(!(pp.bd || pp.name)) continue;
+        var plbl = (S.prod==='chulsan') ? T('모(母) 정보','Mother') : (pp.p===2 ? T('상대방 정보','Second person') : T('세 번째 분 정보','Third person'));
+        rows.push([plbl, escapeHtml(personText(pp))]);
+      }
+    }
+    if(S.cat==='email' && S.prod==='chulsan'){
+      rows.push([T('출산 예정','Expected birth'), escapeHtml(birthPlanText() || '—')]);
+    }
+    if(S.fileName) rows.push([T('첨부 파일','Attachment'), escapeHtml(S.fileName) + ' <span class="pre">· ' + T('파일은 이메일 또는 카카오톡 채널로도 보내 주십시오','please also send the file by email or KakaoTalk Channel') + '</span>']);
     if(S.email) rows.push([T('회신 이메일','Reply email'), escapeHtml(S.email)]);
     if(S.cat!=='class' && !tarot) rows.push([T('현금영수증','Cash receipt'), S.receipt==='예' ? T('예 <span class="pre">· 발급 번호 ','Yes <span class="pre">· no. ')+escapeHtml(S.receiptTel)+'</span>' : T('아니오','No')]);
     if(S.q) rows.push([T('질문사항','Question'), '<span class="pre">'+escapeHtml(S.q)+'</span>']);
@@ -1866,7 +2167,7 @@
       L.push('[Munjin Gangwon Reservation Request]');
       L.push('');
       L.push('· Service: '+CATS[S.cat].no+'. '+catNm(S.cat)+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
-      L.push('· '+(S.cat==='email'?'Report date':'Date')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
+      L.push('· '+(S.cat==='email'?'Delivery':'Date')+': '+whenText());
       L.push('· Name: '+S.name);
       L.push('· Phone: '+S.tel);
       if(tarot){
@@ -1877,6 +2178,15 @@
         if(S.sex) be+=' · '+(S.sex==='남'?'Male':'Female');
         L.push('· Birth: '+be);
       }
+      if(S.people && S.people.length){
+        for(var pi=0; pi<S.people.length; pi++){
+          var pp=S.people[pi];
+          if(!(pp.bd || pp.name)) continue;
+          L.push('· Additional person '+pp.p+': '+personText(pp));
+        }
+      }
+      if(S.cat==='email' && S.prod==='chulsan') L.push('· Expected birth: '+(birthPlanText()||'—'));
+      if(S.fileName) L.push('· Attachment (to be sent separately by email or KakaoTalk if it does not transfer): '+S.fileName);
       if(S.email) L.push('· Reply email: '+S.email);
       if(S.cat!=='class' && !tarot) L.push('· Cash receipt: '+(S.receipt==='예' ? 'Yes (no. '+S.receiptTel+')' : 'No'));
       if(S.cat!=='class') L.push('· Terms & Cancellation/Refund Policy: reviewed and agreed');
@@ -1896,7 +2206,7 @@
     L.push('[문진강원 예약 신청]');
     L.push('');
     L.push('· 상품: '+CATS[S.cat].no+'. '+CATS[S.cat].nm+' — '+prodTitle(p)+' ('+won(p?p.price:0)+')');
-    L.push('· '+(S.cat==='email'?'희망 분석서 수령일':'상담 날짜')+': '+dateLabel(S.date)+(S.time?' '+S.time:''));
+    L.push('· '+(S.cat==='email'?'발송 안내':'상담 날짜')+': '+whenText());
     L.push('· 신청자: '+S.name);
     L.push('· 연락처: '+S.tel);
     if(tarot){
@@ -1907,6 +2217,15 @@
       if(S.sex) b+=' · '+S.sex;
       L.push('· 생년월일: '+b);
     }
+    if(S.people && S.people.length){
+      for(var pi=0; pi<S.people.length; pi++){
+        var pp=S.people[pi];
+        if(!(pp.bd || pp.name)) continue;
+        L.push('· '+(S.prod==='chulsan' ? '모(母) 정보' : '추가 인원 '+pp.p)+': '+personText(pp));
+      }
+    }
+    if(S.cat==='email' && S.prod==='chulsan') L.push('· 출산 예정: '+(birthPlanText()||'—'));
+    if(S.fileName) L.push('· 첨부 파일 (전송되지 않으면 이메일 또는 카카오톡 채널로도 보내 주십시오): '+S.fileName);
     if(S.email) L.push('· 회신 이메일: '+S.email);
     if(S.cat!=='class' && !tarot) L.push('· 현금영수증: '+(S.receipt==='예' ? '예 (발급 번호 '+S.receiptTel+')' : '아니오'));
     if(S.cat!=='class') L.push('· 이용약관 · 취소 · 환불 규정: 확인 및 동의함');
@@ -1927,7 +2246,7 @@
   function buildMail(){
     var p=productById(S.prod);
     if(!p) return;
-    var subject=(isEn()?'[Munjin Gangwon] ':'[문진강원 예약] ')+prodTitle(p)+' · '+dateLabel(S.date)+(S.time?' '+S.time:'');
+    var subject=(isEn()?'[Munjin Gangwon] ':'[문진강원 예약] ')+prodTitle(p)+' · '+whenText();
     var href='mailto:menes9237827@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildText());
     $('mailBtn').setAttribute('href', href);
   }
@@ -1939,7 +2258,7 @@
 
   $('copyAll').addEventListener('click', function(){
     readForm();
-    if(!S.prod || !S.date){ toast(T('먼저 상품과 날짜를 골라 주십시오.','Please choose a service and a date first.')); return; }
+    if(!S.prod || (S.cat!=='email' && !S.date)){ toast(T('먼저 상품과 날짜를 골라 주십시오.','Please choose a service and a date first.')); return; }
     copyText(buildText(), T('예약 내용을 복사했습니다. 카카오톡 채널이나 문자에 붙여 넣어 주십시오.','Reservation details copied. Please paste them into KakaoTalk Channel or an SMS.'));
   });
 
@@ -1947,6 +2266,17 @@
     readForm();
     buildMail();
   });
+
+  /* 기존 작명서 파일 — Web3Forms 무료 플랜은 파일 첨부를 지원하지 않으므로 파일 이름만 신청서에 적고,
+     파일은 이메일이나 카카오톡 채널로도 보내 달라고 안내한다 */
+  var fFileEl=$('fFile');
+  if(fFileEl){
+    fFileEl.addEventListener('change', function(){
+      if(this.files && this.files.length){
+        toast(T('파일은 자동 전송되지 않을 수 있습니다. 같은 파일을 menes9237827@gmail.com 또는 카카오톡 채널로도 보내 주십시오.','The file may not be sent automatically. Please also send it to menes9237827@gmail.com or KakaoTalk Channel.'));
+      }
+    });
+  }
 
   /* ---------- 신청서 자동 전송 (Web3Forms) ---------- */
   var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
@@ -1958,7 +2288,7 @@
     var p=productById(S.prod);
     var tarot = isTarot() && S.cat!=='class';
     var catName = CATS[S.cat].no+'. '+catNm(S.cat);
-    var when = dateLabel(S.date) + (S.time ? ' '+S.time : '');
+    var when = whenText();
     var birth = '';
     if(S.cat!=='class' && !tarot){
       birth = (S.cal==='양력'&&isEn()?'Solar':S.cal)+' '+S.bd+' · '+(S.btime ? (isEn()?'born '+S.btime:S.btime+' 출생') : T('시간 모름','time unknown'));
@@ -1972,8 +2302,9 @@
       '상담_종류': catName,
       '세부_품목': prodTitle(p),
       '금액': won(p?p.price:0),
-      '예약_날짜': dateLabel(S.date),
+      '예약_날짜': S.cat==='email' ? T('365일 연중 접수 (달력 없음)','Year-round, 365 days (no date selection)') : dateLabel(S.date),
       '예약_시간': S.time || (S.cat==='email' ? T('시간 미정 (이메일 상담)','Time TBD (email consultation)') : '—'),
+      '발송_안내': S.cat==='email' ? emailTurnaround(S.prod) : '—',
       '성함': S.name,
       '연락처': S.tel,
       '나이': tarot ? S.age : '—',
@@ -1984,8 +2315,21 @@
       '현금영수증_번호': (S.cat==='class' || tarot) ? '—' : (S.receipt==='예' ? (S.receiptTel || '—') : '—'),
       '이용약관_환불규정_동의': S.cat==='class' ? '해당 없음 (수강 상담)' : (S.termsAgree ? '동의함' : '미동의'),
       '질문사항': S.q || '—',
-      '상담_메모': S.q || '—'
+      '상담_메모': S.q || '—',
+      '함께_보는_사람2': '—',
+      '함께_보는_사람3': '—',
+      '출산_예정': (S.cat==='email' && S.prod==='chulsan') ? (birthPlanText() || '—') : '—',
+      '첨부_파일': S.fileName ? (S.fileName + ' (파일은 이메일 또는 카카오톡 채널로 별도 발송)') : '—'
     };
+    if(S.people && S.people.length){
+      for(var pi=0; pi<S.people.length; pi++){
+        var pp=S.people[pi];
+        if(!(pp.bd || pp.name)) continue;
+        if(S.prod==='chulsan') payload['함께_보는_사람2'] = '모(母) — ' + personText(pp);
+        else if(pp.p===2) payload['함께_보는_사람2'] = personText(pp);
+        else payload['함께_보는_사람3'] = personText(pp);
+      }
+    }
     if(S.email) payload['replyto'] = S.email;
     return payload;
   }
@@ -1993,7 +2337,7 @@
   function validateForSend(){
     readForm();
     if(!S.cat || !productById(S.prod)) return {step:1, msg:T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.')};
-    if(!S.date) return {step:2, msg:T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.')};
+    if(S.cat!=='email' && !S.date) return {step:2, msg:T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.')};
     if(S.cat!=='email' && !S.time) return {step:2, msg:T('시간을 골라 주십시오.','Please choose a time.')};
     var m=valid3();
     if(m) return {step:3, msg:m};
@@ -2095,7 +2439,7 @@
       var n=+nx.getAttribute('data-next');
       if(n===1){
         if(!S.cat || !S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; }
-        err1.hidden=true; goStep(2); return;
+        err1.hidden=true; goStep(S.cat==='email' ? 3 : 2); return;
       }
       if(n===2){
         if(!S.date){ err2.textContent=T('달력에서 날짜를 골라 주십시오.','Please choose a date on the calendar.'); err2.hidden=false; return; }
@@ -2115,8 +2459,8 @@
     if(st){
       var target=+st.getAttribute('data-go');
       if(target<=1){ goStep(1); return; }
-      if(target===2){ if(!S.cat||!S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; } goStep(2); return; }
-      if(target===3){ if(!S.cat||!S.prod){ goStep(1); return; } if(!S.date || (S.cat!=='email' && !S.time)){ goStep(2); return; } goStep(3); return; }
+      if(target===2){ if(!S.cat||!S.prod){ err1.textContent=T('상담 종류와 세부 품목을 하나씩 골라 주십시오.','Please choose a consultation type and a service.'); err1.hidden=false; return; } goStep(S.cat==='email' ? 3 : 2); return; }
+      if(target===3){ if(!S.cat||!S.prod){ goStep(1); return; } if(S.cat!=='email' && (!S.date || !S.time)){ goStep(2); return; } goStep(3); return; }
       if(target===4){ var mm=valid3(); if(mm){ goStep(3); err3.textContent=mm; err3.hidden=false; return; } goStep(4); return; }
     }
   });
@@ -2136,12 +2480,12 @@
     '간편 예약 · 선결제':'Quick Reservation · Prepayment',
     '한눈에 보고 바로 입금하시거나 카카오톡 채널로 상담하실 수 있습니다':'See everything at a glance, pay directly, or chat with us on KakaoTalk Channel.',
     '바로 가기 →':'Go now →',
-    '다섯 가지 상담 가운데 하나를 고르시고, 달력에서 날짜와 시간을 정하신 뒤 신청자 정보를 적어 주십시오. 결제하시고 신청서를 보내시면 예약이 확정됩니다.':'Choose one of the five consultations, pick a date and time on the calendar, and enter your details. Send the form with your payment and your booking is confirmed.',
+    '다섯 가지 상담 가운데 하나를 고르시고 세부 품목을 고르신 뒤 신청자 정보를 적어 주십시오. 전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 달력 없이 바로 신청서를 보내시면 됩니다. 결제하시고 신청서를 보내시면 예약이 확정됩니다.':'Choose one of the five consultations and a service, then enter your details. Phone consultations pick a date and time on the calendar; email consultations are accepted any day of the year with no calendar. Send the form with your payment and your booking is confirmed.',
     '입금과 동시에 예약이 확정됩니다.':'Your booking is confirmed as soon as payment arrives.',
     '신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.':'Sending the form without payment does not reserve your spot. We will contact you if anything needs to be added.',
     '4단계':'Step 4',
     '나이':'Age',
-    '메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다.':'Menu → Date → Your Info → Payment, done in 3 minutes.',
+    '메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 달력 없이 신청자 정보로 바로 이어집니다.':'Menu → Date → Your Info → Payment, done in 3 minutes. Email consultations go straight to Your Info without a calendar.',
     '선결제':'Prepayment',
     '환불':'Refund',
     '접수 24시간 이내 취소는 전액 환불합니다.':'Cancel within 24 hours of applying for a full refund.',
@@ -2155,9 +2499,14 @@
     '이미 예약을 하셨고 취소 · 환불을 원하시면':'Already booked and want to cancel or request a refund?',
     '예약 취소 · 환불 신청':'Cancel · Refund Request',
     '전화 상담':'Phone Consultation',
-    '전화로 1:1 상담 · 평일 16~18시 · 토·일 15~19시':'1:1 phone consultation · Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00',
-    '이메일 상담':'Email Consultation',
-    '365일 연중 가능 · 분석서 발송':'Available 365 days · Written report',
+    '사주 · 자녀진로 · 심층 궁합 · 주역점 · 평일 16~18시 · 토·일 15~19시':'Saju · Child’s career · Compatibility · I Ching · Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00',
+    '이메일 상담 (문서 발송)':'Email Consultation (Written Report)',
+    '365일 연중 가능 · 달력 없이 바로 접수 · 분석서 발송':'Available 365 days · No calendar, apply directly · Written report',
+    '함께 보실 분 정보':'Details of others to be included',
+    '출산 예정 정보':'Expected birth details',
+    '출산 예정 달 · 예상 주 · 예상일을 아시는 대로 적어 주십시오. 병원이 허용한 기간과 주치의의 판단이 먼저입니다.':'Please give the expected birth month, week and due date as far as you know them. The period your hospital allows and the judgement of your doctor come first.',
+    '기존 작명서 첨부':'Existing naming report',
+    '기존 작명서가 있으시면 함께 보내 주십시오. 파일 첨부가 전송되지 않을 경우 기존 작명서는 menes9237827@gmail.com 또는 카카오톡 채널로 보내 주시기 바랍니다.':'If you have an existing naming report, please send it with your application. If the file does not transfer, please send it to menes9237827@gmail.com or KakaoTalk Channel.',
     '방문 상담 (본원)':'In-Center Consultation',
     '본원 · 2027년 3월 1일 이후':'Main center · From March 1, 2027',
     '휴휴재 주말 방문 상담':'Hyuhyujae Weekend Visit',
@@ -2175,7 +2524,7 @@
     '전화 · 이메일 · 본원 방문 · 휴휴재':'Phone · Email · Main Center · Hyuhyujae',
     '예약 달력':'Booking Calendar',
     '일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat',
-    '365일 연중 가능합니다. 신청 후 1주 후 2주 안에 분석서를 발송해 드립니다.':'Available year-round, 365 days. Your report will be sent within 1 to 2 weeks after you apply.',
+    '365일 연중 가능합니다. 접수 후 1~2주 이내에 분석서를 발송해 드립니다(주역점 1~3일, 출산택일 3~4주).':'Available year-round, 365 days. Your report is sent within 1–2 weeks of your request (I Ching divination 1–3 days, birth date selection 3–4 weeks).',
     '시간':'Time',
     '수강 · 강의 방문 상담':'Class Visit Consultation',
     '월~일 · 평일 16~18시, 주말 16~19시':'Mon–Sun · Weekdays 16:00–18:00, Weekends 16:00–19:00',
@@ -2322,6 +2671,7 @@
       el.innerHTML = isEn() ? HTML_OVR[k][1] : el.getAttribute('data-ko-html');
     }
     setPh('fName','placeholder','예) 두루','e.g. Duru');
+    setPh('fBirthWeek','placeholder','예) 36주차','e.g. week 36');
     setPh('fBtime','placeholder','예) 14시 25분 · 모르면 비워 두세요','e.g. 14:25 · leave blank if unknown');
     setPh('fAge','placeholder','예) 35세','e.g. 35');
   }

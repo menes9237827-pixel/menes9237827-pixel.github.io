@@ -294,6 +294,29 @@
     .rf li b{display:block;margin-top:2px;white-space:normal}
     .sr-end .sr-actions .btn{flex:1 1 100%}
   }
+
+  /* ===== 2026-12-24: 상담 방식 · 항목별 안내 ===== */
+  .sr-guide{margin-top:14px;border:1px solid var(--line);background:#fff}
+  .sr-guide .cap{padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:11.5px;letter-spacing:.2em;color:var(--seal)}
+  .sr-guide .gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px 16px}
+  .sr-guide .gcol{border:1px solid var(--line-2);background:rgba(252,249,243,.6);padding:12px 14px}
+  .sr-guide .gcol h3{margin:0 0 6px;font-size:14.5px;font-weight:800;color:var(--brand-deep)}
+  .sr-guide .gcol ol{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  .sr-guide .gcol p{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .sr-guide .gnotes{padding:0 16px 14px}
+  .sr-guide .gnotes p{margin:0;padding:9px 12px;font-size:12.5px;line-height:1.75;color:var(--ink-2);background:rgba(241,234,222,.55);border-left:2px solid var(--line-2)}
+  .sr-guide .gnotes p+p{margin-top:6px}
+  .sr-guide .gnotes b{color:var(--brand-deep)}
+  .sr-gdet{margin-top:14px;border-top:1px solid var(--line)}
+  .sr-gdet details{border-bottom:1px solid var(--line-2)}
+  .sr-gdet summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);line-height:1.5}
+  .sr-gdet summary::-webkit-details-marker{display:none}
+  .sr-gdet summary .more{font-size:12px;font-weight:500;color:var(--brand-deep);white-space:nowrap}
+  .sr-gdet summary .more::after{content:" ＋"}
+  .sr-gdet details[open] summary .more::after{content:" －"}
+  .sr-gdet .gbody{padding:0 2px 14px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+  .sr-gdet .gbody p{margin:0}
+  .sr-gdet .gbody p+p{margin-top:6px}
 </style>
 </head>
 <body>
@@ -350,8 +373,8 @@
         <!-- 예약 가능 일정 안내 — 고정 문구 -->
         <div class="sr-today" id="todayBanner" role="status" aria-live="polite">
           <p class="lb">예약 가능 일정 안내</p>
-          <p class="main" id="todayMain">문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해 접수 가능합니다.</p>
-          <p class="sub" id="todaySub">문의하신 날 바로 예약은 불가하며, 원하시는 날짜와 시간을 카카오톡 채널 「문진강원」 1:1 채팅으로 먼저 문의해 주십시오.</p>
+          <p class="main" id="todayMain">전화 상담은 문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해 접수 가능합니다.</p>
+          <p class="sub" id="todaySub">문의하신 날 바로 예약은 불가하며, 원하시는 날짜와 시간을 카카오톡 채널 「문진강원」 1:1 채팅으로 먼저 문의해 주십시오. 이메일 상담은 달력 없이 365일 언제든 접수하실 수 있습니다.</p>
         </div>
       </div>
     </div>
@@ -395,7 +418,7 @@
         </div>
       </details>
 
-      <p class="hint-link"><a href="#fees">주요 상담 요금표 보기 ↓</a> &nbsp;·&nbsp; <a href="#pay">결제 방법 보기 ↓</a> &nbsp;·&nbsp; <a href="#send">카톡으로 보낼 정보 ↓</a> &nbsp;·&nbsp; <a href="#refund">취소 · 환불 규정 ↓</a></p>
+      <p class="hint-link"><a href="#fees">주요 상담 요금표 보기 ↓</a> &nbsp;·&nbsp; <a href="#guide">항목별 안내 보기 ↓</a> &nbsp;·&nbsp; <a href="#pay">결제 방법 보기 ↓</a> &nbsp;·&nbsp; <a href="#send">카톡으로 보낼 정보 ↓</a> &nbsp;·&nbsp; <a href="#refund">취소 · 환불 규정 ↓</a></p>
     </div>
   </section>
 
@@ -415,13 +438,15 @@
 
           <ul class="sr-fee">
             <li><span class="nm">사주 상담</span><span class="pr">100,000원</span></li>
+            <li><span class="nm">자녀진로·적성</span><span class="pr">100,000원</span></li>
             <li><span class="nm">심층 궁합 (2인)</span><span class="pr">200,000원</span></li>
+            <li><span class="nm">주역점</span><span class="pr">100,000원</span></li>
             <li><span class="nm">택일 (1인)</span><span class="pr">200,000원</span></li>
             <li><span class="nm">택일 (2인)</span><span class="pr">300,000원</span></li>
-            <li><span class="nm">주역점</span><span class="pr">100,000원</span></li>
-            <li><span class="nm">자녀진로·적성</span><span class="pr">100,000원</span></li>
             <li><span class="nm">감명</span><span class="pr">100,000원</span></li>
             <li><span class="nm">작명·개명</span><span class="pr">500,000원</span></li>
+            <li><span class="nm">아호</span><span class="pr">300,000원</span></li>
+            <li><span class="nm">상호</span><span class="pr">500,000원</span></li>
             <li><span class="nm">출산택일</span><span class="pr">1,000,000원</span></li>
             <li><span class="nm">주역 타로 (내국인)</span><span class="pr">30분 30,000원 · 60분 60,000원</span></li>
             <li><span class="nm">주역 타로 (외국인)</span><span class="pr">30분 40,000원 · 60분 80,000원</span></li>
@@ -432,6 +457,94 @@
           <p class="sr-hours">
             <b>전화</b> 평일 16~18시 · 토·일 15~19시<span class="dot">·</span><b>휴휴재</b> 토·일 15~19시<span class="dot">·</span><b>본원 방문</b> 2027년 3월 1일 이후<span class="dot">·</span><b>이메일</b> 365일
           </p>
+        </div>
+
+        <!-- ===== 상담 방식 · 항목별 안내 ===== -->
+        <div class="sr-blk" id="guide">
+          <div class="sr-blk-head">
+            <div>
+              <p class="k">상담 방식 · 항목별 안내</p>
+              <h2>전화 상담과 이메일 상담 (문서 발송)</h2>
+            </div>
+            <span class="sr-badge">이메일 상담은 365일 · 달력 없음</span>
+          </div>
+
+          <div class="sr-guide">
+            <p class="cap">두 가지 방식</p>
+            <div class="gcols">
+              <div class="gcol">
+                <h3>1. 전화 상담</h3>
+                <ol>
+                  <li>사주 상담</li>
+                  <li>자녀진로 · 적성</li>
+                  <li>심층 궁합 (2인)</li>
+                  <li>주역점</li>
+                </ol>
+                <p>달력에서 날짜와 시간을 정해 접수합니다. 평일 16~18시, 토·일 15~19시입니다.</p>
+              </div>
+              <div class="gcol">
+                <h3>2. 이메일 상담 (문서 발송)</h3>
+                <ol>
+                  <li>사주 상담</li>
+                  <li>자녀진로 · 적성</li>
+                  <li>심층 궁합 (2인)</li>
+                  <li>주역점</li>
+                  <li>택일 (1인) · 택일 (2인)</li>
+                  <li>감명</li>
+                  <li>작명 · 개명</li>
+                  <li>아호</li>
+                  <li>상호</li>
+                  <li>출산택일</li>
+                </ol>
+                <p>달력과 시간을 정하지 않고 365일 언제든 접수하실 수 있으며, 분석서 · 택일서를 이메일로 보내 드립니다.</p>
+              </div>
+            </div>
+            <div class="gnotes">
+              <p>모든 상품은 원하시면 통화·문서 모두 가능하며, 문서 발송이 기본인 항목(택일·감명·작명·개명·아호·상호·출산택일)은 <b>2. 이메일 상담 (문서 발송)</b>에서 접수하시면 됩니다.</p>
+              <p><b>전화 상담 후 별도 분석서(문서)까지 함께 요청하시면</b> 작업 시간과 품이 더 들어가므로 추가 비용이 발생합니다(별도 문의).</p>
+              <p><b>궁합은 통화보다 분석서(이메일)로 받으시면</b> 더 자세하고 편합니다.</p>
+              <p>보내 드리는 시기 — 일반 이메일 상담은 접수 후 1~2주 이내, 주역점은 접수 후 1~3일 이내, 출산택일은 기본 3~4주 이내에 발송합니다. 출산택일은 시일 촉박 등 특별 사유가 있으실 경우 일정 조정이 가능합니다.</p>
+            </div>
+          </div>
+
+          <div class="sr-gdet">
+            <details>
+              <summary><span>사주 상담</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>사주 상담은 구체적인 질문과 현재 처지, 바램, 미래계획 등을 자세히 말씀해 주시면 더 정확한 분석을 해 드릴 수 있습니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>자녀진로 · 적성</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>자녀진로·적성 상담은 자녀의 미래 희망, 현재 보이는 적성, 부모님의 희망, 자녀의 특기와 장단점 등을 자세히 말씀해 주시면 더 정확한 분석을 얻을 수 있습니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>심층 궁합 (2인)</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>궁합 상담은 연인이나 상대분·동업자 등의 인연 관계를 함께 보시려면 당사자 모두의 생년월일·시, 양·음력, 궁합을 보는 구체적인 사연을 자세히 말씀해 주셔야 합니다. (통화보다 이메일 분석서로 받으시는 편이 더 자세하고 편합니다.)</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>주역점</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>주역점은 하늘의 뜻을 묻는 것입니다. 사업·학업·진로·소송·매매·결혼·연애·유학·진퇴 등 인생 대소사에 닥쳐 길흉사의 갈림길에서 방향을 찾아 드립니다. 자세하고 구체적인 사연을 말씀해 주시면 더 명쾌한 답을 얻을 수 있습니다.</p><p>주역점은 분석에 기본 3시간이 소요되며, 하늘의 뜻은 질문 즉시 얻고 분석서 작성 시간으로 인해 접수 후 1~3일 이내에 분석서를 발송해 드립니다.</p></div>
+            </details>
+            <details>
+              <summary><span>택일 (1인 · 2인)</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>택일은 한 분이실 때뿐만 아니라 당사자 외에 상대분이 있으시면 모두의 정보를 입력해 주셔야 합니다. 또한 택일하려는 구체적인 사유를 자세히 말씀해 주셔야 합니다.</p><p>예를 들어 행사를 앞두고 한 달 전에 날을 잡을 수도 있으나, 결혼 같은 대사는 최소 6개월~1년 전부터 챙기셔야 원하시는 길일을 잡을 수 있습니다. 택일은 하늘이 점지해 주시는 것으로 원하는 날 · 원하는 달 · 원하는 해에 길일이 없을 수도 있습니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>감명</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>감명하시려는 구체적인 이유와 사연 등을 자세히 말씀해 주시고, 기존 작명서가 있으시면 함께 첨부해 주세요. 정밀한 분석에 도움이 됩니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>작명 · 개명</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>작명(신생아) — 기본 정보와 함께 선호하는 글자, 기피하는 글자, 돌림자, 친인척·지인 이름 중 피하고 싶은 이름 등을 자세히 설명해 주시면 도움이 됩니다.</p><p>개명 — 사주 기본 정보 외에 개명하시려는 이유, 기피 글자, 선호 글자, 친인척·지인 이름 중 피하고 싶은 이름 등 자세한 사연을 말씀해 주시면 도움이 됩니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>아호 · 상호</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>아호(雅號)는 한 사람을 부르는 또 다른 이름입니다. 아호에 담고 싶은 뜻이나 글자, 피하고 싶은 글자, 평소의 성격과 바라는 삶의 결을 함께 적어 주시면 도움이 됩니다.</p><p>상호(商號)는 사업의 얼굴이 되는 이름입니다. 하고자 하시는 사업의 분야와 지역, 피하고 싶은 글자나 이름, 꼭 담고 싶은 뜻을 적어 주시면 도움이 됩니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+            <details>
+              <summary><span>출산택일</span><span class="more">보기</span></summary>
+              <div class="gbody"><p>출산택일은 출산 달·예상 주·예상일 등 기본 정보 외에 부·모의 기본 정보 및 출산택일을 희망하시는 사연을 자세히 말씀해 주시면 도움이 됩니다.</p><p>출산택일은 기본 3주 이상 4주 이내에 택일서를 발송하며, 시일 촉박 등 특별 사유가 있으실 경우 택일 확정·발송 일정 조정이 가능합니다.</p><p>미비한 점은 다시 여쭤보겠지만, 신청자분께서 사연과 원하시는 요점을 최대한 자세히 적어 주시면 더 정확한 분석에 큰 도움이 됩니다.</p></div>
+            </details>
+          </div>
         </div>
 
         <!-- ===== 결제 방법 ===== -->
@@ -487,7 +600,7 @@
           <ol class="sr-info">
             <li>성함 · 연락처</li>
             <li>생년월일 · 태어난 시 <small>양력/음력 · 시(時) 모르면 ‘모름’이라고 적어 주십시오</small></li>
-            <li>희망 날짜 · 시간 <small>문의하신 날부터 2주(14일) 뒤부터 · 위 예약 가능 일정 안내 참고</small></li>
+            <li>희망 날짜 · 시간 <small>전화 상담은 문의하신 날부터 2주(14일) 뒤부터 · 이메일 상담은 달력 없이 365일 접수</small></li>
             <li>구체적인 질문사항 <small>원하시는 상담 내용을 자세히 적어 주십시오</small></li>
             <li>현금영수증 발급 여부 <small>필요 시 휴대폰 번호</small></li>
           </ol>
@@ -495,7 +608,7 @@
           <div class="sr-form"><span class="cap">신청 양식 미리보기 — 아래 버튼으로 한 번에 복사하실 수 있습니다</span><span id="formText">[문진강원 간편 예약 신청]
 1. 성함 · 연락처:
 2. 생년월일 · 태어난 시 (양력/음력 · 모르면 모름):
-3. 희망 날짜 · 시간 (문의일부터 2주 뒤부터):
+3. 희망 날짜 · 시간 (전화 상담은 문의일부터 2주 뒤부터 · 이메일 상담은 날짜 없이 접수):
 4. 상담 내용 · 질문사항:
 5. 현금영수증 발급 여부 (필요 시 휴대폰 번호):
 · 받으실 상담:
@@ -546,7 +659,7 @@
         </div>
 
         <noscript>
-          <p class="sr-intro" style="margin-top:16px">예약은 <b>문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해</b> 접수 가능합니다. 예약 문의는 카카오톡 채널 pf.kakao.com/_pguvX 또는 전화 010-3707-2331로 알려 주십시오.</p>
+          <p class="sr-intro" style="margin-top:16px">전화 상담 예약은 <b>문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해</b> 접수 가능하며, 이메일 상담은 달력 없이 365일 언제든 접수하실 수 있습니다. 예약 문의는 카카오톡 채널 pf.kakao.com/_pguvX 또는 전화 010-3707-2331로 알려 주십시오.</p>
         </noscript>
 
       </div>
@@ -638,7 +751,7 @@
     '[문진강원 간편 예약 신청]',
     '1. 성함 · 연락처: ',
     '2. 생년월일 · 태어난 시 (양력/음력 · 모르면 모름): ',
-    '3. 희망 날짜 · 시간 (문의일부터 2주 뒤부터): ',
+    '3. 희망 날짜 · 시간 (전화 상담은 문의일부터 2주 뒤부터 · 이메일 상담은 날짜 없이 접수): ',
     '4. 상담 내용 · 질문사항: ',
     '5. 현금영수증 발급 여부 (필요 시 휴대폰 번호): ',
     '· 받으실 상담: ',
