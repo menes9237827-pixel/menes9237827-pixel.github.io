@@ -272,3 +272,63 @@ html[data-ac-view="board"] .ac-row-cat{display:none}
   .art-cn-cover-sm{font-size:clamp(16px,4.6vw,21px)}
   .art-table th,.art-table td{padding:12px 6px}
 }
+
+/* ---------- 편지 카드 위 안내문 (2026-12-25) ---------- */
+.art-gallery-single figcaption.card-caption-top{
+  margin:0 0 12px;text-align:center;font-size:clamp(16px,1.9vw,18px);font-weight:600;
+  line-height:1.6;letter-spacing:.01em;color:var(--brand-deep);
+}
+
+/* ---------- 2027년 2월 휴무 달력 (구정 공지) ---------- */
+.febcal{
+  margin-top:20px;padding:clamp(14px,2.4vw,24px) clamp(10px,2.2vw,22px) clamp(12px,2vw,18px);
+  border:1px solid var(--line);background:rgba(255,253,248,.62);border-radius:2px;
+}
+.febcal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:0 2px}
+.febcal-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(15.5px,1.9vw,18px);letter-spacing:.06em;color:var(--ink)}
+.febcal-title::before{content:"";flex:none;width:5px;height:1.05em;background:var(--brand);border-radius:1px}
+.febcal-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.febcal-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.febcal-table th{padding:0 0 4px;text-align:center;font-size:clamp(11px,1.4vw,13px);font-weight:600;letter-spacing:.12em;color:var(--ink-3)}
+.febcal-table th.is-sat{color:#2F6FA8}
+.febcal-table th.is-sun{color:var(--seal)}
+.febcal-table td{
+  height:clamp(58px,7.4vw,78px);padding:6px 3px 5px;text-align:center;vertical-align:middle;
+  border:1px solid rgba(31,29,26,.09);border-radius:2px;
+}
+.febcal-num{display:block;font-size:clamp(13px,1.75vw,16.5px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink)}
+.febcal-tag{
+  display:inline-block;margin-top:4px;padding:1px 6px;border-radius:999px;white-space:nowrap;
+  font-size:clamp(9px,1.2vw,11.5px);font-weight:700;line-height:1.55;letter-spacing:0;
+}
+.febcal-narrow{display:none}
+/* 휴무 (2/1~2/12) — 부드러운 회색빛 */
+.febcal-table td.is-closed{background:rgba(124,116,104,.10)}
+.febcal-table td.is-closed .febcal-tag{background:rgba(124,116,104,.16);color:var(--ink-2)}
+/* 설 연휴 (2/6~2/9) — 인주빛 */
+.febcal-table td.is-holiday{background:rgba(169,50,38,.10)}
+.febcal-table td.is-holiday .febcal-tag{background:rgba(169,50,38,.14);color:var(--seal)}
+/* 설날 (2/7) */
+.febcal-table td.is-seollal{background:rgba(169,50,38,.20)}
+.febcal-table td.is-seollal .febcal-num{color:var(--seal)}
+.febcal-table td.is-seollal .febcal-tag{background:var(--seal);color:#fff}
+/* 상담 재개 (2/13~) — 청록 */
+.febcal-table td.is-open{background:rgba(0,157,188,.07)}
+.febcal-table td.is-open .febcal-num{color:var(--brand-deep)}
+.febcal-table td.is-open .febcal-tag{background:var(--brand-deep);color:#fff}
+.febcal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px;font-size:clamp(10.5px,1.25vw,12px);line-height:1.6;color:var(--ink-3);letter-spacing:.01em}
+.febcal-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.febcal-sw{display:inline-block;width:11px;height:11px;border-radius:2px;flex:none}
+.febcal-sw.is-closed{background:rgba(124,116,104,.32)}
+.febcal-sw.is-holiday{background:rgba(169,50,38,.45)}
+.febcal-sw.is-open{background:var(--brand-deep)}
+@media (max-width:620px){
+  .febcal{padding:12px 8px 14px}
+  .febcal-table{border-spacing:2px}
+  .febcal-table td{height:50px;padding:4px 1px;border-radius:1px}
+  .febcal-num{font-size:13px}
+  .febcal-tag{margin-top:3px;padding:0 2px;font-size:8.5px;line-height:1.55}
+  .febcal-wide{display:none}
+  .febcal-narrow{display:inline}
+  .febcal-legend{gap:3px 12px;margin-top:10px;font-size:10.5px}
+}
