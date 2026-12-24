@@ -374,7 +374,7 @@
         <div class="sr-today" id="todayBanner" role="status" aria-live="polite">
           <p class="lb">예약 가능 일정 안내</p>
           <p class="main" id="todayMain">전화 상담은 문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해 접수 가능합니다.</p>
-          <p class="sub" id="todaySub">문의하신 날 바로 예약은 불가하며, 원하시는 날짜와 시간을 카카오톡 채널 「문진강원」 1:1 채팅으로 먼저 문의해 주십시오. 이메일 상담은 달력 없이 365일 언제든 접수하실 수 있습니다.</p>
+          <p class="sub" id="todaySub">문의하신 날 바로 예약은 불가하며, 원하시는 날짜와 시간을 카카오톡 채널 「문진강원」 1:1 채팅으로 먼저 문의해 주십시오. 이메일 상담은 365일 언제든 접수하실 수 있습니다.</p>
         </div>
       </div>
     </div>
@@ -384,7 +384,7 @@
   <section class="sr-quick" aria-label="빠른 진행">
     <div class="wrap">
       <div class="sr-quick-grid">
-        <a class="qbtn qbtn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
+        <a class="qbtn qbtn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">
           <span class="qno" aria-hidden="true">①</span>
           <span class="qbody">
             <span class="qt">카카오톡 채널 「문진강원」 1:1 상담</span>
@@ -600,7 +600,7 @@
           <ol class="sr-info">
             <li>성함 · 연락처</li>
             <li>생년월일 · 태어난 시 <small>양력/음력 · 시(時) 모르면 ‘모름’이라고 적어 주십시오</small></li>
-            <li>희망 날짜 · 시간 <small>전화 상담은 문의하신 날부터 2주(14일) 뒤부터 · 이메일 상담은 달력 없이 365일 접수</small></li>
+            <li>희망 날짜 · 시간 <small>전화 상담은 문의하신 날부터 2주(14일) 뒤부터 · 이메일 상담은 365일 접수</small></li>
             <li>구체적인 질문사항 <small>원하시는 상담 내용을 자세히 적어 주십시오</small></li>
             <li>현금영수증 발급 여부 <small>필요 시 휴대폰 번호</small></li>
           </ol>
@@ -619,7 +619,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
               신청 양식 복사
             </button>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">
               카카오톡 채널 1:1 상담 열기 →
             </a>
           </div>
@@ -652,14 +652,14 @@
         <div class="sr-end">
           <p>더 궁금하신 점이 있으시면 언제든 <b>카톡 채널 「문진강원」</b>으로 편하게 물어보십시오.</p>
           <div class="sr-actions">
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 →</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">카카오톡 1:1 상담 →</a>
             <a class="btn btn-ghost" href="tel:01037072331">전화 010-3707-2331</a>
             <a class="btn btn-ghost" href="reserve.html">예약 페이지로 돌아가기</a>
           </div>
         </div>
 
         <noscript>
-          <p class="sr-intro" style="margin-top:16px">전화 상담 예약은 <b>문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해</b> 접수 가능하며, 이메일 상담은 달력 없이 365일 언제든 접수하실 수 있습니다. 예약 문의는 카카오톡 채널 pf.kakao.com/_pguvX 또는 전화 010-3707-2331로 알려 주십시오.</p>
+          <p class="sr-intro" style="margin-top:16px">전화 상담 예약은 <b>문의일로부터 2주(14일) 후부터, 비어 있는 날에 한해</b> 접수 가능하며, 이메일 상담은 365일 언제든 접수하실 수 있습니다. 예약 문의는 카카오톡 채널 pf.kakao.com/_pguvX 또는 전화 010-3707-2331로 알려 주십시오.</p>
         </noscript>
 
       </div>
@@ -773,8 +773,7 @@
     if(!a) return;
     var href = a.getAttribute('href') || '';
     var name = '';
-    if(href.indexOf('pf.kakao.com/_pguvX/chat') >= 0) name = '카카오톡 1:1 상담';
-    else if(href.indexOf('pf.kakao.com/_pguvX') >= 0) name = '카카오톡 채널';
+    if(href.indexOf('pf.kakao.com/_pguvX') >= 0) name = '카카오톡 1:1 상담';
     else if(href.indexOf('tel:') === 0) name = '전화 문의';
     else if(/(^|\/)reserve\.html$/.test(href)) name = '예약 페이지로 이동';
     else return;
