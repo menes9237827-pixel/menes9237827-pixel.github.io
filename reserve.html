@@ -653,12 +653,12 @@
         </a>
         <p class="ph-lead">
           다섯 가지 상담 가운데 하나를 고르시고 세부 품목을 고르신 뒤 신청자 정보를 적어 주십시오.
-          전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 달력 없이 바로 신청서를 보내시면 됩니다.
+          전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 바로 신청서를 보내시면 됩니다.
           결제하시고 신청서를 보내시면 예약이 확정됩니다.
         </p>
         <p class="rsv-strong"><span class="dot2" aria-hidden="true"></span>입금과 동시에 예약이 확정됩니다.<small>신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.</small></p>
         <ul class="rsv-notes">
-          <li><b data-en-solo="4 steps">4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 달력 없이 신청자 정보로 바로 이어집니다.</span></li>
+          <li><b data-en-solo="4 steps">4단계</b><span>메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 신청자 정보로 바로 이어집니다.</span></li>
           <li><b>선결제</b><span>입금과 동시에 예약이 확정됩니다.</span></li>
           <li><b>환불</b><span>접수 24시간 이내 취소는 전액 환불합니다.</span></li>
         </ul>
@@ -716,7 +716,7 @@
                 <input type="radio" name="cat" value="email">
                 <span class="no">2</span>
                 <span class="nm">이메일 상담 (문서 발송)</span>
-                <span class="ds">365일 연중 가능 · 달력 없이 바로 접수 · 분석서 발송</span>
+                <span class="ds">365일 연중 가능 · 바로 접수 · 분석서 발송</span>
               </label>
               <label class="cat" data-cat="visit">
                 <input type="radio" name="cat" value="visit">
@@ -1511,7 +1511,7 @@
     var note='';
     if(S.cat==='hyu') note=T('휴휴재에서는 주역 타로도 함께 봅니다. 내국인과 외국인의 요금이 다르니 알맞은 것을 골라 주십시오.','At Hyuhyujae we also offer I Ching Tarot. Rates differ for Korean and international guests — please choose the one that fits you.');
     else if(S.cat==='class') note=T('강의는 수강 상담을 먼저 받으신 뒤 과정과 일정을 정합니다.','Classes begin after an enrollment consultation, where we decide on the course and schedule.');
-    else if(S.cat==='email') note=T('이메일 상담은 달력과 시간을 정하지 않고 365일 언제든 접수하실 수 있으며, 접수하신 뒤 분석서를 이메일로 보내 드립니다.','Email consultations have no calendar or time; apply any day of the year and your written report is sent by email.');
+    else if(S.cat==='email') note=T('이메일 상담은 날짜와 시간을 정하지 않고 365일 언제든 접수하실 수 있으며, 접수하신 뒤 분석서를 이메일로 보내 드립니다.','Email consultations have no set date or time; apply any day of the year and your written report is sent by email.');
     else if(S.cat==='visit') note=T('본원 방문 상담은 2027년 3월 1일 이후 평일 16~18시에 엽니다.','In-center consultations open from March 1, 2027, on weekdays 16:00–18:00.');
     prodNote.textContent=note;
     prodNote.hidden = !note;
@@ -2115,7 +2115,7 @@
     rows.push([T('상품','Service'), CATS[S.cat].no+'. '+catNm(S.cat) + ' — ' + prodTitle(p)]);
     rows.push([T('금액','Price'), '<span class="amt">'+won(p?p.price:0)+'</span>']);
     if(S.cat==='email'){
-      rows.push([T('발송 안내','Delivery'), '365일 연중 접수 (달력 없음) · ' + escapeHtml(emailTurnaround(S.prod))]);
+      rows.push([T('발송 안내','Delivery'), '365일 연중 접수 · ' + escapeHtml(emailTurnaround(S.prod))]);
     } else {
       rows.push([T('상담 날짜','Date'), dateLabel(S.date) + (S.time ? ' ' + S.time : '')]);
     }
@@ -2302,7 +2302,7 @@
       '상담_종류': catName,
       '세부_품목': prodTitle(p),
       '금액': won(p?p.price:0),
-      '예약_날짜': S.cat==='email' ? T('365일 연중 접수 (달력 없음)','Year-round, 365 days (no date selection)') : dateLabel(S.date),
+      '예약_날짜': S.cat==='email' ? T('365일 연중 접수','Year-round, 365 days') : dateLabel(S.date),
       '예약_시간': S.time || (S.cat==='email' ? T('시간 미정 (이메일 상담)','Time TBD (email consultation)') : '—'),
       '발송_안내': S.cat==='email' ? emailTurnaround(S.prod) : '—',
       '성함': S.name,
@@ -2480,12 +2480,12 @@
     '간편 예약 · 선결제':'Quick Reservation · Prepayment',
     '한눈에 보고 바로 입금하시거나 카카오톡 채널로 상담하실 수 있습니다':'See everything at a glance, pay directly, or chat with us on KakaoTalk Channel.',
     '바로 가기 →':'Go now →',
-    '다섯 가지 상담 가운데 하나를 고르시고 세부 품목을 고르신 뒤 신청자 정보를 적어 주십시오. 전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 달력 없이 바로 신청서를 보내시면 됩니다. 결제하시고 신청서를 보내시면 예약이 확정됩니다.':'Choose one of the five consultations and a service, then enter your details. Phone consultations pick a date and time on the calendar; email consultations are accepted any day of the year with no calendar. Send the form with your payment and your booking is confirmed.',
+    '다섯 가지 상담 가운데 하나를 고르시고 세부 품목을 고르신 뒤 신청자 정보를 적어 주십시오. 전화 상담은 달력에서 날짜와 시간을 정하고, 이메일 상담은 365일 언제든 바로 신청서를 보내시면 됩니다. 결제하시고 신청서를 보내시면 예약이 확정됩니다.':'Choose one of the five consultations and a service, then enter your details. Phone consultations pick a date and time on the calendar; email consultations can be sent any day of the year. Send the form with your payment and your booking is confirmed.',
     '입금과 동시에 예약이 확정됩니다.':'Your booking is confirmed as soon as payment arrives.',
     '신청서만 보내시고 입금하지 않으시면 신청자로 잡히지 않습니다. 보충사항이 있으면 연락드립니다.':'Sending the form without payment does not reserve your spot. We will contact you if anything needs to be added.',
     '4단계':'Step 4',
     '나이':'Age',
-    '메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 달력 없이 신청자 정보로 바로 이어집니다.':'Menu → Date → Your Info → Payment, done in 3 minutes. Email consultations go straight to Your Info without a calendar.',
+    '메뉴판 → 달력 → 신청자 정보 → 결제, 3분이면 끝납니다. 이메일 상담은 신청자 정보로 바로 이어집니다.':'Menu → Date → Your Info → Payment, done in 3 minutes. Email consultations go straight to Your Info.',
     '선결제':'Prepayment',
     '환불':'Refund',
     '접수 24시간 이내 취소는 전액 환불합니다.':'Cancel within 24 hours of applying for a full refund.',
@@ -2501,7 +2501,7 @@
     '전화 상담':'Phone Consultation',
     '사주 · 자녀진로 · 심층 궁합 · 주역점 · 평일 16~18시 · 토·일 15~19시':'Saju · Child’s career · Compatibility · I Ching · Weekdays 16:00–18:00 · Sat–Sun 15:00–19:00',
     '이메일 상담 (문서 발송)':'Email Consultation (Written Report)',
-    '365일 연중 가능 · 달력 없이 바로 접수 · 분석서 발송':'Available 365 days · No calendar, apply directly · Written report',
+    '365일 연중 가능 · 바로 접수 · 분석서 발송':'Available 365 days · Apply directly · Written report',
     '함께 보실 분 정보':'Details of others to be included',
     '출산 예정 정보':'Expected birth details',
     '출산 예정 달 · 예상 주 · 예상일을 아시는 대로 적어 주십시오. 병원이 허용한 기간과 주치의의 판단이 먼저입니다.':'Please give the expected birth month, week and due date as far as you know them. The period your hospital allows and the judgement of your doctor come first.',
