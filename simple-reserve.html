@@ -384,7 +384,7 @@
   <section class="sr-quick" aria-label="빠른 진행">
     <div class="wrap">
       <div class="sr-quick-grid">
-        <a class="qbtn qbtn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">
+        <a class="qbtn qbtn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
           <span class="qno" aria-hidden="true">①</span>
           <span class="qbody">
             <span class="qt">카카오톡 채널 「문진강원」 1:1 상담</span>
@@ -619,7 +619,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
               신청 양식 복사
             </button>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">
               카카오톡 채널 1:1 상담 열기 →
             </a>
           </div>
@@ -652,7 +652,7 @@
         <div class="sr-end">
           <p>더 궁금하신 점이 있으시면 언제든 <b>카톡 채널 「문진강원」</b>으로 편하게 물어보십시오.</p>
           <div class="sr-actions">
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX" target="_blank" rel="noopener">카카오톡 1:1 상담 →</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_pguvX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담 →</a>
             <a class="btn btn-ghost" href="tel:01037072331">전화 010-3707-2331</a>
             <a class="btn btn-ghost" href="reserve.html">예약 페이지로 돌아가기</a>
           </div>
@@ -773,7 +773,8 @@
     if(!a) return;
     var href = a.getAttribute('href') || '';
     var name = '';
-    if(href.indexOf('pf.kakao.com/_pguvX') >= 0) name = '카카오톡 1:1 상담';
+    if(href.indexOf('pf.kakao.com/_pguvX/chat') >= 0) name = '카카오톡 1:1 상담';
+    else if(href.indexOf('pf.kakao.com/_pguvX') >= 0) name = '카카오톡 채널';
     else if(href.indexOf('tel:') === 0) name = '전화 문의';
     else if(/(^|\/)reserve\.html$/.test(href)) name = '예약 페이지로 이동';
     else return;
