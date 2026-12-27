@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?me=1 로 본인 방문 제외 설정) -->
+<!-- Google Analytics 4 (방문자 통계, 화면에 표시되지 않음 / ?owner=1 또는 ?me=1 로 본인 방문 제외 설정) -->
 <script>
 (function () {
   var GA_ID = 'G-S07FKNRQMW';
@@ -13,7 +13,7 @@
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
   try {
-    var m = /[?&]me=([01])(?:[&#]|$)/.exec(location.search + location.hash);
+    var m = /[?&](?:me|owner)=([01])(?:[&#]|$)/.exec(location.search + location.hash);
     if (m) {
       if (m[1] === '1') { localStorage.setItem(ME_KEY, '1'); }
       else { localStorage.removeItem(ME_KEY); }
