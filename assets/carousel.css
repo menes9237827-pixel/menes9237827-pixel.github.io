@@ -1,0 +1,220 @@
+/* 문진강원 — 카드 슬라이드(캐러셀)
+   2026-12-28 · 여러 장 카드가 있는 글(성경화음 · 주역 64괘 등)에서 공용으로 씁니다.
+
+   구조:
+   .card-carousel[data-carousel] (tabindex="0", 키보드 ← →)
+     .cc-viewport
+       .cc-track  (가로 스크롤 + scroll-snap, 라이브러리 없음)
+         figure.cc-slide[data-label]  >  button.guide-open.card-open  >  img
+       button.cc-nav.cc-prev  (‹)   button.cc-nav.cc-next  (›)
+     .cc-bar
+       .cc-dots > button.cc-dot × 장 수
+       .cc-info > .cc-count (1 / 5) + .cc-sep + .cc-label (대문 · 1번 장 …)
+
+   틀은 4:5 (Instagram 세로 비율) 하나로 고정하고, 16:9 대문 그림과 9:16 카드 그림 모두
+   object-fit: contain 으로 잘림·찌그러짐 없이 한지 바탕(#f6f1ea) 위 가운데에 앉힙니다. */
+
+.card-carousel{
+  /* 4:5 비율을 지키면서 높이가 화면의 76vh 를 넘지 않도록 폭을 함께 줄입니다 (76vh × 4/5 = 60.8vh) */
+  --cc-w: min(560px, 60.8vh);
+  --cc-mat: #f6f1ea;
+  position: relative;
+  width: 100%;
+  max-width: var(--cc-w);
+  margin: 2px auto 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-carousel:focus-visible{
+  outline: 2px solid var(--brand);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.cc-viewport{position: relative}
+
+/* ---------- 넘기는 틀 ---------- */
+.cc-track{
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: var(--cc-mat);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 22px 46px -34px rgba(31,29,26,.55);
+}
+.cc-track::-webkit-scrollbar{display: none}
+
+.cc-slide{
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  aspect-ratio: 4 / 5;
+  max-height: 76vh;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%),
+    var(--cc-mat);
+}
+
+/* 카드 누르면 크게 보기 — 기존 .card-open(archive.css) 틀을 슬라이드 안에서는 벗긴다 */
+.cc-slide .card-open{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  cursor: zoom-in;
+  transition: none;
+}
+.cc-slide .card-open:hover{box-shadow: none; transform: none}
+.cc-slide .card-open:focus-visible{outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px}
+.cc-slide .card-open img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 16px rgba(31,29,26,.16));
+}
+
+/* ---------- 좌우 화살 단추 ---------- */
+.cc-nav{
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(31,29,26,.08);
+  border-radius: 50%;
+  background: rgba(255,255,255,.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(31,29,26,.45), 0 1px 2px rgba(31,29,26,.08);
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cc-nav svg{display: block; width: 20px; height: 20px}
+.cc-nav.cc-prev{left: 10px}
+.cc-nav.cc-next{right: 10px}
+.cc-nav:hover:not(:disabled){
+  color: var(--brand);
+  background: #fff;
+  border-color: rgba(0,157,188,.45);
+  box-shadow: 0 10px 24px -10px rgba(0,157,188,.45), 0 1px 2px rgba(31,29,26,.06);
+}
+.cc-nav:active:not(:disabled){transform: scale(.95)}
+.cc-nav:focus-visible{outline: 2px solid var(--brand); outline-offset: 2px}
+.cc-nav:disabled{opacity: .25; cursor: default; pointer-events: none; box-shadow: none}
+
+/* ---------- 아래쪽 점 표시 · 번호 · 장 이름 ---------- */
+.cc-bar{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 8px;
+}
+.cc-dots{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cc-dot{
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cc-dot::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31,29,26,.3);
+  background: transparent;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.cc-dot:hover::before{border-color: var(--brand)}
+.cc-dot.is-active::before{background: var(--brand); border-color: var(--brand); transform: scale(1.15)}
+.cc-dot:focus-visible{outline: 2px solid var(--brand); outline-offset: -3px}
+
+.cc-info{
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cc-count{font-weight: 600; color: var(--brand-deep); letter-spacing: .06em}
+.cc-sep{margin: 0 8px; color: var(--ink-4)}
+.cc-label{color: var(--ink-3); letter-spacing: .1em}
+
+/* ---------- 좁은 화면: 화면 끝까지 꽉 차게 ---------- */
+@media (max-width: 620px){
+  .card-carousel{
+    width: auto;
+    max-width: none;
+    margin-left: -20px;
+    margin-right: -20px;
+  }
+  .cc-track{
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .cc-slide{padding: 8px}
+  .cc-nav{width: 38px; height: 38px; margin-top: -19px}
+  .cc-nav svg{width: 18px; height: 18px}
+  .cc-nav.cc-prev{left: 8px}
+  .cc-nav.cc-next{right: 8px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cc-track{scroll-behavior: auto}
+  .cc-nav, .cc-dot::before{transition: none}
+}
