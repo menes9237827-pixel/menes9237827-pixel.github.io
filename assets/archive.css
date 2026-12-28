@@ -91,6 +91,9 @@
 .ac-row-link:hover{background:rgba(255,253,248,.72)}
 .ac-row-title{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:var(--ink);transition:color .2s ease}
 .ac-row-link:hover .ac-row-title{color:var(--seal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* 성경화음처럼 한 줄 카피가 곧 제목인 글 — 카피를 한 단계 진하게, 편수 표시는 작고 은은하게 옆에 (2026-12-28) */
+.ac-row-title--copy{font-weight:600}
+.ac-row-tag{display:inline-block;margin-left:8px;vertical-align:1.5px;font-size:11px;font-weight:400;line-height:1.5;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap}
 .ac-row-cat{flex:none;font-size:11px;line-height:1.5;letter-spacing:.04em;color:var(--ink-4);white-space:nowrap}
 .ac-row-cat::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;vertical-align:1px;background:var(--cat,var(--ink-4))}
 .ac-row-date{flex:none;font-size:11.5px;line-height:1.5;letter-spacing:.05em;color:var(--ink-4);white-space:nowrap;font-variant-numeric:tabular-nums}
