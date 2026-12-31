@@ -19,6 +19,18 @@
   margin:22px auto 0;max-width:36em;
   font-size:clamp(14.5px,1.7vw,16.5px);line-height:1.95;color:var(--ink-2);
 }
+.wp-head .ph-lead + .ph-lead{margin-top:12px}
+.wp-head .ph-lead.wp-lead2{padding-top:0;border-top:0}
+.wp-tags{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  margin-top:18px;
+}
+.wp-tags span{
+  display:inline-flex;align-items:center;min-height:30px;padding:0 13px;
+  border:1px solid rgba(169,50,38,.34);border-radius:999px;
+  font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--seal);
+  background:rgba(252,249,243,.7);
+}
 .wp-head .ph-lead b{font-weight:600;color:var(--ink)}
 
 /* ---------- 나눔 목록 바로가기 ---------- */
