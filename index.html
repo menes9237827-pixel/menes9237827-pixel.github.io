@@ -706,6 +706,39 @@
     .nt-go{font-size:10px}
   }
 
+  /* ---------- 나눔 가게 배너 (2026-12-31) ---------- */
+  .share-strip{padding:clamp(26px,3vw,38px) 0 0}
+  .share-strip .wrap{display:flex;justify-content:center}
+  .shop{
+    display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:20px;
+    width:100%;max-width:760px;padding:12px 22px 12px 12px;border:1px solid var(--line);border-radius:2px;
+    background:linear-gradient(to right,rgba(252,249,243,.95),rgba(241,234,222,.5));
+    box-shadow:0 12px 28px -30px rgba(31,29,26,.8);
+    transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+  }
+  .shop:hover{border-color:rgba(0,157,188,.5);box-shadow:0 16px 32px -28px rgba(31,29,26,.75);transform:translateY(-1px)}
+  .shop-thumb{display:block;width:112px;height:86px;overflow:hidden;border:1px solid var(--line-2);background:var(--paper)}
+  .shop-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .shop-body{min-width:0}
+  .shop-lb{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--brand-deep)}
+  .shop-title{display:block;margin-top:4px;font-family:var(--sans);font-weight:700;font-size:19px;line-height:1.3;letter-spacing:.04em;color:var(--ink)}
+  .shop-desc{display:block;margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
+  .shop-go{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.13em;color:var(--ink-3);white-space:nowrap}
+  .shop-go .arrow{font-size:12px;letter-spacing:0;transition:transform .3s ease}
+  .shop:hover .shop-go{color:var(--brand-deep)}
+  .shop:hover .shop-go .arrow{transform:translateX(2px)}
+  @media (max-width:900px){
+    .share-strip{padding:20px 0 0}
+    .shop{grid-template-columns:84px minmax(0,1fr) auto;gap:12px;padding:9px 14px 9px 9px}
+    .shop-thumb{width:84px;height:64px}
+    .shop-title{font-size:16px}
+    .shop-desc{font-size:11.5px;line-height:1.55}
+    .shop-go{font-size:10.5px}
+  }
+  @media (max-width:620px){
+    .shop-go span:first-child{display:none}
+  }
+
   /* ---------- 휴대폰 홈 화면 바로가기 추가 (2026-12-19) ---------- */
   .home-add{padding:0 0 clamp(40px,5.4vw,64px)}
   .home-add[hidden],.home-add [hidden]{display:none!important}
@@ -1652,6 +1685,21 @@
   </section>
 
   <!-- 주요 안내 배너 -->
+  <!-- 나눔 가게 -->
+  <section class="share-strip" id="share-shop" aria-label="나눔 가게">
+    <div class="wrap">
+      <a class="shop" href="wallpaper.html">
+        <span class="shop-thumb" aria-hidden="true"><img src="assets/wallpapers/share-shop-thumb.jpg" alt="" width="552" height="421" loading="lazy" decoding="async"></span>
+        <span class="shop-body">
+          <span class="shop-lb">問津講院 · 나눔</span>
+          <span class="shop-title">나눔 가게</span>
+          <span class="shop-desc">2027 새해 좋은 기운을 담은 휴대폰 배경화면 8종 — 1탄 오늘도 힘차게 3종 · 2탄 좋은 기운 배경화면 5종</span>
+        </span>
+        <span class="shop-go"><span>구경하기</span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
   <section class="notice-strip" id="notice" aria-label="공지">
     <div class="wrap">
       <div class="nt-head">
@@ -1725,7 +1773,7 @@
         <a href="#fees">비용 안내</a>
         <a href="reviews.html">상담 후기</a>
         <a href="archive.html">글 모음</a>
-        <a href="wallpaper.html">2027 새해 배경화면 나눔</a>
+        <a href="wallpaper.html">나눔 가게</a>
         <a href="reserve.html">예약 · 선결제</a>
         <a href="simple-reserve.html">간편 예약 · 선결제</a>
         <a href="cancel.html">예약 취소 · 환불</a>
