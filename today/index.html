@@ -148,6 +148,28 @@
   .dc-adv-label{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;margin-right:-.24em;color:var(--gold)}
   .dc-adv-label::before,.dc-adv-label::after{content:"";display:inline-block;width:18px;height:1px;background:var(--gold-2);vertical-align:middle;margin:0 9px 2px}
   .dc-adv-text{margin:8px 0 0;font-size:clamp(16.5px,3vw,19px);line-height:1.9;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  /* ---------- 나를 돕는 기운 (일간을 생해 주는 오행의 색 · 하도 숫자 · 오방위) ---------- */
+  .dc-nour{margin:clamp(14px,3vw,20px) auto 0;max-width:27em;padding:14px 10px 13px;border-radius:20px;
+    background:rgba(255,255,255,.46);border:1px solid rgba(31,29,26,.07);text-align:center}
+  .dc-nour-title{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 8px;
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--gold);line-height:1.5}
+  .dc-nour-title .gz-el{font-size:11.5px;letter-spacing:.06em;padding:2px 10px}
+  .dc-nour-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:9px 0;margin-top:10px}
+  .dc-nour-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:0 9px;min-width:0}
+  .dc-nour-k{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;margin-right:-.16em;color:var(--ink-4);line-height:1.2;white-space:nowrap}
+  .dc-nour-v{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;min-height:25px;
+    font-family:var(--sans);font-size:13.5px;letter-spacing:.02em;color:var(--ink);line-height:1.4;white-space:nowrap}
+  .dc-nour-word{display:inline-flex;align-items:center;gap:5px}
+  @media (min-width:420px){
+    .dc-nour-grid{gap:0}
+    .dc-nour-cell{padding:0 12px}
+    .dc-nour-cell + .dc-nour-cell{border-left:1px solid var(--line)}
+  }
+  .dc-sw{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(31,29,26,.2),0 1px 2px rgba(31,29,26,.16)}
+  .dc-num{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 7px;border-radius:999px;
+    border:1px solid rgba(31,29,26,.15);background:rgba(255,255,255,.85);font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink);line-height:1}
+  .dc-compass{width:19px;height:19px;flex:none;display:block;color:var(--ink-2)}
+  .dc-nour-note{margin:10px 0 0;font-family:var(--sans);font-size:11.5px;line-height:1.7;letter-spacing:.005em;color:var(--ink-3);word-break:keep-all;overflow-wrap:anywhere}
   .dc-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,3.2vw,22px)}
   .btn-copy{padding:12px 24px;font-size:14.5px;min-height:46px;background:rgba(255,255,255,.6)}
   .btn-copy.copied{border-color:var(--brand);color:var(--brand-deep);background:#fff}
@@ -192,6 +214,7 @@
   .lk-u{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);letter-spacing:.02em;overflow-wrap:anywhere}
   .lk-a{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--brand);font-family:var(--sans);font-size:16px;padding-left:10px}
   .home-note{margin:14px auto 0;max-width:32em;font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--ink-3);letter-spacing:.01em}
+  .home-after{margin:16px auto 0;max-width:31em;font-family:var(--sans);font-size:13.5px;line-height:1.85;color:var(--ink-2);letter-spacing:.005em;word-break:keep-all;text-align:left;padding:0 2px}
 
   /* ---------- footer ---------- */
   .foot{margin-top:clamp(30px,6vw,52px);padding-top:20px;border-top:1px solid var(--line-2);text-align:center;
@@ -297,6 +320,7 @@
           <li data-i18n="fact2"></li>
           <li data-i18n="fact3"></li>
         </ul>
+        <p class="home-after" data-i18n="homeAfter"></p>
         <ul class="links">
           <li><a id="linkHome" href="https://menes9237827-pixel.github.io/" target="_blank" rel="noopener">
             <span class="lk-t" data-i18n="lkHome">홈페이지</span><span class="lk-u" id="lkHomeUrl">menes9237827-pixel.github.io</span><span class="lk-a" aria-hidden="true">↗</span></a></li>
@@ -398,6 +422,29 @@ var STEM_PINYIN = ['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
 var BR_PINYIN = ['zi','chou','yin','mao','chen','si','wu','wei','shen','you','xu','hai'];
 var BR_EMOJI = ['🐭','🐮','🐯','🐰','🐉','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
 
+/* 일간을 생(生)해 주는 기운(인성) — 일주만 보는 가벼운 참고.
+   하도수리(1·6 수, 2·7 화, 3·8 목, 4·9 금, 5·10 토)와 오방색.
+   열쇠는 일간의 오행, 값은 그 일간을 생해 주는 오행의 색 둘과 숫자 둘. */
+var NOUR = {
+  wood:  {key:'water', sw:['#1E3A5F','#1C1F26'], nums:[1,6]},   /* 甲·乙 木 ← 水 (남색·검정) */
+  fire:  {key:'wood',  sw:['#2D6A4F','#009DBC'], nums:[3,8]},   /* 丙·丁 火 ← 木 (청록·초록) */
+  earth: {key:'fire',  sw:['#B83B32','#D96B52'], nums:[2,7]},   /* 戊·己 土 ← 火 (빨강·코랄) */
+  metal: {key:'earth', sw:['#C59B38','#D6C29F'], nums:[5,10]},  /* 庚·辛 金 ← 土 (황금·베이지) */
+  water: {key:'metal', sw:['#F5F3EE','#B9C0C7'], nums:[4,9]}    /* 壬·癸 水 ← 金 (흰색·은색) */
+};
+/* 전통 오방위 — 생해 주는 오행의 자리 (나침반 바늘 각도, null이면 중앙) */
+var NOUR_ROT = {water:0, wood:90, fire:180, earth:null, metal:270};
+var NOUR_DIR = {
+  ko:{water:'북쪽', wood:'동쪽', fire:'남쪽', earth:'중앙', metal:'서쪽'},
+  en:{water:'North', wood:'East', fire:'South', earth:'Center', metal:'West'},
+  pt:{water:'Norte', wood:'Leste', fire:'Sul', earth:'Centro', metal:'Oeste'}
+};
+var NOUR_NAME = {
+  ko:{water:['남색','검정'], wood:['청록','초록'], fire:['빨강','코랄'], earth:['황금','베이지'], metal:['흰색','은색']},
+  en:{water:['Navy','Black'], wood:['Teal','Green'], fire:['Red','Coral'], earth:['Gold','Beige'], metal:['White','Silver']},
+  pt:{water:['Azul-marinho','Preto'], wood:['Verde-azulado','Verde'], fire:['Vermelho','Coral'], earth:['Dourado','Bege'], metal:['Branco','Prata']}
+};
+
 /* 천간 자연물 미니 SVG 10종 (木·火·土·金·水 × 음양) — 외부 이미지 0 */
 var STEM_ICON = [
   /* 甲 큰 나무 */ '<path d="M32 7 L20 22 H44 Z"/><path d="M32 16 L15 36 H49 Z"/><path d="M32 36 V57"/>',
@@ -447,6 +494,8 @@ var I18N = {
     stem:'천간', branch:'지지',
     elWood:'목 · 木', elFire:'화 · 火', elEarth:'토 · 土', elMetal:'금 · 金', elWater:'수 · 水',
     iljinNote:'일진은 자정에 새로 바뀝니다.',
+    nourTitle:'나를 돕는 기운', nourColor:'색', nourNum:'숫자', nourDir:'방향',
+    nourNote:'※ 일주 기준의 가벼운 참고입니다. 사주 전체의 강약과 균형은 정밀 분석에서 확인할 수 있으며, 이사·사무실 방향과 이름의 기운 등은 분석 후 선택해 보실 수 있습니다.',
     gzCount:function(n){ return '예순 갑자 가운데 ' + korOrd(n) + '째'; },
     adviceMine:'한마디', adviceToday:'오늘의 한마디',
     copyMine:'내 결과 복사하기', copyToday:'오늘의 일진 복사하기', copied:'복사되었습니다',
@@ -462,6 +511,7 @@ var I18N = {
     fact1:'25년 외길 — 동양 자연철학·정통 사주명리학·주역을 한길로 공부해 온 전주 문진강원 · 미래사주의 학자가 직접 분석합니다.',
     fact2:'일주는 사주 여덟 글자 가운데 두 글자, 첫 번째 창문입니다. 해·달·날·시 전체와 인생의 흐름을 아우르는 정통 풀이는 이메일 분석서로 보내 드립니다.',
     fact3:'직접 분석·발송에 7~14일 (1~2주 이내)이 걸립니다. 값싼 자동 생성이 아닌, 손수 쓴 분석서입니다.',
+    homeAfter:'정밀 분석으로 사주 전체의 균형을 확인한 뒤, 이사·사무실 방향과 이름의 기운 등 필요한 항목을 선택해 보실 수 있습니다.',
     lkHome:'홈페이지', lkReserve:'예약 · 상담 신청', lkMail:'이메일 사주 분석서 문의',
     lkPt:'포르투갈어 페이지 (브라질) — 분석서 R$ 430부터',
     mailNote:'한글·영문 약 10만 원부터 · 포르투갈어 R$ 430부터 · 분석서는 손수 써서 이메일로 보내 드립니다.',
@@ -482,6 +532,8 @@ var I18N = {
     stem:'Stem', branch:'Branch',
     elWood:'Wood · 木', elFire:'Fire · 火', elEarth:'Earth · 土', elMetal:'Metal · 金', elWater:'Water · 水',
     iljinNote:'The day pillar turns at midnight.',
+    nourTitle:'Nourishing element', nourColor:'Colour', nourNum:'Numbers', nourDir:'Direction',
+    nourNote:'Note: A gentle reference based on your Day Pillar alone. Your full Four Pillars balance is revealed in an in-depth reading, after which you can choose guidance on directions (home/office), name energy, and more.',
     gzCount:function(n){ return 'No. ' + n + ' of the sixty'; },
     adviceMine:'A gentle note', adviceToday:'A gentle note for today',
     copyMine:'Copy my result', copyToday:'Copy today\u2019s reading', copied:'Copied',
@@ -497,6 +549,7 @@ var I18N = {
     fact1:'Twenty-five years on one road — the reading is made by the scholar of Munjin Gangwon · Futura Saju in Jeonju, devoted to Eastern natural philosophy, classical saju and the I Ching.',
     fact2:'The day pillar is two of the eight characters of saju — the first window. The full reading, across year, month, day, hour and the course of your life, is sent as a written reading by email.',
     fact3:'Writing and sending by hand takes 7–14 days (1–2 weeks). Not auto-generated output, but a reading written by hand.',
+    homeAfter:'After your full Four Pillars balance is revealed in an in-depth reading, you can choose focused guidance on home/office directions, name energy, and more.',
     lkHome:'Homepage', lkReserve:'Reservation & counselling', lkMail:'Saju reading by email',
     lkPt:'Portuguese page (Brazil) — readings from R$ 430',
     mailNote:'From ₩100,000 · Portuguese page R$ 430 · the reading is written by hand and sent by email.',
@@ -517,6 +570,8 @@ var I18N = {
     stem:'Tronco', branch:'Ramo',
     elWood:'Madeira · 木', elFire:'Fogo · 火', elEarth:'Terra · 土', elMetal:'Metal · 金', elWater:'Água · 水',
     iljinNote:'O ciclo do dia vira à meia-noite.',
+    nourTitle:'Elemento que nutre', nourColor:'Cor', nourNum:'Números', nourDir:'Direção',
+    nourNote:'Nota: Uma referência leve baseada apenas no seu Pilar do Dia. O equilíbrio completo do seu mapa é analisado em uma leitura aprofundada, e depois você pode escolher orientações sobre direções (casa/trabalho), energia do nome e mais.',
     gzCount:function(n){ return n + 'º dos sessenta'; },
     adviceMine:'Um conselho', adviceToday:'Um conselho para hoje',
     copyMine:'Copiar meu resultado', copyToday:'Copiar a leitura de hoje', copied:'Copiado',
@@ -532,6 +587,7 @@ var I18N = {
     fact1:'Vinte e cinco anos em um só caminho — a análise é feita pelo estudioso do Munjin Gangwon · Futura Saju, em Jeonju, dedicado à filosofia natural do Oriente, ao saju clássico e ao I Ching.',
     fact2:'O pilar do dia são dois dos oito caracteres do saju — a primeira janela. A leitura completa, com ano, mês, dia, hora e o curso da vida, chega por e-mail como documento escrito.',
     fact3:'A escrita e o envio à mão levam de 7 a 14 dias (1 a 2 semanas). Não é texto gerado automaticamente: é uma análise escrita à mão.',
+    homeAfter:'Após a análise completa do equilíbrio do seu mapa, você pode escolher orientações sobre direções (casa/trabalho), energia do nome e mais.',
     lkHome:'Site', lkReserve:'Reserva e consulta', lkMail:'Análise de saju por e-mail',
     lkPt:'Página em português — a partir de R$ 430',
     mailNote:'A partir de R$ 430 (₩100.000) · pagamento em reais por PayPal · a análise é escrita à mão e enviada por e-mail.',
@@ -623,6 +679,30 @@ function dayCardHtml(idx, kind, dateLine){
   h += '<h3 class="dc-name"><span class="hz">' + gz + '</span><span class="dc-name-sep" aria-hidden="true">·</span><span class="rd">' + esc(gzReading(idx)) + '</span></h3>';
   h += '<p class="dc-text">' + esc(txt) + '</p>';
   h += '<div class="dc-advice"><span class="dc-adv-label">' + esc(t(kind === 'mine' ? 'adviceMine' : 'adviceToday')) + '</span><p class="dc-adv-text">' + esc(adv) + '</p></div>';
+  if(kind === 'mine'){
+    var nr = NOUR[sEl], nn = NOUR_NAME[lang][nr.key] || NOUR_NAME.ko[nr.key];
+    var dn = (NOUR_DIR[lang] && NOUR_DIR[lang][nr.key]) || NOUR_DIR.ko[nr.key];
+    var rot = NOUR_ROT[nr.key];
+    var needle = (rot === null || rot === undefined)
+      ? '<circle cx="12" cy="12" r="2.8" fill="currentColor"/>'
+      : '<g transform="rotate(' + rot + ' 12 12)"><path d="M12 4.8 L14.7 13.4 L12 12.2 L9.3 13.4 Z" fill="currentColor"/></g>';
+    h += '<div class="dc-nour">'
+       + '<p class="dc-nour-title"><span>' + esc(t('nourTitle')) + '</span><span class="gz-el el-' + nr.key + '">' + esc(t('el' + cap(nr.key))) + '</span></p>'
+       + '<div class="dc-nour-grid">'
+       + '<div class="dc-nour-cell"><span class="dc-nour-k">' + esc(t('nourColor')) + '</span><span class="dc-nour-v">'
+       + '<span class="dc-nour-word"><i class="dc-sw" style="background:' + nr.sw[0] + '" aria-hidden="true"></i>' + esc(nn[0]) + '</span>'
+       + '<span class="dc-nour-word"><i class="dc-sw" style="background:' + nr.sw[1] + '" aria-hidden="true"></i>' + esc(nn[1]) + '</span>'
+       + '</span></div>'
+       + '<div class="dc-nour-cell"><span class="dc-nour-k">' + esc(t('nourNum')) + '</span><span class="dc-nour-v">'
+       + '<span class="dc-num">' + nr.nums[0] + '</span><span class="dc-num">' + nr.nums[1] + '</span>'
+       + '</span></div>'
+       + '<div class="dc-nour-cell"><span class="dc-nour-k">' + esc(t('nourDir')) + '</span><span class="dc-nour-v">'
+       + '<svg class="dc-compass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.2"/>' + needle + '</svg>'
+       + esc(dn) + '</span></div>'
+       + '</div>'
+       + '<p class="dc-nour-note">' + esc(t('nourNote')) + '</p>'
+       + '</div>';
+  }
   h += '<div class="dc-actions"><button type="button" class="btn btn-ghost btn-copy" data-copy="' + kind + '">' + esc(t(kind === 'mine' ? 'copyMine' : 'copyToday')) + '</button></div>';
   if(kind === 'mine'){
     var gl = guideLinks();
