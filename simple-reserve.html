@@ -207,6 +207,37 @@
   }
   .copy-btn:hover{background:#00566a;transform:translateY(-1px)}
   .pay .tx{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+  /* 입금 확인 안내 — 계좌번호 바로 아래 강조 박스 (2027-01-02) */
+  .dep-guide{
+    margin-top:14px;padding:13px 14px 14px;
+    background:#FFF6D6;border:2px solid #D99800;border-radius:3px;
+    box-shadow:0 14px 26px -22px rgba(150,100,0,.85);
+  }
+  .dep-guide .dg-h{
+    display:flex;align-items:center;gap:8px;
+    font-size:clamp(15.5px,2vw,17px);font-weight:800;line-height:1.4;letter-spacing:.01em;color:#6E4200;
+  }
+  .dep-guide .dg-h .mark{
+    flex:none;width:21px;height:21px;border-radius:50%;background:var(--seal);color:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1;
+  }
+  .dep-guide ol{margin-top:9px;display:grid;gap:7px;counter-reset:dg}
+  .dep-guide li{
+    position:relative;padding-left:24px;counter-increment:dg;
+    font-size:clamp(13.5px,1.75vw,14.5px);font-weight:600;line-height:1.62;color:#2B2210;
+  }
+  .dep-guide li::before{
+    content:counter(dg);position:absolute;left:0;top:2px;
+    width:17px;height:17px;border-radius:50%;background:var(--brand-deep);color:#fff;
+    display:grid;place-items:center;font-size:10.5px;font-weight:800;line-height:1;
+  }
+  .dep-guide li b{font-weight:800;color:#7A1E14}
+  .dep-guide li .nw{white-space:nowrap}
+  .dep-guide .dg-ex{color:#6B4A12;font-weight:500}
+  .dep-guide .dg-note{
+    margin-top:10px;padding-top:9px;border-top:1px dashed rgba(110,66,0,.3);
+    font-size:12px;line-height:1.62;color:#6B4A12;
+  }
   .qr{max-width:280px;margin:2px auto 0;padding:9px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -26px rgba(48,38,24,.8)}
   .qr img{width:100%;height:auto;display:block}
   .qr-cap{margin-top:10px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.65}
@@ -569,6 +600,15 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h9a3 3 0 0 1 3 3v11h-2V5a1 1 0 0 0-1-1H9V2Zm-3 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6Z"/></svg>
                 계좌번호 복사
               </button>
+              <!-- 입금 확인 안내 — 계좌번호 바로 아래 강조 박스 (2027-01-02) -->
+              <div class="dep-guide" role="note" aria-label="입금 확인 안내 (필수)">
+                <p class="dg-h"><span class="mark" aria-hidden="true">!</span>입금 확인 안내 (필수)</p>
+                <ol>
+                  <li><b>입금자명</b>은 <b>‘상담비’</b> 대신 <b>신청자 성함</b>으로 적어 주십시오.</li>
+                  <li>입금 후 바로 <b class="nw">010-3707-2331</b> 문자 또는 카카오톡 채널로 <b>“성함 · 입금 완료”</b> 한 줄을 보내 주십시오. <span class="dg-ex">(예: 홍길동 · 10만 원 입금 완료)</span></li>
+                </ol>
+                <p class="dg-note">입금 확인을 위해 꼭 부탁드립니다. 입금자명이 다르면 확인이 늦어질 수 있습니다.</p>
+              </div>
               <p class="tx">입금하실 때 <b>입금자명</b>을 신청자 성함과 같게 적어 주십시오. 다르시면 카카오톡 채널로 알려 주십시오.</p>
             </div>
 
