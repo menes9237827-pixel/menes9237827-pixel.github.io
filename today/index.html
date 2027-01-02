@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미래사주 · 오늘 — 문진강원 · 미래사주</title>
+<meta name="description" content="생년월일로 보는 내 일주(日柱)와 오늘의 일진(日辰), 그리고 25년 외길 문진강원 · 미래사주의 조용한 안내. 미래사주 · 오늘.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Serif:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hanji:#F7F2EA; --hanji-2:#EFE7D9; --paper:#FCF9F3;
+    --ink:#1F1D1A; --ink-2:#4A443B; --ink-3:#7A7266; --ink-4:#A79E8F;
+    --gold:#B08644; --gold-2:#D8C193; --brand:#009DBC; --brand-deep:#00687E;
+    --line:rgba(31,29,26,.14); --line-2:rgba(31,29,26,.08);
+    --wood:#238E46; --fire:#CC2929; --earth:#DEA218; --metal:#FFFFFF; --water:#14110F;
+    --serif:"Noto Serif KR","Noto Serif","Nanum Myeongjo",Batang,"Times New Roman",serif;
+    --sans:"Noto Sans KR","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 22px 44px -30px rgba(70,48,14,.35);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; color:var(--ink); font-family:var(--serif);
+    background:
+      radial-gradient(900px 480px at 50% -8%, rgba(255,253,247,.92), rgba(255,253,247,0) 70%),
+      radial-gradient(760px 520px at 104% 104%, rgba(176,134,68,.09), rgba(176,134,68,0) 70%),
+      radial-gradient(700px 480px at -6% 60%, rgba(0,157,188,.045), rgba(0,157,188,0) 70%),
+      var(--hanji);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:20;
+    background:linear-gradient(90deg,var(--gold) 0%,#E6D3A9 50%,var(--gold) 100%);opacity:.85}
+  button{font:inherit;color:inherit}
+  img{max-width:100%}
+  [hidden]{display:none !important}
+  .app{max-width:880px;margin:0 auto;padding:0 clamp(16px,4vw,28px) 48px}
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0 12px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .flag{width:36px;height:auto;display:block;border-radius:4px;box-shadow:0 3px 10px rgba(0,104,126,.22);flex:none}
+  .brand-t{display:flex;flex-direction:column;line-height:1.3;min-width:0;overflow:hidden}
+  .brand-sub{font-family:var(--sans);font-size:11.5px;letter-spacing:.15em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-name{font-size:clamp(17px,2.9vw,21px);font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mascot{position:relative;border-radius:50%;overflow:hidden;flex:none;display:block}
+  .mascot img{position:absolute;left:50%;top:50%;width:152%;height:auto;max-width:none;
+    transform:translate(-50%,-50%);display:block;animation:bob 7s ease-in-out infinite;will-change:transform}
+  @keyframes bob{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(0deg)}50%{transform:translate(-50%,-50%) translateY(-3px) rotate(-1.2deg)}}
+  .mascot-head{width:40px;height:40px;margin-left:2px}
+  .mascot-head img{width:150%}
+  .lang{display:inline-flex;background:rgba(31,29,26,.055);border-radius:999px;padding:3px;gap:2px;flex:none}
+  .lang-btn{border:0;background:transparent;font-family:var(--sans);font-size:13px;letter-spacing:.04em;color:var(--ink-3);
+    padding:7px 11px;border-radius:999px;cursor:pointer;min-height:34px;transition:background .2s,color .2s}
+  .lang-btn[aria-pressed="true"]{background:var(--paper);color:var(--brand-deep);font-weight:600;box-shadow:0 1px 5px rgba(31,29,26,.14)}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 clamp(18px,3.4vw,28px);border-bottom:1px solid var(--line-2)}
+  .tab{position:relative;border:0;background:transparent;cursor:pointer;padding:11px 2px 14px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--ink-3);font-family:var(--sans);border-radius:12px 12px 0 0;transition:color .2s}
+  .tab .t-han{font-family:var(--serif);font-size:12px;letter-spacing:.24em;margin-right:-.24em;color:var(--gold);opacity:.7}
+  .tab .t-lb{font-size:clamp(14px,2.4vw,15.5px);letter-spacing:.08em;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);font-weight:600}
+  .tab[aria-selected="true"] .t-han{opacity:1}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:16%;right:16%;bottom:-1px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(0,157,188,0),var(--brand) 30%,var(--brand) 70%,rgba(0,157,188,0))}
+
+  /* ---------- panels ---------- */
+  .panel{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .eyebrow{margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--gold);text-align:center}
+  .card{background:linear-gradient(180deg,rgba(253,251,246,.95) 0%,rgba(250,246,238,.92) 100%);
+    border:1px solid var(--line-2);border-radius:30px;box-shadow:var(--shadow);padding:clamp(20px,4.6vw,38px) clamp(16px,4.5vw,38px)}
+  .fine{margin:20px 0 0;font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-4);line-height:1.7;text-align:center}
+
+  /* ---------- 내 일주 : 입력 ---------- */
+  .mine-form{display:flex;flex-direction:column;gap:10px;text-align:left}
+  .form-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .form-mascot{width:42px;height:42px;margin:-8px -4px -8px 0}
+  .form-lb{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap}
+  .date-input{flex:1 1 190px;min-width:0;height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(255,255,255,.78);font-family:var(--sans);font-size:17px;letter-spacing:.04em;color:var(--ink);color-scheme:light}
+  .date-input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+  .form-row .btn{flex:0 0 auto}
+  .form-note{margin:2px 0 0;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+  .form-err{margin:0;font-family:var(--sans);font-size:13px;line-height:1.6;color:#A51F1F}
+  .mine-result{margin-top:clamp(14px,3vw,22px)}
+  .mine-result.pop{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  @media (max-width:420px){ .form-row .btn{flex:1 1 100%} }
+
+  /* ---------- 하루 카드 (내 일주 · 오늘의 일진) ---------- */
+  .day-card{position:relative;border-radius:30px;border:1px solid var(--dc-border);background:var(--dc-bg);
+    box-shadow:var(--shadow);padding:clamp(18px,4.2vw,32px) clamp(14px,4vw,34px) clamp(20px,4.4vw,28px);text-align:center}
+  .day-card.th-wood{--dc-bg:radial-gradient(120% 70% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 55%),linear-gradient(168deg,#F4F9EF 0%,#E8F2DF 52%,#FBF8EF 100%);--dc-border:rgba(35,142,70,.28)}
+  .day-card.th-fire{--dc-bg:radial-gradient(120% 70% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 55%),linear-gradient(168deg,#FFF6EF 0%,#FCE8DD 52%,#FBF5EC 100%);--dc-border:rgba(204,41,41,.26)}
+  .day-card.th-earth{--dc-bg:radial-gradient(120% 70% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 55%),linear-gradient(168deg,#FFF9EA 0%,#F9ECD0 52%,#FAF6EC 100%);--dc-border:rgba(222,162,24,.36)}
+  .day-card.th-metal{--dc-bg:radial-gradient(120% 70% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 55%),linear-gradient(168deg,#FDFCF9 0%,#EEECE5 52%,#F8F5EF 100%);--dc-border:rgba(31,29,26,.24)}
+  .day-card.th-water{--dc-bg:radial-gradient(120% 70% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 55%),linear-gradient(168deg,#F4F5F6 0%,#E3E7EA 52%,#F6F2EB 100%);--dc-border:rgba(20,17,15,.26)}
+  .dc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin-bottom:4px}
+  .dc-sig{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--ink-2);white-space:nowrap}
+  .dc-mascot{width:24px;height:24px}
+  .dc-sigdot{color:var(--gold)}
+  .dc-no{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink-3);text-align:right;line-height:1.5}
+  .dc-date{margin:2px 0 0;font-family:var(--sans);font-size:13px;letter-spacing:.1em;color:var(--ink-2);line-height:1.6}
+  .dc-coins{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,2vw,16px);margin:clamp(12px,2.8vw,18px) 0 0}
+  .dc-col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+  .dc-cap{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink-3);white-space:nowrap}
+  .dc-med{width:clamp(82px,22vw,100px);height:clamp(82px,22vw,100px);border-radius:50%;display:grid;place-items:center;flex:none}
+  .dc-med-stem{box-shadow:0 16px 26px -18px rgba(40,30,10,.55)}
+  .dc-med-stem svg{width:58%;height:58%;display:block}
+  .dc-med-stem.el-wood{background:linear-gradient(155deg,#31A85A,#1E7A3C);color:#fff}
+  .dc-med-stem.el-fire{background:linear-gradient(155deg,#DE3B3B,#B01F1F);color:#fff}
+  .dc-med-stem.el-earth{background:linear-gradient(155deg,#F1B62D,#CF9110);color:#fff}
+  .dc-med-stem.el-metal{background:linear-gradient(155deg,#FFFFFF,#EEEBE2);color:#1F1D1A;border:1.5px solid rgba(31,29,26,.6)}
+  .dc-med-stem.el-water{background:linear-gradient(155deg,#312C27,#0E0C0A);color:#fff}
+  .dc-med-branch{background:#FFFDF8;border:2px solid rgba(31,29,26,.2)}
+  .dc-med-branch.el-wood{color:#1E7A3C;border-color:rgba(35,142,70,.55)}
+  .dc-med-branch.el-fire{color:#B01F1F;border-color:rgba(204,41,41,.5)}
+  .dc-med-branch.el-earth{color:#B07A06;border-color:rgba(222,162,24,.65)}
+  .dc-med-branch.el-metal{color:#4A443B;border-color:rgba(31,29,26,.5)}
+  .dc-med-branch.el-water{color:#14110F;border-color:rgba(20,17,15,.58)}
+  .dc-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(36px,9.6vw,46px);line-height:1;display:block}
+  .dc-sep{font-family:var(--serif);font-size:22px;color:var(--gold);opacity:.8;padding-top:clamp(54px,14.5vw,66px);line-height:1}
+  .dc-meta{display:inline-flex;align-items:center;gap:7px}
+  .dc-hz{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1}
+  .gz-el{font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;padding:3px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .gz-el.el-wood{background:rgba(35,142,70,.11);color:#176B36}
+  .gz-el.el-fire{background:rgba(204,41,41,.10);color:#A51F1F}
+  .gz-el.el-earth{background:rgba(222,162,24,.17);color:#8A6004}
+  .gz-el.el-metal{background:#fff;color:#111;border-color:rgba(31,29,26,.35)}
+  .gz-el.el-water{background:var(--water);color:#fff}
+  .dc-name{margin:clamp(12px,2.8vw,18px) 0 0;padding:0;font-family:var(--serif);font-weight:600;line-height:1.15;
+    display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+  .dc-name .hz{font-size:clamp(36px,9.4vw,48px);letter-spacing:.12em;margin-right:-.12em}
+  .dc-name .dc-name-sep{color:var(--gold);font-size:clamp(20px,5vw,26px);font-weight:400}
+  .dc-name .rd{font-size:clamp(21px,5.4vw,29px);letter-spacing:.1em;color:var(--ink-2);font-weight:500}
+  .dc-text{margin:clamp(14px,3vw,20px) auto 0;max-width:27em;font-size:clamp(17.5px,3.2vw,20.5px);line-height:1.95;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .dc-advice{margin:clamp(14px,3vw,20px) auto 0;max-width:27em;padding:14px 16px 16px;border-radius:20px;
+    background:rgba(255,255,255,.58);border:1px solid rgba(31,29,26,.07)}
+  .dc-adv-label{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;margin-right:-.24em;color:var(--gold)}
+  .dc-adv-label::before,.dc-adv-label::after{content:"";display:inline-block;width:18px;height:1px;background:var(--gold-2);vertical-align:middle;margin:0 9px 2px}
+  .dc-adv-text{margin:8px 0 0;font-size:clamp(16.5px,3vw,19px);line-height:1.9;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .dc-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,3.2vw,22px)}
+  .btn-copy{padding:12px 24px;font-size:14.5px;min-height:46px;background:rgba(255,255,255,.6)}
+  .btn-copy.copied{border-color:var(--brand);color:var(--brand-deep);background:#fff}
+  .dc-status{min-height:1.4em;margin:10px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--ink-3);text-align:center}
+
+  /* ---------- 더 깊은 풀이 안내 (내 일주 카드 하단) ---------- */
+  .dc-guide{margin:clamp(20px,4vw,28px) auto 0;padding-top:clamp(16px,3vw,22px);border-top:1px solid var(--dc-border);max-width:32em}
+  .dc-guide-strong{margin:0;font-size:clamp(16px,3vw,18px);font-weight:600;letter-spacing:.01em;color:var(--ink);line-height:1.7;word-break:keep-all}
+  .dc-guide-strong::before{content:"問";display:inline-block;font-family:var(--serif);color:var(--gold);margin-right:7px;font-weight:400}
+  .dc-guide-text{margin:10px auto 0;font-family:var(--sans);font-size:13.5px;line-height:1.85;color:var(--ink-2);letter-spacing:.005em;word-break:keep-all;text-align:left}
+  .dc-guide-days{display:inline-block;margin:12px 0 0;padding:5px 14px;border-radius:999px;background:rgba(176,134,68,.12);
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;color:#7C5A22;line-height:1.6}
+  .dc-guide-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+  .btn-sm{font-size:14px;padding:11px 20px;min-height:46px;letter-spacing:.04em}
+  .dc-guide-meta{margin:12px 0 0;font-family:var(--sans);font-size:12px;line-height:1.8;color:var(--ink-3);letter-spacing:.01em}
+  .dc-guide-meta a{color:var(--brand-deep);text-decoration:none;border-bottom:1px solid rgba(0,104,126,.3)}
+
+  /* ---------- buttons ---------- */
+  .btn{appearance:none;border:0;cursor:pointer;font-family:var(--sans);font-size:16px;letter-spacing:.07em;padding:14px 30px;border-radius:999px;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s, color .2s;min-height:52px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-brand{background:var(--brand);color:#fff;box-shadow:0 14px 26px -14px rgba(0,157,188,.75)}
+  .btn-brand:hover{background:var(--brand-deep)}
+  .btn-ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .btn:focus-visible,.tab:focus-visible,.lang-btn:focus-visible,.links a:focus-visible,.dc-guide-meta a:focus-visible,.date-input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* ---------- home ---------- */
+  .home-wrap{max-width:640px;margin:0 auto;text-align:center}
+  .home-mark{width:58px;height:auto;border-radius:6px;margin:2px auto 14px;display:block;box-shadow:0 8px 20px -10px rgba(0,104,126,.45)}
+  .home-title{margin:0;font-size:clamp(24px,5.2vw,32px);letter-spacing:.06em;font-weight:600;line-height:1.35}
+  .home-lead{margin:16px auto 0;max-width:30em;font-size:clamp(17px,2.9vw,19px);line-height:1.95;color:var(--ink-2);word-break:keep-all}
+  .home-facts{list-style:none;margin:18px auto 0;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(31,29,26,.07);
+    display:grid;gap:7px;text-align:left;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-2);max-width:34em}
+  .home-facts li{position:relative;padding-left:16px}
+  .home-facts li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+  .links{list-style:none;padding:0;margin:clamp(18px,3.4vw,26px) 0 0;display:grid;gap:10px;text-align:left}
+  .links a{display:grid;grid-template-columns:1fr auto;row-gap:3px;align-items:center;padding:15px 18px;border:1px solid var(--line);
+    border-radius:18px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.5);transition:border-color .2s,background .2s,transform .15s}
+  .links a:hover{border-color:var(--brand);background:#fff;transform:translateY(-1px)}
+  .lk-t{font-size:16.5px;font-weight:600;letter-spacing:.02em;line-height:1.5}
+  .lk-u{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);letter-spacing:.02em;overflow-wrap:anywhere}
+  .lk-a{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--brand);font-family:var(--sans);font-size:16px;padding-left:10px}
+  .home-note{margin:14px auto 0;max-width:32em;font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--ink-3);letter-spacing:.01em}
+
+  /* ---------- footer ---------- */
+  .foot{margin-top:clamp(30px,6vw,52px);padding-top:20px;border-top:1px solid var(--line-2);text-align:center;
+    font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--ink-4);line-height:2}
+  .foot a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media (max-width:560px){
+    .mascot-head{display:none}
+    .brand-sub{letter-spacing:.1em}
+  }
+  @media (max-width:380px){
+    .flag{width:30px}
+    .brand{gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .lang-btn{padding:6px 8px;font-size:12px}
+    .dc-sep{display:none}
+    .dc-coins{gap:12px}
+    .dc-cap{letter-spacing:.04em}
+    .dc-guide-actions .btn{flex:1 1 100%}
+  }
+  @media (max-width:360px){
+    .app{padding-left:12px;padding-right:12px}
+    .brand{gap:7px}
+    .flag{width:27px}
+    .brand-name{font-size:14.5px}
+    .lang-btn{padding:5px 7px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <img class="flag" src="assets/flag.png" alt="문진강원">
+      <div class="brand-t">
+        <span class="brand-sub" data-i18n="brand">문진강원 · 미래사주</span>
+        <span class="brand-name" data-i18n="appName">미래사주 · 오늘</span>
+      </div>
+      <span class="mascot mascot-head" aria-hidden="true"><img src="turtle_red.png" alt=""></span>
+    </div>
+    <div class="lang" role="group" aria-label="언어" data-i18n-aria="langAria">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한글</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴" data-i18n-aria="tabsAria">
+    <button type="button" class="tab" role="tab" id="tab-mine" aria-controls="panel-mine" aria-selected="true" data-tab="mine" tabindex="0">
+      <span class="t-han" aria-hidden="true">日柱</span><span class="t-lb" data-i18n="tabMine">내 일주</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-iljin" aria-controls="panel-iljin" aria-selected="false" data-tab="iljin" tabindex="-1">
+      <span class="t-han" aria-hidden="true">日辰</span><span class="t-lb" data-i18n="tabIljin">일진</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" data-tab="home" tabindex="-1">
+      <span class="t-han" aria-hidden="true">講院</span><span class="t-lb" data-i18n="tabHome">본진</span>
+    </button>
+  </nav>
+
+  <main id="main">
+
+    <!-- 一. 내 일주 -->
+    <section class="panel" id="panel-mine" role="tabpanel" aria-labelledby="tab-mine" tabindex="0">
+      <p class="eyebrow" data-i18n="kickerMine">내 일주 · 日柱</p>
+      <div class="card mine-form">
+        <div class="form-head">
+          <label class="form-lb" for="birthDate" data-i18n="birthLabel">생년월일</label>
+          <span class="mascot form-mascot" aria-hidden="true"><img src="turtle_red.png" alt=""></span>
+        </div>
+        <div class="form-row">
+          <input type="date" id="birthDate" class="date-input" min="1900-01-01" max="2100-12-31" aria-describedby="birthNote">
+          <button type="button" class="btn btn-brand" id="seeBtn" data-i18n="seeBtn">내 일주 보기</button>
+        </div>
+        <p class="form-note" id="birthNote" data-i18n="birthNote">양력(그레고리력) 생년월일을 고르십시오. 태어난 시각은 넣지 않아도 됩니다.</p>
+        <p class="form-err" id="birthErr" role="alert" hidden></p>
+      </div>
+      <div id="mineResult" class="mine-result" hidden></div>
+      <p class="dc-status" id="copyStatusMine" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 二. 오늘의 일진 -->
+    <section class="panel" id="panel-iljin" role="tabpanel" aria-labelledby="tab-iljin" tabindex="0" hidden>
+      <p class="eyebrow" data-i18n="kickerIljin">오늘의 일진 · 日辰</p>
+      <div id="todayCard"></div>
+      <p class="fine" data-i18n="iljinNote">일진은 자정에 새로 바뀝니다.</p>
+      <p class="dc-status" id="copyStatusToday" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 三. 본진 -->
+    <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0" hidden>
+      <p class="eyebrow" data-i18n="kickerHome">본진 · 問津講院</p>
+      <div class="card home-wrap">
+        <img class="home-mark" src="assets/flag.png" alt="문진강원">
+        <h2 class="home-title" data-i18n="homeTitle">문진강원 · 미래사주</h2>
+        <p class="home-lead" data-i18n="homeLead"></p>
+        <ul class="home-facts">
+          <li data-i18n="fact1"></li>
+          <li data-i18n="fact2"></li>
+          <li data-i18n="fact3"></li>
+        </ul>
+        <ul class="links">
+          <li><a id="linkHome" href="https://menes9237827-pixel.github.io/" target="_blank" rel="noopener">
+            <span class="lk-t" data-i18n="lkHome">홈페이지</span><span class="lk-u" id="lkHomeUrl">menes9237827-pixel.github.io</span><span class="lk-a" aria-hidden="true">↗</span></a></li>
+          <li><a id="linkMail" href="mailto:menes9237827@gmail.com">
+            <span class="lk-t" data-i18n="lkMail">이메일 사주 분석서 문의</span><span class="lk-u">menes9237827@gmail.com</span><span class="lk-a" aria-hidden="true">✉</span></a></li>
+          <li><a id="linkReserve" href="https://menes9237827-pixel.github.io/reserve.html" target="_blank" rel="noopener">
+            <span class="lk-t" data-i18n="lkReserve">예약 · 상담 신청</span><span class="lk-u" id="lkReserveUrl">menes9237827-pixel.github.io/reserve.html</span><span class="lk-a" aria-hidden="true">↗</span></a></li>
+          <li><a id="linkPt" href="https://menes9237827-pixel.github.io/pt/" target="_blank" rel="noopener">
+            <span class="lk-t" data-i18n="lkPt">포르투갈어 페이지 (브라질) — 분석서 R$ 430부터</span><span class="lk-u">menes9237827-pixel.github.io/pt/</span><span class="lk-a" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="home-note" data-i18n="mailNote"></p>
+        <p class="home-note" data-i18n="homeNote"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>© 2027 問津講院 · 문진강원 · 미래사주</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   자료 — 60갑자 일주 한 줄 + 한마디 (DAYS 배열 하나로 교체 가능)
+   ============================================================ */
+var DAYS = [{"gz":"甲子","ko":"눈 내린 겨울 물가에 선 늘푸른 소나무입니다. 물가의 쥐도 그 아래에 들어가 몸을 녹입니다.","ko_a":"소나무가 눈을 맞으며 자리를 지내듯, 오늘은 서두르지 말고 묵묵히 제자리를 지켜 보세요. 그 꾸준함이 쌓이면 직장에서도 당신을 믿어 주는 사람이 생깁니다.","en":"A pine standing by a snowy winter river. Even a field mouse slips under it to warm itself.","en_a":"As the pine stands firm through the snow, hold your place quietly today without hurrying. Steady constancy, piled up, makes people at work come to trust you.","pt":"Um pinheiro à beira do rio congelado de inverno. Até o ratinho do campo se abriga sob ele para se aquecer.","pt_a":"Como o pinheiro firme sob a neve, guarde hoje o seu lugar sem pressa. A constância que se acumula faz as pessoas do trabalho confiarem em você."},
+{"gz":"乙丑","ko":"언 땅을 비집고 나온 새싹입니다. 겨울 밭의 소가 지켜보는 가운데, 혼자만 봄을 먼저 알고 있습니다.","ko_a":"소가 지켜보든 말든 새싹은 제 철을 알고 있습니다. 남의 눈치로 움츠러들지 말고, 아직 아무도 모르는 당신의 봄을 조용히 키워 보세요.","en":"A sprout pushing through frozen ground. While the winter ox looks on, it alone already knows spring.","en_a":"Whether the ox watches or not, the sprout knows its season. Do not shrink under others' eyes; quietly tend the spring that nobody else can see yet.","pt":"Um broto que fura a terra congelada. Enquanto o boi de inverno observa, só ele já sabe que a primavera vem.","pt_a":"Quer o boi observe ou não, o broto conhece a sua estação. Não se encolha sob o olhar dos outros; cultive em silêncio a primavera que ninguém vê ainda."},
+{"gz":"丙寅","ko":"봄 산 위로 오르는 아침 해입니다. 호랑이가 기지개를 켜듯, 온 산이 함께 기지개를 켭니다.","ko_a":"호랑이가 먼저 몸을 풀면 온 산이 따라 일어서듯, 오늘 미뤄 둔 일 하나를 먼저 시작해 보세요. 생각지 못한 새 기회도 함께 눈을 뜹니다.","en":"Morning sun climbing over a spring mountain. The whole mountain stretches awake, like a tiger stirring.","en_a":"As the tiger warms up and the whole mountain rises with it, start one postponed task first today — an unexpected new chance opens its eyes with it.","pt":"O sol da manhã subindo sobre a montanha de primavera. A montanha inteira acorda bocejando, como um tigre a se espreguiçar.","pt_a":"Como o tigre que se espreguiça e faz a montanha inteira levantar, comece hoje uma tarefa adiada — uma nova chance inesperada abre os olhos junto."},
+{"gz":"丁卯","ko":"봄 풀밭 사이에 놓인 작은 등불입니다. 풀향에 배인 불빛 위로 토끼 한 마리가 폴짝 지나갑니다.","ko_a":"작은 등불 하나가 토끼를 불러들이듯, 오늘은 꾸미지 않은 다정함이 사람을 부릅니다. 가벼운 약속이 있는 자리라면 기분 좋게 나가 보세요. 반가운 인연이 폴짝 뛰어들 수 있는 날입니다.","en":"A small lamp set among spring grass. A rabbit hops past the lamplight already scented with green.","en_a":"As one small lamp draws the rabbit, unadorned warmth draws people today. If a light plan awaits, go with an easy heart — a welcome encounter may hop right in.","pt":"Uma pequena lâmpada entre a relva de primavera. Um coelho passa saltando pela luz doce a capim.","pt_a":"Como uma pequena lâmpada atrai o coelho, hoje a doçura sem enfeite atrai gente. Se houver um encontro leve, vá de coração tranquilo — um bom encontro pode saltar para dentro do dia."},
+{"gz":"戊辰","ko":"구름을 이고 선 큰 산입니다. 용이 산허리에 몸을 감으며 봄비를 몰고 옵니다.","ko_a":"용이 산허리를 감도는 것처럼, 오늘은 혼자 다 짊어지지 말고 곁의 손을 빌려 보세요. 함께 몰고 온 봄비처럼 좋은 협업이 일의 목마름을 풉니다.","en":"A great mountain wearing clouds. A dragon coils round its waist and drives the spring rain in.","en_a":"As the dragon coils round the mountain, do not carry everything alone today; borrow a hand beside you. Like the rain they bring together, good teamwork quenches a thirsty task.","pt":"Uma grande montanha que carrega nuvens. Um dragão enrola-se em sua encosta e traz a chuva de primavera.","pt_a":"Como o dragão contorna a montanha, não carregue tudo sozinha hoje; peça a mão de quem está ao lado. Como a chuva que trazem juntos, a boa parceria mata a sede do trabalho."},
+{"gz":"己巳","ko":"초여름 풀숲의 뱀이 살금살금 지나가는 밭입니다. 따뜻한 흙 내음이 발끝까지 올라옵니다.","ko_a":"뱀이 풀숲을 소리 없이 지나가듯, 오늘은 말을 살짝 다스려 보세요. 따뜻한 흙 내음처럼 좋은 말이 남고, 서늘한 한마디는 삼키면 하루가 훨씬 평안합니다.","en":"A field warmed by early-summer sun. A snake slides quietly through the grass, and the smell of warm soil rises to your feet.","en_a":"As the snake slips silently through the grass, temper your tongue a little today. Let warm words linger like the smell of soil, and swallow the chilly one — the day lies far easier.","pt":"Um campo aquecido pelo sol do início do verão. Uma cobra desliza devagar pelo capim, e o cheiro de terra quente sobe aos pés.","pt_a":"Como a cobra desliza sem ruído pelo capim, modere um pouco a língua hoje. Deixe palavras cálidas ficarem como o cheiro da terra e engula a fria — o dia fica bem mais leve."},
+{"gz":"庚午","ko":"한낮의 뜨거운 해 아래 벼려지는 쇠입니다. 말발굽이 울리는 길 위에서도 흔들림이 없습니다.","ko_a":"쇠는 불에 달궈야 단단해지지만 식히는 시간도 필요합니다. 오늘은 뜨거운 마음으로 바로 결정하지 말고 하룻밤 묵혀 두세요. 식힌 뒤에도 남는 생각이 진짜입니다.","en":"Iron being tempered under the midday summer sun. Even on the road where hooves thunder, it does not flinch.","en_a":"Iron hardens in fire, yet it also needs time to cool. Today do not decide on a hot impulse; let it rest a night. The thought that survives the cooling is the true one.","pt":"Ferro sendo temperado sob o sol a pino do verão. Nem no caminho onde os cascos troam ele vacila.","pt_a":"O ferro endurece no fogo, mas também precisa esfriar. Hoje não decida no calor do impulso; deixe repousar uma noite. O pensamento que sobrevive ao resfriamento é o verdadeiro."},
+{"gz":"辛未","ko":"늦여름 마른 풀밭에 묻힌 옥입니다. 양들이 한가로이 지나가고, 옥은 햇빛이 닿은 곳에서만 반짝입니다.","ko_a":"햇빛이 닿을 때만 반짝이던 옥도 제 값을 잃지 않습니다. 오늘은 남과 비교해 빛이 안 난다고 낙담하지 말고, 당신을 알아보는 자리로 천천히 걸어가 보세요.","en":"A piece of jade half-buried in late-summer dry grass. Sheep wander past; it glints only where the sunlight finds it.","en_a":"Jade that glints only where the sun finds it still keeps its worth. Do not be downcast today for not outshining others; walk slowly toward the place that knows your value.","pt":"Um jade meio enterrado no capim seco do fim do verão. As ovelhas passam devagar; ele reluz só onde o sol o encontra.","pt_a":"O jade que reluz só onde o sol o encontra não perde o seu valor. Não se abata hoje por não brilhar mais que os outros; caminhe devagar até o lugar que reconhece o seu valor."},
+{"gz":"壬申","ko":"가을 바위를 감아 도는 맑은 강입니다. 바위 위 원숭이가 물에 손을 담갔다가 깜짝 놀라 웃습니다.","ko_a":"원숭이가 찬물에 손을 담갔다 웃듯, 오늘은 작은 호기심이 사람을 끄는 날입니다. 먼저 웃으며 말을 걸어 보세요. 가을 바람처럼 산뜻한 인연이 그 웃음에 답할 수 있습니다.","en":"A clear river curling around autumn rocks. A monkey on the rock dips a hand in the water and laughs at how cold it is.","en_a":"As the monkey laughs at the cold water, a bit of curiosity draws people today. Smile and speak first — a crisp autumn-breeze kind of encounter may answer that laugh.","pt":"Um rio claro que contorna rochas de outono. Um macaco sobre a pedra mergulha a mão na água e ri do frio.","pt_a":"Como o macaco ri da água fria, hoje a curiosidade atrai gente. Sorria e fale primeiro — um encontro leve como brisa de outono pode responder a esse sorriso."},
+{"gz":"癸酉","ko":"가을 저녁, 닭이 홰에 오르는 마당에 내리는 가랑비입니다. 깃털 끝에 맺힌 빗방울이 저녁을 밝힙니다.","ko_a":"깃털 끝 한 방울이 저녁을 밝히듯, 오늘의 작은 성과 하나를 제대로 봐 주세요. 퇴근길에 하루를 다그치지 말고, 잘 견딘 자신에게 조용히 점수를 주십시오.","en":"An autumn-evening drizzle over the yard where the hens go to roost. A drop on each feather lights the dusk.","en_a":"As one drop on a feather lights the dusk, give your small win today its due. On the way home do not drive yourself on; quietly give yourself credit for holding steady.","pt":"Uma garoa de fim de tarde de outono no quintal onde as galinhas vão ao poleiro. Uma gota em cada pena ilumina o crepúsculo.","pt_a":"Como uma gota na pena ilumina o crepúsculo, dê hoje o devido valor a uma pequena conquista. No caminho de casa não se cobre mais; reconheça em silêncio que você aguentou firme."},
+{"gz":"甲戌","ko":"가을 언덕에 버티고 선 늙은 나무입니다. 산책 나온 개가 그 밑에서 잠시 쉬어 갑니다.","ko_a":"개가 나무 그늘에서 쉬어 가듯, 오늘은 멈춰 쉬는 것도 산책의 일부입니다. 바쁜 일정 속에 10분만 그늘을 만들어 두세요. 쉰 사람이 더 멀리 갑니다.","en":"An old tree holding its ground on an autumn hill. A dog out for a walk stops beneath it to rest.","en_a":"As the dog rests in the tree's shade, resting is part of the walk today. Make yourself ten minutes of shade in a busy day; the one who rests goes farther.","pt":"Uma árvore velha que se firma na colina de outono. Um cão que passeia para debaixo dela para descansar.","pt_a":"Como o cão descansa à sombra da árvore, parar também faz parte do passeio hoje. Reserve dez minutos de sombra num dia cheio; quem descansa vai mais longe."},
+{"gz":"乙亥","ko":"겨울 첫 물가에 드리운 버들입니다. 지나가는 돼지의 등에 나뭇잎 하나가 살며시 내려앉습니다.","ko_a":"버들잎 하나가 지나가던 돼지 등에 내려앉듯, 오늘은 우연이 반가운 인연을 데려올 수 있습니다. 길에서, 매장에서, 대화방에서 마음이 스치는 사람에게 먼저 안부를 건네 보세요.","en":"A willow drooping by the first winter river. A leaf settles on a passing pig's back as it sniffs its way home.","en_a":"As a willow leaf settles on a passing pig's back, chance may bring a welcome face today. Wherever someone touches your heart — on the street, in a shop, in a chat — say a warm hello first.","pt":"Um salgueiro inclinado à beira do rio no começo do inverno. Uma folha pousa no lombo do porco que passa farejando.","pt_a":"Como uma folha de salgueiro pousa no lombo do porco que passa, hoje o acaso pode trazer um rosto bem-vindo. Onde alguém tocar seu coração — na rua, numa loja, numa mensagem — cumprimente primeiro."},
+{"gz":"丙子","ko":"한겨울 얼어붙은 물가에 내리쬐는 해입니다. 얼음 밑에서 쥐가 코를 내밀자 해가 빙긋 웃습니다.","ko_a":"얼음 밑에서 코를 내민 쥐처럼, 오늘은 조금만 용기 내어 고개를 내밀어 보세요. 마음이 얼어붙었던 사람에게 건넨 짧은 인사 하나가 서로의 겨울을 녹입니다.","en":"Winter sun shining down on a frozen river. A mouse pokes its nose out from under the ice, and the sun smiles back.","en_a":"Like the mouse poking its nose from under the ice, dare to look up a little today. One short hello to someone whose heart had frozen melts a winter on both sides.","pt":"Sol de inverno batendo no rio congelado. Um rato espia o focinho debaixo do gelo, e o sol sorri de volta.","pt_a":"Como o rato que espia o focinho debaixo do gelo, atreva-se hoje a erguer o olhar um pouco. Um cumprimento curto a quem tinha o coração gelado derrete o inverno dos dois lados."},
+{"gz":"丁丑","ko":"언 논두렁에 놓인 작은 등불입니다. 소가 콧김으로 그 불빛을 살며시 데워 줍니다.","ko_a":"소의 콧김이 작은 등불을 데우듯, 오늘은 곁의 작은 수고에 고맙다는 말 한마디를 건네 보세요. 그 한마디가 서로의 하루를 데웁니다.","en":"A small lamp set on a frozen field path. An ox warms its glow with a puff of breath in the cold air.","en_a":"As the ox's breath warms the little lamp, thank someone today for a small effort they make beside you. That one word warms both your days.","pt":"Uma pequena lâmpada no caminho de terra congelada. Um boi aquece seu brilho com uma baforada de ar frio.","pt_a":"Como o bafo do boi aquece a pequena lâmpada, agradeça hoje a alguém por um pequeno esforço ao seu lado. Essa palavra aquece o dia dos dois."},
+{"gz":"戊寅","ko":"이른 봄, 호랑이가 사는 큰 산입니다. 호랑이가 한 번 울면 눈이 녹아 계곡물이 됩니다.","ko_a":"호랑이의 한 번 울음이 눈을 녹이듯, 오늘은 망설이던 말 한마디를 담담히 꺼내 보세요. 미뤄 둔 제안이나 부탁이 의외로 쉽게 통합니다.","en":"A great mountain in early spring. When the tiger roars once, the snow melts into a valley stream.","en_a":"As one roar melts the snow, say plainly today the thing you have been hesitating over. A delayed proposal or request goes through more easily than you feared.","pt":"Uma grande montanha no começo da primavera. Quando o tigre ruge uma vez, a neve derrete e vira riacho.","pt_a":"Como um rugido derrete a neve, diga hoje com calma o que vinha hesitando. Uma proposta ou pedido adiado passa mais fácil do que você temia."},
+{"gz":"己卯","ko":"봄볕에 부드러워진 텃밭입니다. 토끼가 새싹을 한 입 베어 물고는 다시 심어 놓은 듯 도망칩니다.","ko_a":"토끼가 새싹 한 입 베고는 다시 심은 척 도망가듯, 오늘의 충동 지출은 그런 식으로 흔적을 남깁니다. 장바구니에 담아 두고 하루만 자고 나서 결정하세요.","en":"A garden plot softened by spring sun. A rabbit nibbles one sprout and darts off as if to plant it again.","en_a":"As the rabbit nibbles and darts off, an impulse purchase today leaves its trace the same way. Leave it in the cart, sleep on it one night, then decide.","pt":"Uma horta amaciada pelo sol de primavera. Um coelho mordisca um broto e foge como quem o plantou de novo.","pt_a":"Como o coelho mordisca e foge, a compra por impulso de hoje deixa rastro do mesmo jeito. Deixe no carrinho, durma uma noite sobre isso e decida depois."},
+{"gz":"庚辰","ko":"봄비로 불어난 개펄에 드러난 바위입니다. 용이 지나가며 비늘로 바위를 반짝 쓸고 갑니다.","ko_a":"봄비에 잠겼던 바위가 용의 비늘에 반짝이듯, 묻혀 있던 당신의 수고가 오늘 드러날 수 있습니다. 겸손하되 맡은 일의 결과는 떳떳하게 보여 주세요.","en":"A rock emerging from the spring-flooded flat. A dragon passes by and brushes it shining with its scales.","en_a":"As the rock under spring water shines when the dragon passes, work that was hidden may come to light today. Stay modest — but let the result you made be seen plainly.","pt":"Uma rocha que surge do brejo cheio da chuva de primavera. Um dragão passa e a roça faiscando com suas escamas.","pt_a":"Como a rocha sob a água da primavera brilha à passagem do dragão, o esforço escondido pode aparecer hoje. Seja modesta — mas deixe ver com clareza o resultado que você fez."},
+{"gz":"辛巳","ko":"초여름 풀숲에 반짝이는 작은 거울입니다. 뱀이 지나가다 제 얼굴을 보고 미소처럼 혀를 냅니다.","ko_a":"뱀이 거울에 비친 제 얼굴을 보고 미소 짓듯, 오늘은 거울 속 자신에게 다정하게 말해 주세요. 제 얼굴을 편하게 여기는 사람에게 사람들이 먼저 다가옵니다.","en":"A little mirror glinting in the early-summer grass. A snake glides past, sees its face, and flicks its tongue like a smile.","en_a":"As the snake sees its face and its tongue curls like a smile, speak kindly to the face in the mirror today. People come first to those at ease with their own face.","pt":"Um pequeno espelho reluzindo no capim do início do verão. Uma cobra passa, vê o próprio rosto e lança a língua como um sorriso.","pt_a":"Como a cobra vê o próprio rosto e a língua vira sorriso, fale com carinho ao rosto do espelho hoje. As pessoas se aproximam primeiro de quem está em paz com a própria imagem."},
+{"gz":"壬午","ko":"한여름 한낮, 비구름이 몰려온 강입니다. 물을 마시러 온 말의 갈기가 강바람에 휘날립니다.","ko_a":"비구름이 몰려온 강가로 말이 물을 마시러 오듯, 오늘은 마른 마음에 시원한 바람이 들어옵니다. 마음이 통하는 사람과의 약속이라면 주저 말고 한번 잡아 보세요.","en":"A river under rain clouds at high-summer noon. A horse comes down to drink, its mane flying in the river wind.","en_a":"As the horse comes to drink where rain clouds gather, a cool wind reaches a parched heart today. If a meeting with someone who understands you is on offer, take it without hesitation.","pt":"Um rio sob nuvens de chuva ao meio-dia do auge do verão. Um cavalo desce para beber, a crina ao vento do rio.","pt_a":"Como o cavalo desce para beber onde as nuvens se juntam, um vento fresco entra hoje num coração sedento. Se surgir um encontro com alguém que te entende, aceite sem hesitar."},
+{"gz":"癸未","ko":"늦여름 마른 풀밭에 내리는 부슬비입니다. 비를 맞은 양의 털에서 젖은 풀 냄새가 납니다.","ko_a":"마른 풀밭이 부슬비에 젖어 풀 내음을 되찾듯, 오늘은 지쳐 있던 마음에 조금씩 물을 주세요. 잘 쉬고 잘 먹는 일이 다음 계절을 준비하는 가장 바른 길입니다.","en":"A soft drizzle on late-summer dry grass. The wool of a grazing sheep smells of wet meadow.","en_a":"As dry grass finds its scent again in the drizzle, water a tired heart little by little today. Resting well and eating well is the truest way to prepare for the next season.","pt":"Uma garoa fina sobre o capim seco do fim do verão. A lã da ovelha que pasta cheira a campo molhado.","pt_a":"Como o capim seco reencontra o cheiro na garoa, regue hoje aos poucos um coração cansado. Descansar bem e comer bem é o jeito mais certo de preparar a próxima estação."},
+{"gz":"甲申","ko":"가을 바위 틈에 뿌리내린 나무입니다. 그 위에 매달린 원숭이가 가지를 흔들어 단풍을 떨어뜨립니다.","ko_a":"바위 틈 나무가 원숭이에 흔들려도 뿌리를 놓지 않듯, 오늘은 가벼운 말에 마음이 흔들려도 제자리를 지켜 보세요. 뿌리가 깊으면 단풍처럼 곱게 물듭니다.","en":"A tree rooted in a cleft of autumn rock. A monkey hanging from it shakes the branch and brings the red leaves down.","en_a":"As the tree in the rock holds its roots though the monkey shakes it, do not let a careless word knock you loose today. Keep your place, and the season will turn red and bright.","pt":"Uma árvore enraizada numa fresta de rocha de outono. Um macaco pendurado sacode o galho e faz cair as folhas vermelhas.","pt_a":"Como a árvore na fenda da rocha não solta as raízes quando o macaco sacode o galho, não deixe hoje uma palavra descuidada te deslocar. Guarde seu lugar, e a estação ficará vermelha e luminosa."},
+{"gz":"乙酉","ko":"서리 맞은 가을 풀밭입니다. 풀씨를 쪼는 닭의 발톱 아래로 하얀 서리가 사각사각 밟힙니다.","ko_a":"서리 밟는 소리를 들으며 닭이 낟알을 쪼듯, 오늘은 시린 아침도 한 알 한 알 성실하게 시작해 보세요. 작은 일을 꾸준히 해 낸 사람에게 곧 더 큰 몫이 맡겨집니다.","en":"Frost-touched autumn grass. Beneath a hen pecking at seeds, the white frost crunches underfoot.","en_a":"As the hen keeps pecking seed in the frost, start this chilly morning one grain at a time. To the one who steadily finishes small things, a larger share is soon entrusted.","pt":"Capim de outono tocado pela geada. Sob os pés da galinha que cisca sementes, a geada branca estala.","pt_a":"Como a galinha continua ciscando sementes na geada, comece esta manhã fria um grão de cada vez. A quem termina com constância as coisas pequenas, logo se confia uma parte maior."},
+{"gz":"丙戌","ko":"해 질 녘 언덕에 지는 해입니다. 언덕 위 개가 꼬리를 흔들며 노을을 등에 지고 집으로 갑니다.","ko_a":"노을을 등에 지고 개가 집으로 가듯, 오늘은 하루의 끝을 따뜻하게 마무리해 보세요. 퇴근길에 고마웠던 사람에게 짧은 안부를 남기면 저녁이 한결 환해집니다.","en":"The setting sun on an evening hill. A dog trots home wagging its tail, the sunset riding on its back.","en_a":"As the dog trots home with the sunset on its back, close the day warmly today. On the way home, send a short hello to someone you were glad of — the evening will glow.","pt":"O sol se pondo na colina do fim da tarde. Um cão volta para casa abanando o rabo, com o poente às costas.","pt_a":"Como o cão volta para casa com o poente às costas, encerre o dia com calor hoje. No caminho de casa, mande uma lembrança curta a quem te fez bem — a noite fica mais luminosa."},
+{"gz":"丁亥","ko":"겨울 첫 저녁, 농가 마당의 등불입니다. 따뜻한 불빛 아래 돼지들이 나란히 드러누워 잠이 듭니다.","ko_a":"불빛 아래 나란히 누운 돼지들처럼, 오늘은 잠자리에 일찍 들어가 보세요. 겨울 첫밤의 푹 잔 잠이 내일의 기운을 바꿉니다.","en":"A farmyard lamp on the first evening of winter. Under its warm light the pigs lie down side by side and fall asleep.","en_a":"Like the pigs lying side by side in the lamplight, go to bed early tonight. Deep sleep on the first night of winter changes tomorrow's energy.","pt":"A lâmpada do quintal na primeira noite de inverno. Sob sua luz quente, os porcos se deitam lado a lado e adormecem.","pt_a":"Como os porcos deitados lado a lado à luz da lâmpada, vá dormir cedo hoje. Um sono profundo na primeira noite do inverno muda a energia de amanhã."},
+{"gz":"戊子","ko":"한겨울, 둑으로 막아 둔 강입니다. 둑 아래 쥐가 겨울 양식을 쌓아 두고 어깨가 으쓱합니다.","ko_a":"둑 아래 쥐가 양식을 쌓아 두듯, 오늘은 통장 속 겨울 양식을 한 번 들여다보세요. 크지 않은 지출도 이번 주는 하나쯤 접어 두면 마음이 단단해집니다.","en":"A winter river held back by an embankment. Beneath it a mouse hoards its winter stores, bold as brass.","en_a":"As the mouse under the embankment stores up its winter food, look once at your own winter stores today. Fold away one small expense this week, and your heart steadies.","pt":"Um rio de inverno contido por um dique. Debaixo dele, um rato estoca o alimento do inverno, todo confiante.","pt_a":"Como o rato sob o dique estoca o alimento do inverno, olhe hoje uma vez para as suas reservas. Adie uma despesa pequena esta semana, e o coração se firma."},
+{"gz":"己丑","ko":"겨울 논의 얼음 밑에서 숨 쉬는 흙입니다. 한가한 소가 볏짚을 씹는 소리를 들으며 봄을 기다립니다.","ko_a":"얼음 밑 흙이 봄을 기다리듯, 지금의 조용함은 비어 있는 게 아니라 당신 안의 것이 쉬고 있는 시간입니다. 오늘은 몸을 편히 두세요. 봄은 그 자리로 반드시 옵니다.","en":"Soil breathing under the ice of a winter field. It waits for spring, listening to an idle ox chew straw.","en_a":"As the soil waits for spring beneath the ice, the quiet now is not emptiness — what is in you is resting too. Let your body be easy today. Spring comes to that very spot.","pt":"Terra que respira sob o gelo de um campo de inverno. Espera a primavera ouvindo um boi ocioso mastigar palha.","pt_a":"Como a terra sob o gelo espera a primavera, o silêncio de agora não é vazio — o que há em você também descansa. Deixe o corpo leve hoje. A primavera vem a esse mesmo lugar."},
+{"gz":"庚寅","ko":"이른 봄 산에 반짝이는 도끼날입니다. 호랑이가 그 앞을 지나가며 슬쩍 눈을 맞춥니다.","ko_a":"호랑이가 도끼날을 곁눈질하듯, 오늘은 날카로운 말을 만나도 맞불을 놓지 마세요. 칼은 덮어 두고 한숨 쉬며 지나가게 하면 다툼이 비껴갑니다.","en":"An axe blade glinting on an early-spring mountain. A tiger pads past and gives it a sideways glance.","en_a":"As the tiger gives the axe a sideways glance, meet a sharp remark today without striking back. Sheathe the blade, let it pass, and the quarrel misses you.","pt":"Um gume de machado brilhando na montanha do início da primavera. Um tigre passa e lança-lhe um olhar de lado.","pt_a":"Como o tigre olha o gume de lado, hoje não responda a uma frase cortante com outra. Embainhe a lâmina, deixe passar, e a briga desvia de você."},
+{"gz":"辛卯","ko":"봄 풀밭에 내린 앙상한 서리입니다. 토끼가 귀를 쫑긋 세우자, 서리가 제가 잘못 온 줄 알고 얼른 녹습니다.","ko_a":"서리가 봄볕에 소리 없이 녹듯, 지난 이별의 아픔도 억지로 잊으려 애쓰지 않으면 어느새 가벼워집니다. 오늘은 한 번쯤 그리워해도 괜찮아요. 그 자리로 새 인연이 들어올 문이 열립니다.","en":"A frost that fell on a spring meadow. When a rabbit pricks up its ears, the frost realizes it came to the wrong season and melts away.","en_a":"As frost melts quietly in spring sun, the ache of a past farewell grows light when you stop forcing yourself to forget. It is fine to miss someone today. Right there, a door opens for someone new.","pt":"Uma geada que caiu no prado de primavera. Quando um coelho ergue as orelhas, a geada percebe que veio na estação errada e derrete.","pt_a":"Como a geada derrete em silêncio no sol de primavera, a dor de uma despedida passada fica leve quando você para de forçar o esquecimento. Tudo bem sentir saudade hoje. Ali mesmo, abre-se a porta para alguém novo."},
+{"gz":"壬辰","ko":"봄비로 가득 찬 큰 못입니다. 그 속에서 용이 꼬리를 한 번 치자 물결이 마을까지 갑니다.","ko_a":"용의 꼬리 한 번에 물결이 마을까지 가듯, 오늘 당신의 작은 행동이 곳곳에 닿습니다. 회의나 대화에서 생각을 하나만 분명히 말해 보세요. 큰 물결은 거기서 시작됩니다.","en":"A great pond filled by spring rain. A dragon flicks its tail once, and the ripple reaches the village.","en_a":"As one flick of the dragon's tail reaches the village, your small act carries far today. Say just one idea clearly in a meeting or a chat — the big ripple starts there.","pt":"Um grande lago cheio pela chuva de primavera. Um dragão bate a cauda uma vez, e a onda chega até a vila.","pt_a":"Como uma batida de cauda do dragão chega à vila, hoje o seu pequeno gesto alcança longe. Diga uma só ideia com clareza numa reunião ou conversa — a grande onda começa ali."},
+{"gz":"癸巳","ko":"초여름 아침, 풀숲에 내려앉은 안개입니다. 안개 속을 뱀이 지나가며 제 몸의 굽이로 길을 그립니다.","ko_a":"안개 속을 지나는 뱀이 제 길을 그리듯, 오늘은 아직 흐릿한 인연이 서서히 모습을 드러냅니다. 서두르지 말고 몇 번 더 마주쳐 보세요. 안개가 걷힐 때 보이는 얼굴이 참 얼굴입니다.","en":"Morning mist resting on the grass in early summer. A snake slips through it, drawing its own winding path.","en_a":"As the snake draws its own path through the mist, an encounter still hazy today slowly shows its shape. Do not rush; meet a few more times. The face seen when the mist lifts is the true one.","pt":"Névoa da manhã pousada no capim do início do verão. Uma cobra passa por ela, desenhando com o corpo o próprio caminho.","pt_a":"Como a cobra desenha o próprio caminho na névoa, um encontro ainda turvo hoje mostra devagar a sua forma. Não se apresse; encontre mais algumas vezes. O rosto que se vê quando a névoa se dissipa é o verdadeiro."},
+{"gz":"甲午","ko":"한여름, 말이 달리는 길가의 큰 나무입니다. 그늘에 들어온 말의 숨이 나무 그림자까지 흔듭니다.","ko_a":"말이 쉬어 갈 그늘을 내어 주는 나무처럼, 오늘은 누군가의 쉼이 되어 주세요. 바쁜 친구에게 건넨 커피 한 잔, 동료에게 내어준 자리 하나가 당신의 사람을 만듭니다.","en":"A great tree beside a road where horses run in high summer. A horse stops in its shade, and even the shadow quivers with its breath.","en_a":"As the tree gives shade to a horse on the run, be someone's place of rest today. One coffee handed to a busy friend, one seat given to a colleague, makes the people in your life.","pt":"Uma grande árvore à beira da estrada por onde correm cavalos no auge do verão. Um cavalo para em sua sombra, e até a sombra treme com seu bufar.","pt_a":"Como a árvore dá sombra ao cavalo que corre, seja hoje o descanso de alguém. Um café entregue a uma amiga ocupada, um lugar cedido a um colega, forma as pessoas da sua vida."},
+{"gz":"乙未","ko":"늦여름, 양들이 오가는 언덕의 들꽃입니다. 밟히고도 다음 날 아침 또 고개를 듭니다.","ko_a":"밟혀도 다음 아침 고개를 드는 들꽃처럼, 오늘의 서운함에 너무 오래 앉아 있지 마세요. 하루만 지나면 다시 고개를 들 수 있는 사람이 바로 당신입니다.","en":"A wildflower on a late-summer hill where sheep wander. Trodden down, it lifts its head again the next morning.","en_a":"As the wildflower lifts its head the morning after being trodden, do not sit too long with today's hurt. You are the sort who can raise their head again after one night.","pt":"Uma flor silvestre na colina do fim do verão, por onde as ovelhas passam. Pisoteada, ergue a cabeça de novo na manhã seguinte.","pt_a":"Como a flor do campo ergue a cabeça na manhã seguinte a ser pisada, não fique muito tempo com a mágoa de hoje. Você é do tipo que ergue a cabeça de novo depois de uma noite."},
+{"gz":"丙申","ko":"가을 바위에 내리쬐는 맑은 볕입니다. 바위 위 원숭이가 볕에 데운 등으로 하루를 즐깁니다.","ko_a":"원숭이가 볕 데운 등으로 하루를 즐기듯, 오늘은 잘한 일에 스스로 작은 상을 주세요. 퇴근길에 좋아하는 차 한 잔, 창가의 볕 한 조각이면 충분합니다.","en":"Clear autumn sunlight on a rock. A monkey on top basks its sun-warmed back and enjoys the day.","en_a":"As the monkey enjoys the day with its sun-warmed back, give yourself a small reward for what you did well. A favorite cup of tea on the way home, a patch of sun at the window is enough.","pt":"Sol claro de outono batendo na rocha. Um macaco no alto aquece as costas ao sol e curte o dia.","pt_a":"Como o macaco curte o dia com as costas aquecidas ao sol, dê a si mesma uma pequena recompensa pelo que fez bem. Um chá favorito no caminho de casa, um pedaço de sol na janela já basta."},
+{"gz":"丁酉","ko":"가을 저녁, 닭이 잠든 뒤에 켜는 촛불입니다. 창가에 앉은 닭의 그림자가 벽에서 함께 잠듭니다.","ko_a":"촛불이 닭 그림자와 함께 잠들듯, 오늘 밤은 생각을 오래 붙들지 말고 불을 낮춰 보세요. 누워서 떠오르는 걱정은 종이에 한 줄 적어 내려놓고 잠자리에 드세요.","en":"A candle lit on an autumn evening after the hens have gone to roost. The shadow of a hen on the windowsill falls asleep with you.","en_a":"As the candle sleeps with the hen's shadow, lower the flame of your thoughts tonight. Write the worry that rises in bed on one line of paper, set it down, and sleep.","pt":"Uma vela acesa numa tarde de outono, depois que as galinhas foram dormir. A sombra da galinha na janela adormece junto.","pt_a":"Como a vela adormece com a sombra da galinha, baixe hoje a chama dos pensamentos. Escreva numa linha de papel a preocupação que surge na cama, solte-a e durma."},
+{"gz":"戊戌","ko":"낙엽 진 가을 산입니다. 개 한 마리가 산길을 앞서 달리며 낙엽을 팡팡 차 올립니다.","ko_a":"낙엽을 팡팡 차며 달리는 개처럼, 오늘은 무거운 생각을 한 번 걷어차 보세요. 점심 뒤 10분만 걸어도 마음이 가벼워지는 답이 길 위에 있습니다.","en":"An autumn mountain carpeted with fallen leaves. A dog runs ahead up the path, kicking the leaves into the air.","en_a":"As the dog kicks the leaves up the path, kick one heavy thought out of your way today. On even a ten-minute walk after lunch, a lighter answer comes.","pt":"Uma montanha de outono coberta de folhas caídas. Um cão corre à frente pelo caminho, levantando as folhas aos chutes.","pt_a":"Como o cão chuta as folhas pelo caminho, chute hoje um pensamento pesado para longe. Mesmo numa caminhada de dez minutos depois do almoço, surge uma resposta mais leve."},
+{"gz":"己亥","ko":"겨울 강가의 기름진 땅입니다. 그 위를 지나던 돼지가 그만 진흙 목욕을 시작합니다.","ko_a":"진흙 목욕을 시작한 돼지처럼, 오늘은 일하다 말고 잠깐 즐거움에 푹 빠져 보세요. 잘 노는 시간이 내일의 일 머리를 맑게 합니다.","en":"Rich soil beside a winter river. A pig passing by cannot resist and starts a mud bath right there.","en_a":"As the pig gives itself fully to its mud bath, let yourself sink into one small pleasure today. Time well enjoyed clears the head for tomorrow's work.","pt":"Terra fértil à beira do rio de inverno. Um porco que passava não resiste e começa ali mesmo um banho de lama.","pt_a":"Como o porco se entrega ao banho de lama, mergulhe hoje num pequeno prazer. O tempo bem curtido clareia a cabeça para o trabalho de amanhã."},
+{"gz":"庚子","ko":"얼음처럼 차가운 겨울 강의 칼날입니다. 쥐가 눈앞을 쏜살같이 지나가도 칼은 미동도 않습니다.","ko_a":"쥐가 눈앞을 지나가도 칼이 미동 않는 것처럼, 오늘은 오가는 말에 흔들리지 말고 기준을 지켜 보세요. 결정을 재촉하는 말일수록 하룻밤 묵혀 두고 판단하세요.","en":"A blade cold as ice on a winter river. Even when a mouse darts right in front of it, the blade does not stir.","en_a":"As the blade does not stir though a mouse darts past, hold your own standard today and do not swing with every remark. The more someone urges a quick decision, the more you should sleep on it.","pt":"Uma lâmina fria como gelo sobre o rio de inverno. Mesmo quando um rato dispara bem à sua frente, a lâmina não se move.","pt_a":"Como a lâmina não se move mesmo quando o rato dispara à frente, mantenha hoje o seu critério e não oscile com cada comentário. Quanto mais alguém apressar uma decisão, mais vale dormir sobre ela."},
+{"gz":"辛丑","ko":"겨우내 눈 밑에 묻혀 있던 보석입니다. 눈이 녹고 나온 소가 그 위를 밟았다가 깜짝 놀라 비켜섭니다.","ko_a":"눈이 녹으며 묻혀 있던 보석이 드러나듯, 오늘은 그동안 참아 온 것이 빛을 보기 시작합니다. 소가 비켜서듯 주변도 당신의 자리를 알아볼 테니 겸손히 보여 주세요.","en":"A jewel buried all winter under the snow. An ox steps on it as the snow melts, then starts and steps politely aside.","en_a":"As the snow melts and the buried jewel appears, what you have long held in begins to show today. As the ox steps aside, others will make room; let it be seen with humility.","pt":"Uma joia enterrada sob a neve todo o inverno. Um boi pisa nela quando a neve derrete, leva um susto e sai de lado.","pt_a":"Como a neve derrete e a joia enterrada aparece, hoje começa a brilhar o que você guardou por tanto tempo. Como o boi que sai de lado, os outros abrirão espaço; mostre com humildade."},
+{"gz":"壬寅","ko":"봄을 부르는 큰 강입니다. 물을 마시러 온 호랑이가 강에 제 얼굴을 비추고 만족스레 웃습니다.","ko_a":"강에 제 얼굴을 비추고 흐뭇해하는 호랑이처럼, 오늘은 거울 앞에서 제 얼굴을 한 번 칭찬해 주세요. 그런 기분 좋은 얼굴이 반가운 인연을 부릅니다.","en":"A great river calling spring. A tiger comes down to drink, sees its face in the water, and looks rather pleased.","en_a":"As the tiger looks pleased with its own reflection, praise your face in the mirror once today. A face in that easy mood invites a welcome encounter.","pt":"Um grande rio que chama a primavera. Um tigre desce para beber, vê o próprio rosto na água e parece satisfeito.","pt_a":"Como o tigre se agrada do próprio reflexo, elogie uma vez seu rosto diante do espelho hoje. Um rosto nesse bom humor convida um encontro bem-vindo."},
+{"gz":"癸卯","ko":"봄비에 젖은 새풀입니다. 토끼가 봄비를 피해 그 아래 웅크리자, 풀이 토끼를 위해 우산이 됩니다.","ko_a":"토끼가 웅크린 풀이 우산이 되듯, 오늘은 아직 비에 젖어 있는 곁의 마음을 먼저 살펴 주세요. 지난 이별로 마음이 젖은 사람에게 작은 우산 하나를 내밀면, 서로의 봄이 조금 일찍 옵니다.","en":"New grass wet with spring rain. A rabbit crouches beneath it to stay dry, and the grass becomes its umbrella.","en_a":"As the grass becomes an umbrella for the crouching rabbit, look first today at a heart beside you that is still wet from rain. Hold a small umbrella over someone still wet from an old farewell, and spring comes a little earlier to you both.","pt":"Relva nova molhada pela chuva de primavera. Um coelho se agacha embaixo para se abrigar, e o capim vira seu guarda-chuva.","pt_a":"Como o capim vira guarda-chuva para o coelho agachado, olhe hoje primeiro para um coração ao seu lado ainda molhado de chuva. Abra um pequeno guarda-chuva para quem ficou molhado por uma despedida, e a primavera chega mais cedo para os dois."},
+{"gz":"甲辰","ko":"봄비 오는 날, 용이 물을 나르는 숲입니다. 큰 나무들이 용의 비늘처럼 빗방울을 받아 반짝입니다.","ko_a":"비를 받아 비늘처럼 반짝이는 숲처럼, 오늘은 주어진 일을 받아 안으며 실력을 쌓아 보세요. 빗방울처럼 작은 경험이 하나씩 쌓여 반짝이는 이력이 됩니다.","en":"A forest on a rainy spring day, when the dragon carries water. The great trees catch the drops and shine like its scales.","en_a":"As the forest catches the rain and shines like scales, take in the work given today and build your craft. Droplet by droplet, small experience gathers into a record that shines.","pt":"Uma floresta num dia de chuva de primavera, quando o dragão carrega a água. As árvores grandes recebem as gotas e brilham como escamas.","pt_a":"Como a floresta recebe a chuva e brilha como escamas, acolha hoje o trabalho que lhe é dado e construa seu ofício. Gota a gota, a pequena experiência se junta num histórico que brilha."},
+{"gz":"乙巳","ko":"초여름 담장에 오른 덩굴입니다. 그 곁을 지나던 뱀이 덩굴과 누가 더 잘 굽는지 견줍니다.","ko_a":"덩굴과 뱀이 누가 더 잘 굽는지 견주듯, 오늘은 유난히 남이 눈에 들어옵니다. 비교하며 애쓰지 말고, 당신 스스로에게 '이 정도면 잘하고 있어'라고 말해 주세요.","en":"A vine climbing a wall in early summer. A snake slides by and quietly checks which of the two bends better.","en_a":"As the vine and the snake out-bend each other, you will notice others more than usual today. Stop measuring against them; tell yourself, 'this is already going well.'","pt":"Uma trepadeira que sobe o muro no início do verão. Uma cobra passa ao lado e compara em silêncio qual das duas curva melhor.","pt_a":"Como a trepadeira e a cobra disputam quem curva melhor, hoje você repara mais nos outros do que de costume. Pare de medir; diga a si mesma: 'assim já está indo bem.'"},
+{"gz":"丙午","ko":"한여름 한낮의 해 아래 달리는 말입니다. 말의 갈기와 땀방울이 해빛에 금빛으로 번쩍입니다.","ko_a":"한낮의 해 아래 달리는 말처럼, 오늘은 당신의 열정이 눈에 띄게 빛나는 날입니다. 마음에 드는 사람이 있다면 너무 차갑게 굴지 말고 솔직한 마음을 한 번쯤 보여 주세요.","en":"A horse running under the noon sun of high summer. Its mane and sweat flash gold in the light.","en_a":"As the horse flashes gold in the noon sun, your passion is what people notice today. If someone has caught your heart, do not play it too cool; let your honest warmth show once.","pt":"Um cavalo correndo sob o sol a pino do auge do verão. A crina e o suor reluzem dourados na luz.","pt_a":"Como o cavalo reluz ao sol a pino, hoje a sua paixão é o que chama atenção. Se alguém tomou seu coração, não se faça de fria; mostre uma vez o seu calor sincero."},
+{"gz":"丁未","ko":"늦여름 저녁, 밭둑에 남은 모닥불입니다. 양들이 둘러앉아 불빛에 눈을 깜빡이며 잠이 옵니다.","ko_a":"양들이 모닥불 곁에 모여들듯, 오늘은 당신의 온기가 필요한 사람이 있습니다. 퇴근 후 가족이나 오랜 친구에게 오늘 있었던 일 한 가지를 나누어 보세요.","en":"A small fire left on the field bank on a late-summer evening. The sheep gather round, blinking at the flames, and grow sleepy.","en_a":"As the sheep gather round the small fire, someone today needs your warmth. After work, share one small thing from your day with family or an old friend.","pt":"Uma fogueira deixada no barranco do campo numa tarde do fim do verão. As ovelhas se reúnem em volta, piscam para o fogo e vão ficando com sono.","pt_a":"Como as ovelhas se reúnem junto à fogueira, hoje alguém precisa do seu calor. Depois do trabalho, conte uma coisa pequena do seu dia à família ou a um velho amigo."},
+{"gz":"戊申","ko":"가을 산, 바위 속에 숨은 광맥입니다. 산에 사는 원숭이가 반짝이는 돌멩이를 주워 놀고 갑니다.","ko_a":"원숭이가 반짝이는 돌멩이를 줍듯, 오늘은 그냥 지나치던 곳에서 재능의 반짝임을 발견할 수 있습니다. 눈에 띄는 일감 하나를 붙들어 시작해 보세요.","en":"An autumn mountain with a seam of ore hidden in the rock. A monkey picks up a glittering pebble, plays with it, and moves on.","en_a":"As the monkey picks up a glittering pebble, you may find a glint of talent today in a place you usually pass by. Take hold of one task that catches your eye and begin.","pt":"Uma montanha de outono com um veio de minério escondido na rocha. Um macaco pega uma pedrinha brilhante, brinca e segue.","pt_a":"Como o macaco pega uma pedrinha brilhante, hoje você pode descobrir um brilho de talento num lugar por onde sempre passa. Segure uma tarefa que chama seu olho e comece."},
+{"gz":"己酉","ko":"가을걷이 끝난 들판입니다. 흩어진 낟알을 쪼는 닭들이 들판 전체를 반짝이는 식탁으로 만듭니다.","ko_a":"흩어진 낟알을 줍는 닭들처럼, 오늘은 작아 보이는 것에서 풍요를 찾아보세요. 남은 재료로 만든 반찬 하나, 받은 다정한 말 한마디만 세어도 하루가 넉넉해집니다.","en":"A field after the autumn harvest. Hens peck at the scattered grains and turn the whole field into a glittering table.","en_a":"As the hens gather scattered grains, find plenty today in small things. One dish made with what is left in the fridge, one kind word received — counting these makes the day full.","pt":"Um campo depois da colheita de outono. As galinhas ciscam os grãos caídos e transformam o campo inteiro numa mesa brilhante.","pt_a":"Como as galinhas recolhem os grãos caídos, encontre hoje abundância nas coisas pequenas. Um prato feito com o que restou na geladeira, uma palavra carinhosa recebida — contá-las já enche o dia."},
+{"gz":"庚戌","ko":"가을 언덕의 단단한 바위입니다. 개가 그 위에 올라가 마을을 내려다보며 제가 왕이라도 된 듯 꼬리를 칩니다.","ko_a":"바위에 올라 왕처럼 꼬리를 치는 개처럼, 오늘은 오르면 넓게 보이는 곳에 한 번 올라서 보세요. 큰일이 아니어도 '오늘 이것 하나는 해냈다'는 자리 하나가 자신감을 돌려줍니다.","en":"A firm rock on an autumn hill. A dog climbs it, looks down over the village, and wags its tail as if it were king.","en_a":"As the dog climbs the rock and wags as if it were king, stand somewhere high today where the view opens. Not a big thing — just one 'I did this today' gives back your confidence.","pt":"Uma rocha firme na colina de outono. Um cão sobe nela, olha a vila lá embaixo e abana o rabo como se fosse rei.","pt_a":"Como o cão que sobe na rocha e abana como um rei, suba hoje a um lugar alto de onde se vê longe. Não é coisa grande — um só 'hoje eu fiz isto' devolve a sua confiança."},
+{"gz":"辛亥","ko":"겨울 물 위에 내린 서리입니다. 물가의 돼지가 콧김을 내뿜자, 서리 사이로 동그란 구멍이 뚫립니다.","ko_a":"콧김 한 번에 서리에 동그란 구멍이 뚫리듯, 오늘은 따뜻한 숨 한 번이 얼어붙은 분위기를 녹입니다. 굳은 얼굴의 동료에게 먼저 밝게 인사해 보세요.","en":"Frost settled on winter water. A pig by the bank breathes out, and a round hole opens in the frost.","en_a":"As one breath opens a round hole in the frost, a warm breath of yours can thaw a frozen mood today. Greet the solemn-faced colleague first, with a bright hello.","pt":"Geada pousada sobre a água de inverno. Um porco à beira solta o bafo, e um buraco redondo se abre na geada.","pt_a":"Como um bafo abre um buraco redondo na geada, hoje um sopro quente seu desmancha um clima congelado. Cumprimente primeiro, com um bom-dia luminoso, o colega de cara fechada."},
+{"gz":"壬子","ko":"한겨울 깊은 바다입니다. 작은 쥐 한 마리가 갯가에 앉아 커다란 물결을 구경합니다.","ko_a":"큰 물결 앞에서 쥐가 조용히 바라보듯, 오늘은 급히 결정을 내리기보다 한 발 물러서 흐름을 읽어 보세요. 그 고요 속에서 직장·일의 실마리가 보입니다.","en":"The deep sea in midwinter. A tiny mouse sits on the shore, watching the great waves roll in.","en_a":"As the mouse quietly watches the great waves, step back today instead of deciding in haste and read the current. In that quiet, the thread of your work appears.","pt":"O mar profundo no auge do inverno. Um ratinho sentado na praia assiste às ondas enormes.","pt_a":"Como o ratinho observa em silêncio as grandes ondas, recue hoje em vez de decidir com pressa e leia a correnteza. Nesse silêncio aparece o fio do seu trabalho."},
+{"gz":"癸丑","ko":"언 논두렁에 내리는 이슬비입니다. 소가 눈을 감고 그 비를 맞으며 천천히 봄을 기다립니다.","ko_a":"눈을 감고 이슬비를 맞는 소처럼, 오늘은 슬픔이 지나가도록 가만히 맞아 주세요. 억지로 웃지 않아도 괜찮습니다. 봄은 그렇게 기다리는 사람에게 옵니다.","en":"A fine drizzle on a frozen field path. An ox closes its eyes, lets the rain fall on it, and waits for spring.","en_a":"As the ox closes its eyes and lets the drizzle fall, let today's sadness pass over you without fighting it. You do not have to smile by force. Spring comes to those who wait like this.","pt":"Uma garoa fina sobre o caminho de terra congelada. Um boi fecha os olhos, deixa a chuva cair e espera a primavera.","pt_a":"Como o boi que fecha os olhos e deixa a garoa cair, deixe hoje a tristeza passar por você sem lutar contra ela. Não precisa sorrir à força. A primavera vem a quem espera assim."},
+{"gz":"甲寅","ko":"봄 산의 울창한 숲입니다. 호랑이가 제 영토를 한 바퀴 돌고 나무 사이로 편하게 누웁니다.","ko_a":"호랑이가 제 영토를 한 바퀴 돌고 편히 눕듯, 오늘은 맡은 일의 범위를 한 번 정리해 보세요. 무엇이 내 일이고 무엇이 내 몫인지 또렷이 알면 일이 한결 수월해집니다.","en":"A deep forest on a spring mountain. A tiger makes one round of its land and lies down easy among the trees.","en_a":"As the tiger walks its land once and lies down easy, look over the bounds of your work today. Knowing clearly what is yours and what is your share makes the work much lighter.","pt":"Uma floresta densa na montanha de primavera. Um tigre dá uma volta por seu território e se deita tranquilo entre as árvores.","pt_a":"Como o tigre percorre a sua terra uma vez e se deita tranquilo, reveja hoje os limites do seu trabalho. Saber com clareza o que é seu e qual é a sua parte deixa o trabalho bem mais leve."},
+{"gz":"乙卯","ko":"봄 들판의 새순입니다. 토끼들이 나란히 앉아 새순을 베어 물지 않고 냄새만 맡아 봅니다.","ko_a":"냄새만 맡고 베어 물지 않기로 한 토끼들처럼, 오늘은 참는 한 번이 참 멋진 날입니다. 하고 싶은 말, 사고 싶은 것 하나를 오늘은 꾹 참아 보세요.","en":"New shoots in a spring meadow. A row of rabbits sits sniffing them and, for once, decides not to nibble.","en_a":"As the rabbits only sniff and choose not to nibble, one small restraint is a fine thing today. Hold back one thing you want to say or buy — just for today.","pt":"Brotares na campina de primavera. Uma fila de coelhos senta e cheira, e por uma vez decide não mordiscar.","pt_a":"Como os coelhos só cheiram e decidem não morder, hoje uma pequena contenção já é um belo gesto. Guarde uma coisa que quer dizer ou comprar — só por hoje."},
+{"gz":"丙辰","ko":"구름 사이로 얼굴을 내미는 해입니다. 용이 꼬리로 구름을 걷어내자, 산 아래 마을까지 환해집니다.","ko_a":"구름을 걷어내자 마을이 환해지듯, 오늘 막혀 있던 일이 한 번에 트일 수 있습니다. 답답하던 일 하나를 오전에 먼저 손대 보세요. 구름이 걷히는 자리가 있습니다.","en":"The sun peeking through clouds. A dragon sweeps the clouds aside with its tail, and the village below lights up.","en_a":"As the village lights up when the clouds are swept aside, something blocked may open all at once today. Touch the stifling task first this morning — that is where the clouds part.","pt":"O sol que espia entre as nuvens. Um dragão afasta as nuvens com a cauda, e a vila lá embaixo se ilumina.","pt_a":"Como a vila se ilumina quando as nuvens se afastam, algo travado pode se abrir de uma vez hoje. Toque primeiro, pela manhã, na tarefa que sufoca — é ali que as nuvens se abrem."},
+{"gz":"丁巳","ko":"초여름 언덕의 모닥불입니다. 따뜻한 불 곁에 뱀 한 마리가 몸을 풀고 나란히 앉아 있는 것처럼 보입니다.","ko_a":"곁에 앉아 불을 쬐는 뱀처럼, 오늘은 말없이 곁을 지켜 주는 사람의 온기를 알아봐 주세요. 마음이 가는 쪽에 '오늘 고마웠어' 하고 가볍게 한마디 보내 보세요.","en":"A campfire on an early-summer hill. Beside the warm flames a snake uncoils and seems to sit and keep you company.","en_a":"As the snake sits by the fire keeping you company, notice today who stays quietly by your side. To the one your heart leans toward, send a light word: 'I was glad of you today.'","pt":"Uma fogueira na colina do início do verão. Junto ao fogo quente, uma cobra se desenrola e parece sentar em companhia.","pt_a":"Como a cobra sentada ao fogo que faz companhia, repare hoje em quem fica em silêncio ao seu lado. A quem o seu coração se inclina, mande uma palavra leve: 'hoje você me fez bem.'"},
+{"gz":"戊午","ko":"볕을 오래 받은 한여름 언덕입니다. 말 한 마리가 언덕 위에 서서 갈기를 바람에 날립니다.","ko_a":"언덕 위에 서서 갈기를 날리는 말처럼, 오늘은 한 발 올라가 넓게 내다보는 자리를 가져 보세요. 지금 하는 일이 어디로 향하는지 세 줄만 적어 보면 방향이 잡힙니다.","en":"A dry hill long steeped in high-summer sun. A horse stands on top, letting the wind lift its mane.","en_a":"As the horse stands high letting the wind lift its mane, take a step up today and look wide. Write three lines about where your work is heading, and you will find your direction.","pt":"Uma colina seca, muito exposta ao sol do auge do verão. Um cavalo está no alto, deixando o vento levantar a crina.","pt_a":"Como o cavalo no alto deixando o vento levantar a crina, suba hoje um passo e olhe longe. Escreva três linhas sobre para onde vai o seu trabalho, e você encontrará a direção."},
+{"gz":"己未","ko":"여름 끝자락의 밭입니다. 양 떼가 천천히 지나간 자리마다 풀냄새가 도톰하게 차오릅니다.","ko_a":"양 떼 지나간 자리마다 풀 내음이 남듯, 오늘은 당신이 지나간 자리에 다정한 기운이 남습니다. 무심코 건넨 친절 하나가 오래 기억될 날입니다.","en":"A field at summer's end. Wherever the flock passes, the smell of grass rises thick and sweet.","en_a":"As the smell of grass lingers where the flock passed, a kind air lingers where you have passed today. One offhand kindness will be remembered for a long time.","pt":"Um campo no fim do verão. Por onde o rebanho passa, o cheiro de capim sobe espesso e doce.","pt_a":"Como o cheiro de capim fica por onde o rebanho passou, hoje fica um ar de carinho por onde você passou. Um gesto de bondade distraído será lembrado por muito tempo."},
+{"gz":"庚申","ko":"가을 하늘 아래 반짝이는 바위입니다. 원숭이가 그 위에 앉아 도토리를 까먹으며 가을을 즐깁니다.","ko_a":"도토리를 까먹으며 가을을 즐기는 원숭이처럼, 오늘은 일의 그물에서 한 번 빠져나와 계절을 즐겨 보세요. 좋아하는 사람과의 산책 한 번, 커피 한 잔이 마음을 맑게 합니다.","en":"A rock glinting under an autumn sky. A monkey sits on top cracking acorns, thoroughly enjoying the season.","en_a":"As the monkey cracks acorns and enjoys the season, step out of the grind once today and taste autumn. One walk or one coffee with someone you like clears the mind.","pt":"Uma rocha reluzindo sob o céu de outono. Um macaco senta no alto, quebrando nozes e aproveitando bem a estação.","pt_a":"Como o macaco quebrando nozes e curtindo a estação, saia hoje uma vez da rotina e saboreie o outono. Um passeio ou um café com quem você gosta clareia a mente."},
+{"gz":"辛酉","ko":"가을 한낮, 깃털이 보석처럼 빛나는 닭입니다. 닭이 날개를 펴면 마당에 작은 무지개가 섭니다.","ko_a":"날개를 펴자 무지개가 서는 닭처럼, 오늘은 평소와 다른 옷 한 벌, 립스틱 하나만으로 충분히 빛나는 날입니다. 자신 있어 보이는 사람 곁으로 좋은 인연이 다가옵니다.","en":"A hen at autumn noon whose feathers shine like jewels. When it spreads its wings, a small rainbow stands in the yard.","en_a":"As the hen opens its wings and a rainbow stands in the yard, today you shine with just one change — a different blouse, a touch of lipstick. Confidence draws a good encounter near.","pt":"Uma galinha ao meio-dia de outono, com penas que brilham como joias. Quando abre as asas, um pequeno arco-íris se ergue no quintal.","pt_a":"Como a galinha que abre as asas e faz surgir um arco-íris no quintal, hoje você brilha com uma única mudança — outra blusa, um toque de batom. A confiança atrai um bom encontro."},
+{"gz":"壬戌","ko":"늦가을 언덕을 감도는 안개입니다. 안개 속에서 개가 나타났다 사라지며 꼬리만 보이며 앞서 갑니다.","ko_a":"안개 속에서 꼬리만 보이며 앞서 가는 개처럼, 오늘은 모든 답이 보이지 않아도 한 걸음만 앞서 걸어가 보세요. 누군가의 도움이 안갯속에서 살며시 나타납니다.","en":"Mist drifting over a late-autumn hill. A dog appears and vanishes in it, leading the way with only its tail showing.","en_a":"As the dog leads through the mist with only its tail showing, walk one step ahead today even without seeing every answer. Help appears quietly out of the fog.","pt":"Névoa que ronda a colina do fim do outono. Um cão aparece e some na névoa, guiando o caminho só com o rabo à mostra.","pt_a":"Como o cão guia na névoa mostrando só o rabo, caminhe hoje um passo à frente mesmo sem ver todas as respostas. Uma ajuda aparece em silêncio do nevoeiro."},
+{"gz":"癸亥","ko":"겨울 바다처럼 깊은 물입니다. 돼지들이 한 마리씩 물가로 와 몸을 담그고, 물은 조용히 그들을 받아 줍니다.","ko_a":"겨울 바다가 돼지를 조용히 받아 주듯, 오늘은 당신의 깊은 마음을 있는 그대로 받아 주세요. 울고 싶으면 울고 쉬고 싶으면 쉬세요. 담아 둔 것이 가벼워지면 새 인연이 들어올 자리가 생깁니다.","en":"Deep water like a winter sea. One by one the pigs come down to the bank to soak, and the water takes them in quietly.","en_a":"As the winter sea takes the pigs in quietly, accept your own deep heart just as it is today. Cry if you need to, rest if you need to. When what you carried loosens, like wide water, room opens for someone new.","pt":"Água profunda como o mar de inverno. Um a um os porcos descem à margem para se banhar, e a água os acolhe em silêncio.","pt_a":"Como o mar de inverno acolhe os porcos em silêncio, acolha hoje o seu coração profundo tal como ele é. Chore se precisar, descanse se precisar. Quando o que você carregou se solta, como água larga, abre-se espaço para alguém novo."}];
+
+var STEMS = '甲乙丙丁戊己庚辛壬癸';
+var BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+var STEM_EL = ['wood','wood','fire','fire','earth','earth','metal','metal','water','water'];
+var BR_EL = ['water','earth','wood','wood','earth','fire','fire','earth','metal','metal','earth','water'];
+var STEM_KR = ['갑','을','병','정','무','기','경','신','임','계'];
+var BR_KR = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+var STEM_PINYIN = ['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+var BR_PINYIN = ['zi','chou','yin','mao','chen','si','wu','wei','shen','you','xu','hai'];
+var BR_EMOJI = ['🐭','🐮','🐯','🐰','🐉','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
+
+/* 천간 자연물 미니 SVG 10종 (木·火·土·金·水 × 음양) — 외부 이미지 0 */
+var STEM_ICON = [
+  /* 甲 큰 나무 */ '<path d="M32 7 L20 22 H44 Z"/><path d="M32 16 L15 36 H49 Z"/><path d="M32 36 V57"/>',
+  /* 乙 화초·새싹 */ '<path d="M32 57 C33 46 30 36 26 26"/><path d="M29 43 C19 44 14 38 13 32 C22 31 28 36 29 43 Z"/><path d="M32 49 C41 50 47 44 48 38 C39 37 33 42 32 49 Z"/><circle cx="26" cy="24" r="4"/>',
+  /* 丙 태양 */ '<circle cx="32" cy="32" r="11"/><path d="M32 8 V15 M32 49 V56 M8 32 H15 M49 32 H56 M16 16 L21 21 M43 43 L48 48 M48 16 L43 21 M21 43 L16 48"/>',
+  /* 丁 촛불 */ '<path d="M32 7 C24 17 26 26 32 30 C38 26 40 17 32 7 Z"/><path d="M32 30 V35"/><rect x="24" y="35" width="16" height="18" rx="3"/><path d="M19 55 H45"/>',
+  /* 戊 큰 산 */ '<path d="M6 52 L23 22 L33 40 L41 29 L58 52 Z"/><path d="M18 31 L23 26 L28 31"/>',
+  /* 己 밭 */ '<rect x="9" y="17" width="46" height="30" rx="7"/><path d="M9 27 H55 M9 37 H55"/>',
+  /* 庚 쇠·칼 */ '<path d="M32 6 L39 15 V39 H25 V15 Z"/><path d="M17 39 H47"/><path d="M32 39 V52"/><circle cx="32" cy="55" r="3"/>',
+  /* 辛 보석 */ '<path d="M20 18 H44 L55 31 L32 55 L9 31 Z"/><path d="M9 31 H55"/><path d="M20 18 L26 31 L32 55"/><path d="M44 18 L38 31 L32 55"/>',
+  /* 壬 큰 강 */ '<path d="M8 21 C15 13 23 29 31 21 S47 13 56 21"/><path d="M8 34 C15 26 23 42 31 34 S47 26 56 34"/><path d="M8 47 C15 39 23 55 31 47 S47 39 56 47"/>',
+  /* 癸 이슬비 */ '<path d="M18 34 C9 34 8 23 17 21 C19 11 35 9 39 19 C49 17 53 27 47 34 Z"/><path d="M22 43 L19 53 M32 43 L29 53 M42 43 L39 53"/>'
+];
+
+/* ============================================================
+   언어
+   ============================================================ */
+var WD = {
+  ko:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
+  en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  pt:['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado']
+};
+var MON = {
+  en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
+};
+function korOrd(n){
+  if(n===60) return '예순';
+  var tens=['','열','스물','서른','마흔','쉰'], ones=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'];
+  if(n<10) return ones[n];
+  if(n%10===0) return n===20 ? '스무' : tens[n/10];
+  return tens[Math.floor(n/10)] + ones[n%10];
+}
+
+var I18N = {
+  ko:{
+    docTitle:'미래사주 · 오늘 — 문진강원 · 미래사주',
+    brand:'문진강원 · 미래사주', appName:'미래사주 · 오늘',
+    langAria:'언어 선택', tabsAria:'메뉴',
+    tabMine:'내 일주', tabIljin:'일진', tabHome:'본진',
+    kickerMine:'내 일주 · 日柱', kickerIljin:'오늘의 일진 · 日辰', kickerHome:'본진 · 問津講院',
+    birthLabel:'생년월일', seeBtn:'내 일주 보기',
+    birthNote:'양력(그레고리력) 생년월일을 고르십시오. 태어난 시각은 넣지 않아도 됩니다.',
+    birthErrEmpty:'생년월일을 먼저 골라 주십시오.', birthErrRange:'1900년부터 오늘까지의 날짜를 골라 주십시오.',
+    yang:'양(陽)', yin:'음(陰)', sigToday:'오늘',
+    bornFmt:function(p){ return p.y+'년 '+p.m+'월 '+p.d+'일생 · 양력'; },
+    stem:'천간', branch:'지지',
+    elWood:'목 · 木', elFire:'화 · 火', elEarth:'토 · 土', elMetal:'금 · 金', elWater:'수 · 水',
+    iljinNote:'일진은 자정에 새로 바뀝니다.',
+    gzCount:function(n){ return '예순 갑자 가운데 ' + korOrd(n) + '째'; },
+    adviceMine:'한마디', adviceToday:'오늘의 한마디',
+    copyMine:'내 결과 복사하기', copyToday:'오늘의 일진 복사하기', copied:'복사되었습니다',
+    copyFail:'복사가 되지 않았습니다. 길게 눌러 직접 복사해 주십시오.',
+    guideStrong:'25년 외길 — 문진강원 · 미래사주의 학자가 직접 읽고 씁니다',
+    guideText:'값싼 자동 생성 앱이 아니라, 옛글을 25년 파고든 전주 문진강원 · 미래사주의 학자가 손수 분석합니다. 일주는 사주 여덟 글자 가운데 두 글자, 첫 번째 창문입니다. 해·달·날·시 전체와 인생의 흐름을 아우르는 더 정확한 정통 풀이를 원하시면 직접 이메일 분석서 상담을 신청해 보세요.',
+    guideDays:'직접 분석·발송 · 7~14일 (1~2주 이내)',
+    guideMail:'이메일 분석서 상담 신청', guideHome:'홈페이지에서 더 보기',
+    guideMeta:'한글·영문 약 10만 원부터 · 포르투갈어 R$ 430부터',
+    guideMetaPtLink:'포르투갈어 페이지 ↗',
+    homeTitle:'문진강원 · 미래사주',
+    homeLead:'전주에서 25년 외길로 동양의 자연철학과 정통 사주명리학·주역을 공부해 온 문진강원 · 미래사주입니다. 값싼 자동 생성이 아니라 학자가 직접 읽고 손수 써서 이메일로 보냅니다.',
+    fact1:'25년 외길 — 동양 자연철학·정통 사주명리학·주역을 한길로 공부해 온 전주 문진강원 · 미래사주의 학자가 직접 분석합니다.',
+    fact2:'일주는 사주 여덟 글자 가운데 두 글자, 첫 번째 창문입니다. 해·달·날·시 전체와 인생의 흐름을 아우르는 정통 풀이는 이메일 분석서로 보내 드립니다.',
+    fact3:'직접 분석·발송에 7~14일 (1~2주 이내)이 걸립니다. 값싼 자동 생성이 아닌, 손수 쓴 분석서입니다.',
+    lkHome:'홈페이지', lkReserve:'예약 · 상담 신청', lkMail:'이메일 사주 분석서 문의',
+    lkPt:'포르투갈어 페이지 (브라질) — 분석서 R$ 430부터',
+    mailNote:'한글·영문 약 10만 원부터 · 포르투갈어 R$ 430부터 · 분석서는 손수 써서 이메일로 보내 드립니다.',
+    homeNote:'이 도구는 문진강원 · 미래사주의 작은 곁가지입니다.',
+    mailSubject:'미래사주 이메일 상담 문의'
+  },
+  en:{
+    docTitle:'Futura Saju · Today — Munjin Gangwon',
+    brand:'Munjin Gangwon', appName:'Futura Saju · Today',
+    langAria:'Language', tabsAria:'Menu',
+    tabMine:'My pillar', tabIljin:'Iljin', tabHome:'House',
+    kickerMine:'My day pillar · 日柱', kickerIljin:'Today\u2019s day pillar · Iljin', kickerHome:'Munjin Gangwon · Futura Saju',
+    birthLabel:'Date of birth', seeBtn:'See my day pillar',
+    birthNote:'Choose your date of birth (Gregorian calendar). No time of birth needed.',
+    birthErrEmpty:'Please choose your date of birth first.', birthErrRange:'Please choose a date between 1900 and today.',
+    yang:'Yang', yin:'Yin', sigToday:'Today',
+    bornFmt:function(p){ return 'Born '+p.d+' '+MON.en[p.m-1]+' '+p.y+' · solar calendar'; },
+    stem:'Stem', branch:'Branch',
+    elWood:'Wood · 木', elFire:'Fire · 火', elEarth:'Earth · 土', elMetal:'Metal · 金', elWater:'Water · 水',
+    iljinNote:'The day pillar turns at midnight.',
+    gzCount:function(n){ return 'No. ' + n + ' of the sixty'; },
+    adviceMine:'A gentle note', adviceToday:'A gentle note for today',
+    copyMine:'Copy my result', copyToday:'Copy today\u2019s reading', copied:'Copied',
+    copyFail:'Could not copy. Please select the text and copy it by hand.',
+    guideStrong:'Twenty-five years, one road — read and written by the scholar of Munjin Gangwon · Futura Saju',
+    guideText:'Not a cheap auto-generated app: the reading is done by hand by the scholar of Munjin Gangwon · Futura Saju in Jeonju, who has studied the old texts for twenty-five years. The day pillar is two of the eight characters of saju — the first window. For a truer, fuller reading across year, month, day, hour and the course of your life, ask for a written reading by email.',
+    guideDays:'Written and sent by hand · 7–14 days (1–2 weeks)',
+    guideMail:'Request a reading by email', guideHome:'More on the English pages',
+    guideMeta:'From ₩100,000 · Portuguese readers: R$ 430',
+    guideMetaPtLink:'Portuguese page ↗',
+    homeTitle:'Munjin Gangwon · Futura Saju',
+    homeLead:'Munjin Gangwon · Futura Saju — twenty-five years on one road in Jeonju, studying Eastern natural philosophy, classical saju and the I Ching. No auto-generated output: a scholar reads and writes each reading by hand and sends it by email.',
+    fact1:'Twenty-five years on one road — the reading is made by the scholar of Munjin Gangwon · Futura Saju in Jeonju, devoted to Eastern natural philosophy, classical saju and the I Ching.',
+    fact2:'The day pillar is two of the eight characters of saju — the first window. The full reading, across year, month, day, hour and the course of your life, is sent as a written reading by email.',
+    fact3:'Writing and sending by hand takes 7–14 days (1–2 weeks). Not auto-generated output, but a reading written by hand.',
+    lkHome:'Homepage', lkReserve:'Reservation & counselling', lkMail:'Saju reading by email',
+    lkPt:'Portuguese page (Brazil) — readings from R$ 430',
+    mailNote:'From ₩100,000 · Portuguese page R$ 430 · the reading is written by hand and sent by email.',
+    homeNote:'This small tool is a companion to Munjin Gangwon · Futura Saju.',
+    mailSubject:'Futura Saju — saju reading by email'
+  },
+  pt:{
+    docTitle:'Futura Saju · Hoje — Munjin Gangwon',
+    brand:'Munjin Gangwon', appName:'Futura Saju · Hoje',
+    langAria:'Idioma', tabsAria:'Menu',
+    tabMine:'Meu pilar', tabIljin:'Iljin', tabHome:'Casa',
+    kickerMine:'Meu pilar do dia · 日柱', kickerIljin:'O tronco e o ramo do dia · Iljin', kickerHome:'Munjin Gangwon · Futura Saju',
+    birthLabel:'Data de nascimento', seeBtn:'Ver meu pilar do dia',
+    birthNote:'Escolha a data de nascimento (calendário gregoriano). Não é preciso informar a hora.',
+    birthErrEmpty:'Escolha primeiro a data de nascimento.', birthErrRange:'Escolha uma data entre 1900 e hoje.',
+    yang:'Yang', yin:'Yin', sigToday:'Hoje',
+    bornFmt:function(p){ return 'Nascimento: '+p.d+' de '+MON.pt[p.m-1]+' de '+p.y+' · calendário solar'; },
+    stem:'Tronco', branch:'Ramo',
+    elWood:'Madeira · 木', elFire:'Fogo · 火', elEarth:'Terra · 土', elMetal:'Metal · 金', elWater:'Água · 水',
+    iljinNote:'O ciclo do dia vira à meia-noite.',
+    gzCount:function(n){ return n + 'º dos sessenta'; },
+    adviceMine:'Um conselho', adviceToday:'Um conselho para hoje',
+    copyMine:'Copiar meu resultado', copyToday:'Copiar a leitura de hoje', copied:'Copiado',
+    copyFail:'Não foi possível copiar. Selecione o texto e copie à mão.',
+    guideStrong:'Vinte e cinco anos, um só caminho — lido e escrito pelo estudioso do Munjin Gangwon · Futura Saju',
+    guideText:'Não é um aplicativo automático barato: a análise é feita à mão pelo estudioso do Munjin Gangwon · Futura Saju, em Jeonju, que estuda os textos antigos há vinte e cinco anos. O pilar do dia são dois dos oito caracteres do saju — a primeira janela. Para uma leitura mais precisa, com ano, mês, dia, hora e o curso da vida, peça uma análise escrita por e-mail.',
+    guideDays:'Escrita e enviada à mão · 7 a 14 dias (1 a 2 semanas)',
+    guideMail:'Pedir análise por e-mail', guideHome:'Página em português · R$ 430',
+    guideMeta:'A partir de R$ 430 (₩100.000) · pagamento em reais por PayPal',
+    guideMetaPtLink:'English pages ↗',
+    homeTitle:'Munjin Gangwon · Futura Saju',
+    homeLead:'Munjin Gangwon · Futura Saju — vinte e cinco anos em um só caminho em Jeonju, estudando a filosofia natural do Oriente, o saju clássico e o I Ching. Nada de texto automático: o estudioso lê e escreve cada análise à mão e a envia por e-mail.',
+    fact1:'Vinte e cinco anos em um só caminho — a análise é feita pelo estudioso do Munjin Gangwon · Futura Saju, em Jeonju, dedicado à filosofia natural do Oriente, ao saju clássico e ao I Ching.',
+    fact2:'O pilar do dia são dois dos oito caracteres do saju — a primeira janela. A leitura completa, com ano, mês, dia, hora e o curso da vida, chega por e-mail como documento escrito.',
+    fact3:'A escrita e o envio à mão levam de 7 a 14 dias (1 a 2 semanas). Não é texto gerado automaticamente: é uma análise escrita à mão.',
+    lkHome:'Site', lkReserve:'Reserva e consulta', lkMail:'Análise de saju por e-mail',
+    lkPt:'Página em português — a partir de R$ 430',
+    mailNote:'A partir de R$ 430 (₩100.000) · pagamento em reais por PayPal · a análise é escrita à mão e enviada por e-mail.',
+    homeNote:'Esta pequena ferramenta acompanha o Munjin Gangwon · Futura Saju.',
+    mailSubject:'Futura Saju — pedido de análise por e-mail'
+  }
+};
+
+var lang = 'ko';
+function t(k){ var v = I18N[lang][k]; return v !== undefined ? v : I18N.ko[k]; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ============================================================
+   저장소 (실패해도 앱은 그대로 동작)
+   ============================================================ */
+var K_LANG='mirae_today_lang_v1', K_BIRTH='mirae_today_birth_v1';
+function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+function pad2(n){ return (n<10?'0':'')+n; }
+function dateKey(dt){ return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate()); }
+
+/* ============================================================
+   일진·일주 계산 — 만세력(website/manseryeok.html)과 같은 공식
+   jdn + 49 (mod 60). 2000-01-01 戊午, 1973-09-07 丙午 검증.
+   생년월일 입력이 생기면 여기에 시각·절기만 더하면 사주 네 기둥으로 넓힐 수 있다.
+   ============================================================ */
+function jdn(y,m,d){
+  var a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;
+  return d + Math.floor((153*mm+2)/5) + 365*yy + Math.floor(yy/4) - Math.floor(yy/100) + Math.floor(yy/400) - 32045;
+}
+function dayIndex(dt){
+  var j = jdn(dt.getFullYear(), dt.getMonth()+1, dt.getDate());
+  return ((j + 49) % 60 + 60) % 60;
+}
+function parseDateStr(ds){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || '');
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3], dt = new Date(y, mo-1, d);
+  if(dt.getFullYear() !== y || dt.getMonth() !== mo-1 || dt.getDate() !== d) return null;
+  return {y:y, m:mo, d:d, dt:dt};
+}
+function fmtDate(dt, l){
+  var y=dt.getFullYear(), m=dt.getMonth(), d=dt.getDate(), w=dt.getDay();
+  if(l==='ko') return y+'년 '+(m+1)+'월 '+d+'일 '+WD.ko[w];
+  if(l==='en') return WD.en[w]+', '+d+' '+MON.en[m]+' '+y;
+  return WD.pt[w]+', '+d+' de '+MON.pt[m]+' de '+y;
+}
+function gzReading(idx){
+  var s = idx % 10, b = idx % 12;
+  return (lang === 'ko') ? (STEM_KR[s] + BR_KR[b]) : (STEM_PINYIN[s] + BR_PINYIN[b]);
+}
+function stemIcon(s){
+  return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STEM_ICON[s] + '</svg>';
+}
+var BASE = 'https://menes9237827-pixel.github.io';
+function mailLink(){
+  return 'mailto:menes9237827@gmail.com?subject=' + encodeURIComponent(t('mailSubject'));
+}
+function guideLinks(){
+  if(lang === 'en') return {home: BASE + '/en/', homeLabel: t('guideHome'), metaLink: BASE + '/pt/', metaLabel: t('guideMetaPtLink')};
+  if(lang === 'pt') return {home: BASE + '/pt/', homeLabel: t('guideHome'), metaLink: BASE + '/en/', metaLabel: t('guideMetaPtLink')};
+  return {home: BASE + '/', homeLabel: t('guideHome'), metaLink: BASE + '/pt/', metaLabel: t('guideMetaPtLink')};
+}
+
+/* 하루 카드 — 내 일주(kind='mine')와 오늘의 일진(kind='today')이 같은 부품을 쓴다 */
+function dayCardHtml(idx, kind, dateLine){
+  var s = idx % 10, b = idx % 12, sEl = STEM_EL[s], bEl = BR_EL[b];
+  var day = DAYS[idx];
+  var txt = (lang === 'ko') ? day.ko : (lang === 'en' ? day.en : day.pt);
+  var adv = (lang === 'ko') ? day.ko_a : (lang === 'en' ? day.en_a : day.pt_a);
+  var gz = STEMS.charAt(s) + BRANCHES.charAt(b);
+  var yyS = (s % 2 === 0) ? t('yang') : t('yin');
+  var yyB = (b % 2 === 0) ? t('yang') : t('yin');
+  var h = '';
+  h += '<article class="day-card th-' + sEl + '">';
+  h += '<div class="dc-top"><span class="dc-sig"><span class="mascot dc-mascot" aria-hidden="true"><img src="turtle_red.png" alt=""></span><span>Futura Saju</span><span class="dc-sigdot">·</span><span>' + esc(t('sigToday')) + '</span></span>';
+  h += '<span class="dc-no">' + esc(t('gzCount')(idx + 1)) + '</span></div>';
+  if(dateLine) h += '<p class="dc-date">' + esc(dateLine) + '</p>';
+  h += '<div class="dc-coins">';
+  h += '<div class="dc-col"><span class="dc-cap">' + esc(t('stem') + ' · ' + yyS) + '</span>'
+     + '<span class="dc-med dc-med-stem el-' + sEl + '">' + stemIcon(s) + '</span>'
+     + '<span class="dc-meta"><b class="dc-hz">' + STEMS.charAt(s) + '</b><span class="gz-el el-' + sEl + '">' + esc(t('el' + cap(sEl))) + '</span></span></div>';
+  h += '<span class="dc-sep" aria-hidden="true">·</span>';
+  h += '<div class="dc-col"><span class="dc-cap">' + esc(t('branch') + ' · ' + yyB) + '</span>'
+     + '<span class="dc-med dc-med-branch el-' + bEl + '"><span class="dc-emoji" aria-hidden="true">' + BR_EMOJI[b] + '</span></span>'
+     + '<span class="dc-meta"><b class="dc-hz">' + BRANCHES.charAt(b) + '</b><span class="gz-el el-' + bEl + '">' + esc(t('el' + cap(bEl))) + '</span></span></div>';
+  h += '</div>';
+  h += '<h3 class="dc-name"><span class="hz">' + gz + '</span><span class="dc-name-sep" aria-hidden="true">·</span><span class="rd">' + esc(gzReading(idx)) + '</span></h3>';
+  h += '<p class="dc-text">' + esc(txt) + '</p>';
+  h += '<div class="dc-advice"><span class="dc-adv-label">' + esc(t(kind === 'mine' ? 'adviceMine' : 'adviceToday')) + '</span><p class="dc-adv-text">' + esc(adv) + '</p></div>';
+  h += '<div class="dc-actions"><button type="button" class="btn btn-ghost btn-copy" data-copy="' + kind + '">' + esc(t(kind === 'mine' ? 'copyMine' : 'copyToday')) + '</button></div>';
+  if(kind === 'mine'){
+    var gl = guideLinks();
+    h += '<div class="dc-guide"><p class="dc-guide-strong">' + esc(t('guideStrong')) + '</p>'
+       + '<p class="dc-guide-text">' + esc(t('guideText')) + '</p>'
+       + '<p><span class="dc-guide-days">' + esc(t('guideDays')) + '</span></p>'
+       + '<div class="dc-guide-actions"><a class="btn btn-brand btn-sm" href="' + mailLink() + '">' + esc(t('guideMail')) + '</a>'
+       + '<a class="btn btn-ghost btn-sm" href="' + gl.home + '" target="_blank" rel="noopener">' + esc(gl.homeLabel) + '</a></div>'
+       + '<p class="dc-guide-meta">' + esc(t('guideMeta')) + ' · <a href="' + gl.metaLink + '" target="_blank" rel="noopener">' + esc(gl.metaLabel) + '</a></p></div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+/* ---------- 오늘의 일진 ---------- */
+function renderToday(){
+  var now = new Date();
+  var el = document.getElementById('todayCard');
+  if(el) el.innerHTML = dayCardHtml(dayIndex(now), 'today', fmtDate(now, lang));
+}
+
+/* ---------- 내 일주 ---------- */
+var mine = { idx:-1, ds:'' };
+function renderMine(){
+  var wrap = document.getElementById('mineResult');
+  if(!wrap) return;
+  if(mine.idx < 0){ wrap.hidden = true; wrap.innerHTML = ''; return; }
+  var p = parseDateStr(mine.ds);
+  wrap.innerHTML = dayCardHtml(mine.idx, 'mine', t('bornFmt')(p));
+  wrap.hidden = false;
+}
+function initMine(){
+  var inp = document.getElementById('birthDate');
+  var now = new Date();
+  inp.max = dateKey(now);
+  inp.min = '1900-01-01';
+  var birth = lsGet(K_BIRTH);
+  var p = birth ? parseDateStr(birth) : null;
+  var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(p && p.y >= 1900 && p.y <= 2100 && p.dt.getTime() <= base.getTime()){
+    inp.value = birth;
+    mine.ds = birth; mine.idx = dayIndex(p.dt);
+  }
+  renderMine();
+}
+function showMineResult(){
+  var inp = document.getElementById('birthDate');
+  var err = document.getElementById('birthErr');
+  var ds = inp.value;
+  var p = parseDateStr(ds);
+  if(!p){ err.textContent = t('birthErrEmpty'); err.hidden = false; return; }
+  var now = new Date();
+  var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(p.y < 1900 || p.y > 2100 || p.dt.getTime() > base.getTime()){
+    err.textContent = t('birthErrRange'); err.hidden = false; return;
+  }
+  err.hidden = true; err.textContent = '';
+  mine.ds = ds; mine.idx = dayIndex(p.dt);
+  lsSet(K_BIRTH, ds);
+  renderMine();
+  var wrap = document.getElementById('mineResult');
+  wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop');
+  var st = document.getElementById('copyStatusMine'); if(st) st.textContent = '';
+}
+
+/* ---------- 복사 (공유용 짧은 글) ---------- */
+function buildCopyText(idx, kind){
+  var s = idx % 10, b = idx % 12;
+  var gz = STEMS.charAt(s) + BRANCHES.charAt(b), rd = gzReading(idx);
+  var day = DAYS[idx];
+  var txt = (lang === 'ko') ? day.ko : (lang === 'en' ? day.en : day.pt);
+  var adv = (lang === 'ko') ? day.ko_a : (lang === 'en' ? day.en_a : day.pt_a);
+  var nl = '\n';
+  if(lang === 'ko'){
+    return '미래사주 · 오늘' + nl + (kind === 'mine' ? '내 일주는 ' : '오늘의 일진은 ') + gz + ' · ' + rd + nl
+      + '“' + txt + '”' + nl + t(kind === 'mine' ? 'adviceMine' : 'adviceToday') + ': ' + adv + nl
+      + 'Futura Saju · 문진강원 · 미래사주' + nl + BASE + '/';
+  }
+  if(lang === 'en'){
+    return 'Futura Saju · Today' + nl + (kind === 'mine' ? 'My day pillar: ' : 'Today’s day pillar: ') + gz + ' · ' + rd + nl
+      + '“' + txt + '”' + nl + t(kind === 'mine' ? 'adviceMine' : 'adviceToday') + ': ' + adv + nl
+      + 'Munjin Gangwon · Futura Saju' + nl + BASE + '/en/';
+  }
+  return 'Futura Saju · Hoje' + nl + (kind === 'mine' ? 'Meu pilar do dia: ' : 'O pilar do dia de hoje: ') + gz + ' · ' + rd + nl
+    + '“' + txt + '”' + nl + t(kind === 'mine' ? 'adviceMine' : 'adviceToday') + ': ' + adv + nl
+    + 'Munjin Gangwon · Futura Saju' + nl + BASE + '/';
+}
+function copyFallback(str){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = str; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, str.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyText(str, btn, kind){
+  function done(ok){
+    var st = document.getElementById(kind === 'mine' ? 'copyStatusMine' : 'copyStatusToday');
+    if(ok){
+      if(btn){
+        var orig = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', orig);
+        btn.textContent = t('copied') + ' ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 1900);
+      }
+      if(st) st.textContent = '';
+    } else if(st){
+      st.textContent = t('copyFail');
+    }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(str).then(function(){ done(true); }, function(){ done(copyFallback(str)); });
+  } else {
+    done(copyFallback(str));
+  }
+}
+
+/* ============================================================
+   탭 · 언어 전환 · 본진 링크
+   ============================================================ */
+var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+function selectTab(name){
+  tabs.forEach(function(tb){
+    var on = tb.dataset.tab === name;
+    tb.setAttribute('aria-selected', on ? 'true' : 'false');
+    tb.tabIndex = on ? 0 : -1;
+    var p = document.getElementById('panel-' + tb.dataset.tab);
+    if(p) p.hidden = !on;
+  });
+  try{ history.replaceState(null, '', '#' + name); }catch(e){}
+}
+function renderHome(){
+  var home = (lang === 'en') ? BASE + '/en/' : BASE + '/';
+  var reserve = (lang === 'en') ? BASE + '/en/reserve.html' : BASE + '/reserve.html';
+  document.getElementById('linkHome').href = home;
+  document.getElementById('linkReserve').href = reserve;
+  document.getElementById('linkMail').href = mailLink();
+  document.getElementById('lkHomeUrl').textContent = home.replace(/^https?:\/\//, '');
+  document.getElementById('lkReserveUrl').textContent = reserve.replace(/^https?:\/\//, '');
+}
+function setLang(l){
+  if(!I18N[l]) l = 'ko';
+  lang = l;
+  lsSet(K_LANG, l);
+  document.documentElement.lang = (l === 'pt') ? 'pt-BR' : l;
+  document.title = I18N[l].docTitle;
+  [].forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+    var k = el.getAttribute('data-i18n'), v = I18N[l][k];
+    if(typeof v === 'string') el.textContent = v;
+  });
+  [].forEach.call(document.querySelectorAll('[data-i18n-aria]'), function(el){
+    var k = el.getAttribute('data-i18n-aria'), v = I18N[l][k];
+    if(typeof v === 'string') el.setAttribute('aria-label', v);
+  });
+  [].forEach.call(document.querySelectorAll('.lang-btn'), function(b){
+    b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+  });
+  var err = document.getElementById('birthErr'); if(err){ err.hidden = true; err.textContent = ''; }
+  ['copyStatusMine','copyStatusToday'].forEach(function(id){ var e = document.getElementById(id); if(e) e.textContent = ''; });
+  var inp = document.getElementById('birthDate'); if(inp) inp.lang = (l === 'pt') ? 'pt-BR' : l;
+  renderToday();
+  renderMine();
+  renderHome();
+}
+function initialLang(){
+  var mq = /[?&]lang=(ko|en|pt)(?:&|#|$)/i.exec(location.search || '');
+  if(mq) return mq[1].toLowerCase();
+  var s = lsGet(K_LANG);
+  if(s === 'ko' || s === 'en' || s === 'pt') return s;
+  var n = (navigator.language || 'ko').toLowerCase();
+  if(n.indexOf('pt') === 0) return 'pt';
+  if(n.indexOf('en') === 0) return 'en';
+  return 'ko';
+}
+
+/* ============================================================
+   시작
+   ============================================================ */
+document.querySelector('.tabs').addEventListener('click', function(e){
+  var tb = e.target.closest('[role="tab"]');
+  if(tb) selectTab(tb.dataset.tab);
+});
+document.querySelector('.tabs').addEventListener('keydown', function(e){
+  var i = tabs.indexOf(document.activeElement);
+  if(i < 0) return;
+  var n = -1;
+  if(e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+  else if(e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+  else if(e.key === 'Home') n = 0;
+  else if(e.key === 'End') n = tabs.length - 1;
+  if(n >= 0){ e.preventDefault(); tabs[n].focus(); selectTab(tabs[n].dataset.tab); }
+});
+document.querySelector('.lang').addEventListener('click', function(e){
+  var b = e.target.closest('.lang-btn');
+  if(b) setLang(b.dataset.lang);
+});
+document.getElementById('seeBtn').addEventListener('click', showMineResult);
+document.getElementById('birthDate').addEventListener('change', showMineResult);
+document.getElementById('birthDate').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); showMineResult(); }
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-copy]');
+  if(!b) return;
+  var kind = b.getAttribute('data-copy');
+  var idx = (kind === 'mine') ? mine.idx : dayIndex(new Date());
+  if(idx < 0) return;
+  copyText(buildCopyText(idx, kind), b, kind);
+});
+
+var startTab = (location.hash || '').replace('#','');
+if(['mine','iljin','home'].indexOf(startTab) >= 0) selectTab(startTab);
+initMine();
+setLang(initialLang());
+})();
+</script>
+</body>
+</html>
